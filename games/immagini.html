@@ -290,7 +290,7 @@ $("thai").addEventListener("change",applyThai);
 
 renderCats();start();
 addEventListener("hashchange",()=>{if(/^#u\d+$/.test(location.hash)||UNIT)location.reload()});
-if(UNIT){document.body.classList.add("unit-mode");document.title=`Unit ${UNIT.id} · `+document.title;
+if(UNIT){document.body.classList.add("unit-mode");const hh=document.getElementById("thai");if(hh){hh.checked=true;applyThai()}document.title=`Unit ${UNIT.id} · `+document.title;
  document.querySelectorAll(".home").forEach(a=>{a.href="../course/unit.html#u"+UNIT.id;a.setAttribute("aria-label","กลับไปบทเรียน");a.title="กลับไปบทเรียน"});
  const c=document.getElementById("cats");if(c&&!c.closest(".sheet")){c.style.display="none";const p=c.previousElementSibling;if(p&&p.classList.contains("lab"))p.style.display="none"}
  const cb=document.querySelector(".catbar");if(cb)cb.style.display="none";

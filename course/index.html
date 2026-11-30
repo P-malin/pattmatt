@@ -53,6 +53,7 @@
     <div class="meterL"><span id="done">ผ่านแล้ว 0 Unit</span><span id="pct">0%</span></div>
   </section>
 
+  <p id="review" style="display:none;background:#fff6cf;color:#12224a;border-radius:16px;padding:10px 14px;margin:14px 0 0;font-size:15px">🔓 โหมดตรวจเนื้อหา: เปิดทุก Unit ไว้ชั่วคราว เมื่อพร้อมให้คนดูเรียน เปลี่ยน <code>LOCK: false</code> เป็น <code>LOCK: true</code> ในไฟล์ course/data.js</p>
   <div class="path" id="path"></div>
   <div class="soon">Unit ใหม่<br><small style="font-family:Sarabun">เร็วๆ นี้</small></div>
 
@@ -72,6 +73,7 @@
 const $=id=>document.getElementById(id);
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 function draw(){
+  document.getElementById("review").style.display=PM.LOCK?"none":"block";
   const P=PM.progress(),U=PM_UNITS;
   const passed=U.filter(u=>(P[u.id]||{}).passed).length;
   const cur=U.find(u=>PM.unlocked(u.id)&&!(P[u.id]||{}).passed);

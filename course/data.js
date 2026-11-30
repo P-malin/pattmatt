@@ -271,7 +271,57 @@ window.PM_UNITS = [
   },
   games: ["parole","immagini","memory","duello","il-o-la","frasi"]
 }
+,{
+  id: 7, name: "Che ore sono?", th: "เวลาและวันในสัปดาห์", em: "⏰", color: "#ffe08a",
+  intro: "ถามและบอกเวลา วันในสัปดาห์ และนัดเจอกัน",
+  vocab: [
+    {art:"il",w:"lunedì",th:"วันจันทร์",en:"Monday",em:"🟡"},
+    {art:"il",w:"martedì",th:"วันอังคาร",en:"Tuesday",em:"🩷"},
+    {art:"il",w:"mercoledì",th:"วันพุธ",en:"Wednesday",em:"🟢"},
+    {art:"il",w:"giovedì",th:"วันพฤหัสบดี",en:"Thursday",em:"🟠"},
+    {art:"il",w:"venerdì",th:"วันศุกร์",en:"Friday",em:"🔵"},
+    {art:"il",w:"sabato",th:"วันเสาร์",en:"Saturday",em:"🟣"},
+    {art:"la",w:"domenica",th:"วันอาทิตย์",en:"Sunday",em:"🔴"},
+    {art:"l'",w:"ora",th:"ชั่วโมง",en:"hour",em:"⏳"},
+    {art:"il",w:"minuto",th:"นาที",en:"minute",em:"⏱️"},
+    {art:"il",w:"giorno",th:"วัน",en:"day",em:"☀️"},
+    {art:"la",w:"settimana",th:"สัปดาห์",en:"week",em:"📅"},
+    {art:"il",w:"mese",th:"เดือน",en:"month",em:"🗓️"},
+    {art:"l'",w:"anno",th:"ปี",en:"year",em:"🎆"},
+    {art:"la",w:"mattina",th:"ตอนเช้า",en:"morning",em:"🌅"},
+    {art:"il",w:"pomeriggio",th:"ตอนบ่าย",en:"afternoon",em:"🌤️"},
+    {art:"la",w:"sera",th:"ตอนเย็น",en:"evening",em:"🌆"},
+    {art:"la",w:"notte",th:"กลางคืน",en:"night",em:"🌙"},
+    {art:"",w:"oggi",th:"วันนี้",en:"today",em:"📍"},
+    {art:"",w:"domani",th:"พรุ่งนี้",en:"tomorrow",em:"⏭️"},
+    {art:"",w:"ieri",th:"เมื่อวาน",en:"yesterday",em:"⏮️"}
+  ],
+  phrases: [
+    {it:"Che ore sono?",th:"กี่โมงแล้ว",en:"What time is it?"},
+    {it:"Sono le tre.",th:"สามโมงแล้ว",en:"It's three o'clock."},
+    {it:"Sono le otto e mezza.",th:"แปดโมงครึ่ง",en:"It's half past eight."},
+    {it:"Che giorno è oggi?",th:"วันนี้วันอะไร",en:"What day is it today?"},
+    {it:"Oggi è lunedì.",th:"วันนี้วันจันทร์",en:"Today is Monday."},
+    {it:"Ci vediamo sabato.",th:"เจอกันวันเสาร์",en:"See you on Saturday."},
+    {it:"A che ora apre il museo?",th:"พิพิธภัณฑ์เปิดกี่โมง",en:"What time does the museum open?"},
+    {it:"Lavoro dal lunedì al venerdì.",th:"ฉันทำงานวันจันทร์ถึงวันศุกร์",en:"I work from Monday to Friday."},
+    {it:"Domani mattina vado al mercato.",th:"พรุ่งนี้เช้าฉันจะไปตลาด",en:"Tomorrow morning I'm going to the market.",alt:["vado al mercato domani mattina"]}
+  ],
+  grammar: {
+    title: "บอกเวลา: Che ore sono?",
+    intro: "หนึ่งนาฬิกาใช้ È l'una ส่วนชั่วโมงอื่นใช้ Sono le… แล้วเติมนาที",
+    table: [["Che ore sono?","กี่โมงแล้ว"],["È l'una.","หนึ่งนาฬิกา (ใช้รูปเอกพจน์)"],["Sono le due / le tre","สองโมง / สามโมง (ใช้รูปพหูพจน์)"],["e un quarto","และสิบห้านาที"],["e mezza","ครึ่ง (สามสิบนาที)"],["meno un quarto","อีกสิบห้านาทีจะถึง…"],["a mezzogiorno","ตอนเที่ยงวัน"],["a mezzanotte","ตอนเที่ยงคืน"]],
+    examples: [["Sono le otto e mezza.","แปดโมงครึ่ง"],["Sono le cinque meno un quarto.","สี่โมงสี่สิบห้า (อีก 15 นาทีห้าโมง)"],["Ci vediamo alle sette.","เจอกันตอนเจ็ดโมง"]],
+    tips: ["บอกว่าทำอะไร “ตอนกี่โมง” ใช้ alle: alle tre = ตอนสามโมง ยกเว้นหนึ่งนาฬิกาใช้ all'una",
+           "คนอิตาลีใช้ระบบ 24 ชั่วโมงบ่อย: Sono le quindici = บ่ายสามโมง",
+           "วันในสัปดาห์เป็นเพศชายทั้งหมด ยกเว้น la domenica และเขียนด้วยตัวพิมพ์เล็ก",
+           "lunedì = วันจันทร์นี้ ส่วน il lunedì = ทุกวันจันทร์",
+           "สีของการ์ดวันเป็นสีประจำวันแบบไทย: จันทร์เหลือง อังคารชมพู พุธเขียว ช่วยให้จำง่ายขึ้น"]
+  },
+  games: ["parole","immagini","memory","duello","il-o-la","frasi"]
+}
 ];
+
 window.PM_GAMES = {
   "parole":   {name:"Parole",   th:"จับคู่คำศัพท์", em:"🔤"},
   "immagini": {name:"Immagini", th:"จับคู่รูปภาพ",  em:"🖼️"},
@@ -287,6 +337,8 @@ window.PM = {
   unitFromHash: () => { const m = location.hash.match(/^#u(\d+)$/); return m ? window.PM_UNITS.find(u => u.id === Number(m[1])) || null : null; },
   progress: () => { try { return JSON.parse(localStorage.getItem("pm-progress") || "{}"); } catch (e) { return {}; } },
   save: p => { try { localStorage.setItem("pm-progress", JSON.stringify(p)); } catch (e) {} },
-  unlocked: id => id === 1 || !!(window.PM.progress()[id - 1] || {}).passed,
+  // LOCK: true = ต้องผ่าน Unit ก่อนหน้าถึงจะเปิด Unit ถัดไป · false = เปิดทุก Unit (โหมดตรวจเนื้อหา)
+  LOCK: false,
+  unlocked: id => !window.PM.LOCK || id === 1 || !!(window.PM.progress()[id - 1] || {}).passed,
   PASS: 0.8
 };
