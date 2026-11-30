@@ -1,0 +1,251 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Patt vs Matt</title>
+<link rel="manifest" href="../manifest.webmanifest">
+<link rel="icon" href="../icon-192.png">
+<link href="https://fonts.googleapis.com/css2?family=Mitr:wght@400;500;600&family=Sarabun:wght@400;600&display=swap" rel="stylesheet">
+<style>
+/* VOICE: loud, fast, a couple's quiz-show duel
+   IDEA: a two-sided game table tile; each player owns a glazed half
+   PICTURE: the board itself — Patt's lemon half, Matt's sky half, cobalt score band
+   COLOUR and TYPE: cobalt band, lemon for Patt, sky for Matt, green/red feedback; Mitr + Sarabun
+   LAYOUT: 9:16 stage, halves facing each other, score band in the middle */
+:root{color-scheme:light dark;--bg:light-dark(#1f4fa8,#0c1a3a);--band:#163a80;--ink:#12224a;--on:#fff;
+--p:#f6d23a;--pd:#c9a40a;--m:#8fd3ff;--md:#4aa6e0;--ok:#3f9a4e;--bad:#e2463a;--tile:#fffdf6}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;min-height:100dvh;display:grid;place-items:center;background:var(--bg);color:var(--ink);font:16px/1.4 Sarabun,"Noto Sans Thai",system-ui,sans-serif;overflow:hidden;
+background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='64' height='64'%3E%3Cg fill='none' stroke='%23ffffff' stroke-opacity='.13' stroke-width='2'%3E%3Cpath d='M32 6c8 10 8 16 0 26-8-10-8-16 0-26zM32 58c8-10 8-16 0-26-8 10-8 16 0 26zM6 32c10-8 16-8 26 0-10 8-16 8-26 0zM58 32c-10-8-16-8-26 0 10 8 16 8 26 0z'/%3E%3Ccircle cx='32' cy='32' r='3'/%3E%3C/g%3E%3C/svg%3E")}
+.stage{position:relative;aspect-ratio:9/16;width:min(100vw,100dvh*9/16);height:min(100dvh,100vw*16/9);container-type:size;display:grid;grid-template-rows:minmax(0,1fr) auto minmax(0,1fr);overflow:hidden;user-select:none;-webkit-user-select:none;touch-action:manipulation}
+.half{display:flex;flex-direction:column;gap:1.4cqh;padding:2cqh 4.5cqw;position:relative;transition:background .2s}
+.half.P{background:var(--p)}.half.M{background:var(--m)}
+.face .half.P{transform:rotate(180deg)}
+.half.win{background:var(--ok)}.half.lose{background:var(--bad)}
+.who{display:flex;justify-content:space-between;align-items:center;font:600 2.4cqh Mitr,sans-serif}
+.who b{font-size:3.4cqh;font-variant-numeric:tabular-nums}
+.half.win .who,.half.lose .who{color:#fff}
+.q{flex:1;display:flex;align-items:center;justify-content:center;gap:3cqw;background:var(--tile);border-radius:2.2cqh;padding:1cqh 3cqw;box-shadow:0 .6cqh 0 rgba(0,0,0,.15)}
+.q .pic{font-size:7cqh;line-height:1}
+.q .sw{width:7cqh;height:7cqh;border-radius:50%;border:2px solid rgba(0,0,0,.18)}
+.q .th{font:600 3.6cqh/1.1 Mitr,sans-serif}
+.opts{display:grid;grid-template-columns:1fr 1fr;gap:1.2cqh 2.6cqw}
+.opt{min-height:7.2cqh;border:0;border-radius:1.8cqh;background:var(--tile);color:var(--ink);font:500 2.5cqh/1.15 Mitr,sans-serif;padding:.6cqh 2cqw;cursor:pointer;box-shadow:0 .6cqh 0 rgba(0,0,0,.2)}
+.opt:active{transform:translateY(.3cqh);box-shadow:0 .3cqh 0 rgba(0,0,0,.2)}
+.opt.right{background:var(--ok);color:#fff}.opt.wrong{background:var(--bad);color:#fff;animation:shake .35s}
+.opt:disabled{cursor:default}
+.opt:focus-visible,.btn:focus-visible{outline:3px solid #fff;outline-offset:2px}
+.pop{position:absolute;inset:0;display:grid;place-items:center;font:600 8cqh Mitr,sans-serif;color:#fff;text-shadow:0 .6cqh 0 rgba(0,0,0,.3);pointer-events:none;opacity:0}
+.pop.show{animation:float .9s}
+.band{background:var(--band);color:var(--on);display:grid;grid-template-columns:1fr auto 1fr;align-items:center;gap:2cqw;padding:1.2cqh 4.5cqw;box-shadow:0 0 0 .4cqh rgba(255,255,255,.15)}
+.band .logo{width:7cqh;height:7cqh;border-radius:50%;object-fit:cover;border:.4cqh solid #fff;justify-self:center}
+.sc{font:600 4cqh/1 Mitr,sans-serif;font-variant-numeric:tabular-nums;display:flex;align-items:center;gap:1.2cqw}
+.sc.l{justify-self:start}.sc.r{justify-self:end}
+.sc i{font-style:normal;font-size:1.8cqh;font-weight:500;opacity:.85}
+.dot{width:1.6cqh;height:1.6cqh;border-radius:50%}
+.ov{position:absolute;inset:0;background:var(--bg);color:var(--on);display:none;flex-direction:column;align-items:center;justify-content:center;gap:1.8cqh;padding:4cqh 7cqw;text-align:center;z-index:5}
+.ov.on{display:flex}
+.ov .logo{width:16cqh;height:16cqh;border-radius:50%;object-fit:cover;border:.7cqh solid var(--p);box-shadow:0 1cqh 0 rgba(0,0,0,.25)}
+.ov h1,.ov h2{font:600 5.6cqh/1.05 Mitr,sans-serif;margin:0}
+.ov p{margin:0;font-size:2.1cqh;opacity:.9}
+.names{display:grid;grid-template-columns:1fr auto 1fr;gap:2cqw;align-items:center;width:100%}
+.names input{width:100%;font:600 max(16px,2.4cqh) Mitr,sans-serif;text-align:center;border:0;border-radius:1.6cqh;padding:1.2cqh 1cqw;color:var(--ink)}
+#nP{background:var(--p)}#nM{background:var(--m)}
+.names span{font:600 2.4cqh Mitr,sans-serif}
+.lab{font:500 1.9cqh Mitr,sans-serif;opacity:.85;margin-top:.6cqh}
+.chips{display:flex;flex-wrap:wrap;gap:1.2cqw;justify-content:center}
+.chips button{font:500 max(14px,1.9cqh) Mitr,sans-serif;min-height:max(40px,4.6cqh);padding:0 3cqw;border-radius:999px;border:2px solid rgba(255,255,255,.4);background:transparent;color:#fff;cursor:pointer}
+.chips button[aria-pressed=true]{background:var(--p);border-color:var(--p);color:var(--ink)}
+.opt2{display:flex;gap:4cqw;justify-content:center;flex-wrap:wrap;font-size:max(14px,1.9cqh)}
+.opt2 label{display:flex;gap:1.6cqw;align-items:center;min-height:44px;cursor:pointer}
+.opt2 input{width:20px;height:20px;accent-color:var(--p)}
+.btn{font:600 max(17px,2.8cqh) Mitr,sans-serif;min-height:max(48px,6.4cqh);padding:0 8cqw;border-radius:2cqh;border:0;background:var(--p);color:var(--ink);cursor:pointer;box-shadow:0 .7cqh 0 var(--pd)}
+.btn.s{background:transparent;color:#fff;box-shadow:none;border:2px solid rgba(255,255,255,.5);font-size:max(15px,2.1cqh)}
+.count{position:absolute;inset:0;display:none;place-items:center;font:600 22cqh Mitr,sans-serif;color:#fff;background:rgba(12,26,58,.55);z-index:4}
+.count.on{display:grid}
+.final{font:600 7cqh Mitr,sans-serif;font-variant-numeric:tabular-nums}
+@keyframes shake{25%{transform:translateX(-6px)}75%{transform:translateX(6px)}}
+@keyframes float{0%{opacity:0;transform:scale(.6)}25%{opacity:1;transform:scale(1.1)}100%{opacity:0;transform:translateY(-6cqh)}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+.home{position:absolute;top:2.4cqh;right:4cqw;z-index:9;width:max(40px,5.6cqh);height:max(40px,5.6cqh);border-radius:50%;background:rgba(255,255,255,.16);color:#fff;display:grid;place-items:center;text-decoration:none;font:600 2.6cqh Mitr,sans-serif;border:2px solid rgba(255,255,255,.4)}.home:focus-visible{outline:3px solid #fff;outline-offset:2px}
+</style>
+</head>
+<body>
+<div class="stage face" id="stage">
+  <section class="half P" id="hP" aria-label="ผู้เล่นบน"></section>
+  <div class="band">
+    <div class="sc l"><span class="dot" style="background:var(--p)"></span><span id="sP">0</span><i id="bP">Patt</i></div>
+    <img class="logo" src="../logo.jpg" alt="Patt และ Matt">
+    <div class="sc r"><i id="bM">Matt</i><span id="sM">0</span><span class="dot" style="background:var(--m)"></span></div>
+  </div>
+  <section class="half M" id="hM" aria-label="ผู้เล่นล่าง"></section>
+
+  <div class="count" id="count">3</div>
+
+  <div class="ov on" id="start" role="dialog">
+    <a class="home" href="../index.html" aria-label="กลับหน้ารวมเกม" title="หน้ารวมเกม"><svg width="55%" height="55%" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M3 11l9-8 9 8"/><path d="M5 10v10h14V10"/></svg></a>
+    <img class="logo" src="../logo.jpg" alt="">
+    <h1>Patt vs Matt</h1>
+    <p>ใครแตะคำอิตาลีถูกก่อน ได้ 1 แต้ม · ตอบผิดโดนล็อกข้อนั้น</p>
+    <div class="names">
+      <input id="nP" value="Patt" maxlength="10" aria-label="ชื่อผู้เล่นบน">
+      <span>vs</span>
+      <input id="nM" value="Matt" maxlength="10" aria-label="ชื่อผู้เล่นล่าง">
+    </div>
+    <div class="lab">หมวด</div>
+    <div class="chips" id="cats"></div>
+    <div class="lab">เล่นถึงกี่แต้ม</div>
+    <div class="chips" id="goals"></div>
+    <div class="opt2">
+      <label><input type="checkbox" id="face" checked> หันหน้าเข้าหากัน</label>
+      <label><input type="checkbox" id="voice" checked> เสียงอิตาลี</label>
+    </div>
+    <button class="btn" id="go">เริ่มเลย!</button>
+  </div>
+
+  <div class="ov" id="end" role="dialog" aria-live="polite">
+    <a class="home" href="../index.html" aria-label="กลับหน้ารวมเกม" title="หน้ารวมเกม"><svg width="55%" height="55%" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M3 11l9-8 9 8"/><path d="M5 10v10h14V10"/></svg></a>
+    <img class="logo" src="../logo.jpg" alt="">
+    <h2 id="winner">Patt ชนะ!</h2>
+    <div class="final" id="final">10 : 7</div>
+    <p id="endMsg"></p>
+    <button class="btn" id="again">แข่งอีกตา</button>
+    <button class="btn s" id="menu">เปลี่ยนหมวด</button>
+  </div>
+</div>
+
+<script>
+{
+const DATA={
+ "อาหาร":[["🍞","il pane","ขนมปัง"],["🍚","il riso","ข้าว"],["🍝","la pasta","พาสต้า"],["🍕","la pizza","พิซซ่า"],["🧀","il formaggio","ชีส"],["🥚","l'uovo","ไข่"],["🥩","la carne","เนื้อสัตว์"],["🍗","il pollo","เนื้อไก่"],["🐟","il pesce","ปลา"],["🍤","il gamberetto","กุ้ง"],["🍲","la zuppa","ซุป"],["🥗","l'insalata","สลัด"],["🥪","il panino","แซนด์วิช"],["🌭","la salsiccia","ไส้กรอก"],["🧈","il burro","เนย"],["🧂","il sale","เกลือ"],["🍯","il miele","น้ำผึ้ง"],["🍳","la frittata","ไข่เจียว"],["🍟","le patatine fritte","เฟรนช์ฟรายส์"],["🫒","l'oliva","มะกอก"]],
+ "ผัก":[["🍅","il pomodoro","มะเขือเทศ"],["🥕","la carota","แครอท"],["🥔","la patata","มันฝรั่ง"],["🧅","la cipolla","หัวหอม"],["🧄","l'aglio","กระเทียม"],["🫑","il peperone","พริกหวาน"],["🌶️","il peperoncino","พริก"],["🍆","la melanzana","มะเขือม่วง"],["🥒","il cetriolo","แตงกวา"],["🌽","il mais","ข้าวโพด"],["🥦","il broccolo","บรอกโคลี"],["🍄","il fungo","เห็ด"],["🥬","la lattuga","ผักกาดหอม"],["🥑","l'avocado","อะโวคาโด"],["🫘","i fagioli","ถั่ว"]],
+ "ผลไม้":[["🍌","la banana","กล้วย"],["🍇","l'uva","องุ่น"],["🍓","la fragola","สตรอว์เบอร์รี"],["🍊","l'arancia","ส้ม"],["🍉","l'anguria","แตงโม"],["🍑","la pesca","ลูกพีช"],["🍒","le ciliegie","เชอร์รี"],["🍐","la pera","ลูกแพร์"],["🍍","l'ananas","สับปะรด"],["🍋","il limone","มะนาว"],["🥭","il mango","มะม่วง"],["🥥","il cocco","มะพร้าว"],["🍎","la mela","แอปเปิล"],["🍈","il melone","เมลอน"],["🫐","il mirtillo","บลูเบอร์รี"],["🥝","il kiwi","กีวี"]],
+ "เครื่องดื่ม":[["💧","l'acqua","น้ำ"],["☕","il caffè","กาแฟ"],["🍵","il tè","ชา"],["🥛","il latte","นม"],["🧃","il succo","น้ำผลไม้"],["🍷","il vino","ไวน์"],["🍺","la birra","เบียร์"],["🍸","il cocktail","ค็อกเทล"],["🥤","il frullato","สมูทตี้"],["🧊","il ghiaccio","น้ำแข็ง"]],
+ "ของหวาน":[["🍦","il gelato","ไอศกรีม"],["🍰","la torta","เค้ก"],["🍪","il biscotto","คุกกี้"],["🍫","il cioccolato","ช็อกโกแลต"],["🍬","la caramella","ลูกอม"],["🥐","il cornetto","ครัวซองต์"],["🍩","la ciambella","โดนัท"],["🍮","il budino","พุดดิ้ง"],["🍭","il lecca-lecca","อมยิ้ม"],["🍿","il popcorn","ป๊อปคอร์น"]],
+ "โต๊ะอาหาร":[["🍽️","il piatto","จาน"],["🥣","la ciotola","ชาม"],["🥄","il cucchiaio","ช้อน"],["🍴","la forchetta","ส้อม"],["🔪","il coltello","มีด"],["🥢","le bacchette","ตะเกียบ"],["🥃","il bicchiere","แก้ว"],["☕","la tazza","ถ้วย"],["🍾","la bottiglia","ขวด"],["🍲","la pentola","หม้อ"],["🍳","la padella","กระทะ"]],
+ "ร่างกาย":[["👁️","l'occhio","ตา"],["👂","l'orecchio","หู"],["👃","il naso","จมูก"],["👄","la bocca","ปาก"],["🦷","il dente","ฟัน"],["👅","la lingua","ลิ้น"],["✋","la mano","มือ"],["☝️","il dito","นิ้ว"],["💪","il braccio","แขน"],["🦵","la gamba","ขา"],["🦶","il piede","เท้า"],["🫀","il cuore","หัวใจ"],["🧠","il cervello","สมอง"],["🦴","l'osso","กระดูก"],["💇","i capelli","ผม"],["🙂","la faccia","ใบหน้า"]],
+ "ครอบครัว":[["👨","il padre","พ่อ"],["👩","la madre","แม่"],["👴","il nonno","ปู่ / ตา"],["👵","la nonna","ย่า / ยาย"],["👦","il figlio","ลูกชาย"],["👧","la figlia","ลูกสาว"],["👶","il neonato","ทารก"],["🤵","il marito","สามี"],["👰","la moglie","ภรรยา"],["👬","il fratello","พี่ชาย / น้องชาย"],["👭","la sorella","พี่สาว / น้องสาว"],["👨‍👩‍👧","la famiglia","ครอบครัว"],["💑","la coppia","คู่รัก"]],
+ "อาชีพ":[["🧑‍⚕️","il medico","หมอ"],["💉","l'infermiere","พยาบาล"],["🧑‍🏫","l'insegnante","ครู"],["🧑‍🍳","il cuoco","พ่อครัว"],["👮","il poliziotto","ตำรวจ"],["🧑‍🚒","il pompiere","นักดับเพลิง"],["🧑‍🌾","il contadino","เกษตรกร"],["🧑‍✈️","il pilota","นักบิน"],["🧑‍🚀","l'astronauta","นักบินอวกาศ"],["🧑‍🎤","il cantante","นักร้อง"],["🧑‍🎨","il pittore","จิตรกร"],["🧑‍🔧","il meccanico","ช่างซ่อมรถ"],["🧑‍⚖️","il giudice","ผู้พิพากษา"],["🧑‍💻","il programmatore","โปรแกรมเมอร์"],["🍽️","il cameriere","พนักงานเสิร์ฟ"],["⚽","il calciatore","นักฟุตบอล"],["📮","il postino","บุรุษไปรษณีย์"],["💈","il parrucchiere","ช่างทำผม"]],
+ "สัตว์":[["🐶","il cane","สุนัข"],["🐱","il gatto","แมว"],["🐴","il cavallo","ม้า"],["🐦","l'uccello","นก"],["🐮","la mucca","วัว"],["🐭","il topo","หนู"],["🐑","la pecora","แกะ"],["🐷","il maiale","หมู"],["🐰","il coniglio","กระต่าย"],["🐻","l'orso","หมี"],["🐘","l'elefante","ช้าง"],["🐔","la gallina","ไก่"]],
+ "บ้าน":[["🏠","la casa","บ้าน"],["🚪","la porta","ประตู"],["🪟","la finestra","หน้าต่าง"],["🪑","la sedia","เก้าอี้"],["🛏️","il letto","เตียง"],["🔑","la chiave","กุญแจ"],["🛋️","il divano","โซฟา"],["📕","il libro","หนังสือ"],["💡","la lampadina","หลอดไฟ"],["🕰️","l'orologio","นาฬิกา"],["🛁","la vasca","อ่างอาบน้ำ"]],
+ "เที่ยว":[["🚆","il treno","รถไฟ"],["✈️","l'aereo","เครื่องบิน"],["🚗","la macchina","รถยนต์"],["🚲","la bicicletta","จักรยาน"],["⛵","la barca","เรือ"],["🎫","il biglietto","ตั๋ว"],["🧳","la valigia","กระเป๋าเดินทาง"],["🗺️","la mappa","แผนที่"],["🏨","l'albergo","โรงแรม"],["🏖️","la spiaggia","ชายหาด"],["🌊","il mare","ทะเล"]],
+ "สี":[["#e53935","rosso","สีแดง"],["#1e63d6","blu","สีน้ำเงิน"],["#2e9e4f","verde","สีเขียว"],["#f6d23a","giallo","สีเหลือง"],["#ffffff","bianco","สีขาว"],["#111111","nero","สีดำ"],["#f48fb1","rosa","สีชมพู"],["#fb8c00","arancione","สีส้ม"],["#795548","marrone","สีน้ำตาล"],["#9e9e9e","grigio","สีเทา"]]
+};
+const $=id=>document.getElementById(id);
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const shuffle=a=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
+const store={get(k){try{return localStorage.getItem(k)}catch(e){return null}},set(k,v){try{localStorage.setItem(k,v)}catch(e){}}};
+const ALL="รวมทุกหมวด", cats=[ALL,...Object.keys(DATA)], GOALS=[5,7,10];
+let cat=store.get("duel-cat"); if(!cats.includes(cat)) cat=ALL;
+let goal=Number(store.get("duel-goal"))||7; if(!GOALS.includes(goal)) goal=7;
+["nP","nM"].forEach(id=>{const v=store.get("duel-"+id); if(v) $(id).value=v});
+
+let score={P:0,M:0}, q=null, locked={P:false,M:false}, busy=true, deck=[], timers=[];
+const later=(f,ms)=>timers.push(setTimeout(f,ms));
+const name=k=>($(k==="P"?"nP":"nM").value.trim()||(k==="P"?"Patt":"Matt"));
+
+function chips(){
+  $("cats").innerHTML=cats.map(c=>`<button type="button" data-c="${esc(c)}" aria-pressed="${c===cat}">${esc(c)}</button>`).join("");
+  $("goals").innerHTML=GOALS.map(g=>`<button type="button" data-g="${g}" aria-pressed="${g===goal}">${g} แต้ม</button>`).join("");
+}
+function buildDeck(){
+  const keys=cat===ALL?Object.keys(DATA):[cat];
+  deck=shuffle(keys.flatMap(k=>DATA[k].map(w=>({w,k}))));
+}
+function nextQ(){
+  if(!deck.length) buildDeck();
+  const {w,k}=deck.pop();
+  const others=shuffle(DATA[k].filter(x=>x!==w)).slice(0,3);
+  q={w,opts:shuffle([w,...others])};
+  locked={P:false,M:false};
+  render();busy=false;
+}
+function half(k){
+  const w=q.w, pic=w[0].startsWith("#")?`<span class="sw" style="background:${esc(w[0])}"></span>`:`<span class="pic">${esc(w[0])}</span>`;
+  return `<div class="who"><span>${esc(name(k))}</span><b>${score[k]}</b></div>
+  <div class="q">${pic}<span class="th">${esc(w[2])}</span></div>
+  <div class="opts">${q.opts.map((o,i)=>`<button type="button" class="opt" data-p="${k}" data-i="${i}">${esc(o[1])}</button>`).join("")}</div>
+  <div class="pop"></div>`;
+}
+function render(){
+  for(const k of ["P","M"]){const h=$("h"+k);h.className="half "+k;h.innerHTML=half(k)}
+  $("sP").textContent=score.P;$("sM").textContent=score.M;
+  $("bP").textContent=name("P");$("bM").textContent=name("M");
+}
+const TTS=("speechSynthesis" in window)&&typeof SpeechSynthesisUtterance!=="undefined";
+let ttsWarned=false,ttsUnlocked=false;
+function noTTS(){if(ttsWarned)return;ttsWarned=true;const d=document.createElement("div");d.setAttribute("role","status");
+d.style.cssText="position:fixed;left:50%;bottom:16px;transform:translateX(-50%);z-index:99;max-width:92vw;background:#12224a;color:#fff;font:15px/1.4 Sarabun,sans-serif;padding:12px 16px;border-radius:14px;box-shadow:0 8px 24px rgba(0,0,0,.35);text-align:center";
+d.textContent="เครื่องนี้เล่นเสียงในแอปไม่ได้ ลองเปิดลิงก์เกมใน Chrome หรือ Safari แทน";document.body.appendChild(d);setTimeout(()=>d.remove(),7000)}
+function say(text,lang){
+  if(!TTS){noTTS();return}
+  try{const s=speechSynthesis;if(s.speaking||s.pending)s.cancel();if(s.paused)s.resume();
+    const u=new SpeechSynthesisUtterance(text);u.lang=lang;u.rate=.9;u.volume=1;
+    const vs=s.getVoices(),L=lang.toLowerCase();
+    const v=vs.find(x=>x.lang.replace("_","-").toLowerCase()===L)||vs.find(x=>x.lang.toLowerCase().startsWith(L.slice(0,2)));
+    if(v)u.voice=v;else if(vs.length&&!vs.some(x=>x.lang.toLowerCase().startsWith(L.slice(0,2))))noTTS();
+    s.speak(u)}catch(e){noTTS()}
+}
+if(TTS){try{speechSynthesis.getVoices();speechSynthesis.addEventListener&&speechSynthesis.addEventListener("voiceschanged",()=>{})}catch(e){}}
+document.addEventListener("pointerup",()=>{if(!TTS||ttsUnlocked)return;ttsUnlocked=true;try{const u=new SpeechSynthesisUtterance(" ");u.volume=0;speechSynthesis.speak(u)}catch(e){}},{capture:true});
+function speak(text){
+  if(!$("voice").checked)return;
+  say(text,"it-IT");
+}
+function pop(k,txt){const p=$("h"+k).querySelector(".pop");p.textContent=txt;p.classList.remove("show");void p.offsetWidth;p.classList.add("show")}
+function reveal(){
+  const idx=q.opts.indexOf(q.w);
+  document.querySelectorAll(`.opt[data-i="${idx}"]`).forEach(b=>b.classList.add("right"));
+  document.querySelectorAll(".opt").forEach(b=>b.disabled=true);
+}
+function answer(btn){
+  const k=btn.dataset.p, o=q&&q.opts[btn.dataset.i];
+  if(busy||locked[k]||!o)return;
+  if(o===q.w){
+    busy=true;score[k]++;reveal();
+    $("h"+k).classList.add("win");pop(k,"+1");speak(o[1]);
+    $("s"+k).textContent=score[k];$("h"+k).querySelector(".who b").textContent=score[k];
+    if(score[k]>=goal){later(()=>finish(k),1300)}else later(nextQ,1300);
+  }else{
+    locked[k]=true;btn.classList.add("wrong");
+    $("h"+k).classList.add("lose");
+    $("h"+k).querySelectorAll(".opt").forEach(b=>b.disabled=true);
+    if(locked.P&&locked.M){busy=true;reveal();speak(q.w[1]);later(nextQ,1600)}
+  }
+}
+function countdown(){
+  busy=true;let n=3;const c=$("count");c.textContent=n;c.classList.add("on");
+  const step=()=>{n--;if(n>0){c.textContent=n;later(step,700)}else{c.textContent="Via!";later(()=>{c.classList.remove("on");nextQ()},500)}};
+  later(step,700);
+}
+function startGame(){
+  timers.forEach(clearTimeout);timers=[];
+  ["nP","nM"].forEach(id=>store.set("duel-"+id,$(id).value.trim()));
+  $("stage").classList.toggle("face",$("face").checked);
+  score={P:0,M:0};buildDeck();q={w:["⏱️","","พร้อมไหม?"],opts:[]};render();
+  $("start").classList.remove("on");$("end").classList.remove("on");
+  countdown();
+}
+function finish(k){
+  const o=k==="P"?"M":"P";
+  $("winner").textContent=name(k)+" ชนะ!";
+  $("final").textContent=`${name("P")} ${score.P} : ${score.M} ${name("M")}`;
+  $("endMsg").textContent=score[o]===0?"ไร้พ่าย! Che campione!":score[k]-score[o]===1?"สูสีสุดๆ ต่างกันแค่แต้มเดียว":"Bravissimo! เก่งมาก";
+  $("end").classList.add("on");$("again").focus();
+}
+
+$("stage").addEventListener("pointerdown",e=>{const b=e.target.closest(".opt");if(b){e.preventDefault();answer(b)}});
+$("stage").addEventListener("keydown",e=>{const b=e.target.closest(".opt");if(b&&(e.key==="Enter"||e.key===" ")){e.preventDefault();answer(b)}});
+$("cats").addEventListener("click",e=>{const b=e.target.closest("button");if(!b)return;cat=b.dataset.c;store.set("duel-cat",cat);chips()});
+$("goals").addEventListener("click",e=>{const b=e.target.closest("button");if(!b)return;goal=Number(b.dataset.g);store.set("duel-goal",goal);chips()});
+$("go").addEventListener("click",()=>{speak("Pronti?");startGame()});
+$("again").addEventListener("click",()=>{speak("Pronti?");startGame()});
+$("menu").addEventListener("click",()=>{$("end").classList.remove("on");$("start").classList.add("on")});
+
+chips();
+}
+</script>
+</body>
+</html>

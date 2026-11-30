@@ -1,0 +1,286 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Patt&amp;Matt | Frasi</title>
+<link rel="manifest" href="../manifest.webmanifest">
+<link rel="icon" href="../icon-192.png">
+<link href="https://fonts.googleapis.com/css2?family=Mitr:wght@400;500;600&family=Sarabun:wght@400;600&display=swap" rel="stylesheet">
+<style>
+/* VOICE: friendly puzzle, everyday Italian you can use tomorrow
+   IDEA: word tiles laid on a tiled counter, slotted into a sentence rail
+   PICTURE: the Thai prompt card above a rail that fills with Italian tiles
+   COLOUR and TYPE: cobalt field, white tiles, lemon for placed words, green/red feedback; Mitr + Sarabun
+   LAYOUT: header, progress, prompt, answer rail, tile pool, actions */
+:root{color-scheme:light dark;--bg:light-dark(#1f4fa8,#0c1a3a);--ink:#12224a;--on:#fff;--tile:#fffdf6;--soft:#5a6a92;
+--la:#f6d23a;--lad:#c9a40a;--sky:#8fd3ff;--ok:#3f9a4e;--bad:#e2463a}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;min-height:100dvh;display:grid;place-items:center;background:var(--bg);color:var(--on);font:16px/1.4 Sarabun,"Noto Sans Thai",system-ui,sans-serif;overflow:hidden;
+background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='64' height='64'%3E%3Cg fill='none' stroke='%23ffffff' stroke-opacity='.13' stroke-width='2'%3E%3Cpath d='M32 6c8 10 8 16 0 26-8-10-8-16 0-26zM32 58c8-10 8-16 0-26-8 10-8 16 0 26zM6 32c10-8 16-8 26 0-10 8-16 8-26 0zM58 32c-10-8-16-8-26 0 10 8 16 8 26 0z'/%3E%3Ccircle cx='32' cy='32' r='3'/%3E%3C/g%3E%3C/svg%3E")}
+.stage{position:relative;aspect-ratio:9/16;width:min(100vw,100dvh*9/16);height:min(100dvh,100vw*16/9);container-type:size;display:flex;flex-direction:column;gap:1.5cqh;padding:3cqh 4.5cqw 2.6cqh;overflow:hidden;user-select:none;-webkit-user-select:none}
+header{display:flex;align-items:center;gap:3cqw;flex:none}
+.logo{flex:none;width:8.5cqh;height:8.5cqh;border-radius:50%;object-fit:cover;border:.5cqh solid var(--la);box-shadow:0 .5cqh 0 rgba(0,0,0,.25)}
+h1{font:600 4.6cqh/1.02 Mitr,sans-serif;margin:0}
+.sub{margin:.2cqh 0 0;font-size:1.9cqh;opacity:.88}
+.prog{flex:none;display:flex;align-items:center;gap:2cqw;font:500 1.9cqh Mitr,sans-serif}
+.dots{flex:1;display:flex;gap:1cqw}
+.dots i{flex:1;height:1cqh;border-radius:1cqh;background:rgba(255,255,255,.18)}
+.dots i.d{background:var(--la)}.dots i.c{background:#fff}
+.prompt{flex:none;background:var(--tile);color:var(--ink);border-radius:2.6cqh;padding:2cqh 4cqw;box-shadow:0 .8cqh 0 rgba(0,0,0,.2);display:flex;align-items:center;gap:3cqw;min-height:15cqh}
+.prompt .t{flex:1}
+.prompt small{display:block;font:500 1.7cqh Mitr,sans-serif;color:var(--soft)}
+.prompt .en{display:block;font:500 2.3cqh/1.25 Mitr,sans-serif;color:var(--soft);margin-top:.5cqh}
+.prompt b{display:block;font:600 3.4cqh/1.2 Mitr,sans-serif;text-wrap:balance}
+.spk{flex:none;width:max(44px,6.4cqh);height:max(44px,6.4cqh);border-radius:50%;border:0;background:var(--sky);font-size:2.8cqh;cursor:pointer}
+.rail{flex:none;min-height:17cqh;border:.4cqh dashed rgba(255,255,255,.45);border-radius:2.4cqh;padding:1.4cqh 2.4cqw;display:flex;flex-wrap:wrap;gap:1.2cqh 2cqw;align-content:flex-start;transition:background .2s,border-color .2s}
+.rail:empty::before{content:"แตะคำด้านล่างเพื่อเรียงประโยค";opacity:.6;font-size:1.9cqh;margin:auto}
+.rail.ok{background:var(--ok);border:.4cqh solid var(--ok)}.rail.no{border-color:var(--bad);animation:shake .35s}
+.pool{flex:1;display:flex;flex-wrap:wrap;gap:1.4cqh 2.4cqw;align-content:center;justify-content:center;padding-top:.6cqh}
+.w{font:500 2.7cqh/1 Mitr,sans-serif;min-height:max(44px,6.4cqh);padding:0 3.4cqw;border-radius:1.6cqh;border:0;background:var(--tile);color:var(--ink);cursor:pointer;box-shadow:0 .6cqh 0 rgba(0,0,0,.25);transition:transform .12s}
+.w:active{transform:translateY(.3cqh)}
+.rail .w{background:var(--la);box-shadow:0 .6cqh 0 var(--lad)}
+.rail .w.bad{background:var(--bad);color:#fff;box-shadow:0 .6cqh 0 #a32a20}
+.rail .w.hint{background:var(--sky);box-shadow:0 .6cqh 0 #4aa6e0}
+.rail.ok .w{background:#fff;box-shadow:none}
+.pool .w.used{visibility:hidden}
+.w:focus-visible,.btn:focus-visible,.spk:focus-visible{outline:3px solid #fff;outline-offset:2px}
+.fb{flex:none;min-height:6cqh;border-radius:1.8cqh;padding:.8cqh 3cqw;font-size:max(13px,1.9cqh);display:flex;align-items:center;justify-content:center;text-align:center;background:rgba(255,255,255,.1)}
+.fb.ok{background:var(--ok)}.fb.no{background:var(--bad)}
+.fb b{font-family:Mitr,sans-serif;font-weight:600}
+.acts{flex:none;display:grid;grid-template-columns:1fr 1fr 1.4fr;gap:2.4cqw}
+.btn{font:600 max(15px,2.3cqh) Mitr,sans-serif;min-height:max(46px,6cqh);padding:0 3cqw;border-radius:1.8cqh;border:0;background:var(--la);color:var(--ink);cursor:pointer;box-shadow:0 .6cqh 0 var(--lad)}
+.btn.s{background:transparent;color:#fff;box-shadow:none;border:2px solid rgba(255,255,255,.5)}
+.btn:disabled{opacity:.45;cursor:default}
+.ov{position:absolute;inset:0;background:var(--bg);display:none;flex-direction:column;align-items:center;justify-content:center;gap:1.6cqh;padding:3cqh 7cqw;text-align:center;z-index:5}
+.ov.on{display:flex}
+.ov .logo{width:14cqh;height:14cqh;border-width:.7cqh}
+.ov h2{font:600 5.4cqh/1.05 Mitr,sans-serif;margin:0}
+.ov p{margin:0;font-size:2cqh;opacity:.9}
+.ov .btn{padding:0 8cqw}
+.lab{font:500 1.9cqh Mitr,sans-serif;opacity:.85;margin-top:.4cqh}
+.chips{display:flex;flex-wrap:wrap;gap:1.2cqw;justify-content:center}
+.chips button{font:500 max(14px,1.9cqh) Mitr,sans-serif;min-height:max(40px,4.6cqh);padding:0 3cqw;border-radius:999px;border:2px solid rgba(255,255,255,.4);background:transparent;color:#fff;cursor:pointer}
+.chips button[aria-pressed=true]{background:var(--la);border-color:var(--la);color:var(--ink)}
+.opt2{display:flex;flex-direction:column;align-items:flex-start}
+.opt2 label{display:flex;gap:1.6cqw;align-items:center;min-height:44px;cursor:pointer;font-size:max(14px,1.9cqh)}
+.opt2 input{width:20px;height:20px;accent-color:var(--la)}
+.stars{font-size:6.5cqh;letter-spacing:1.5cqw;color:var(--la);text-shadow:0 .3cqh 0 var(--lad)}
+.res{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:2cqw;width:100%}
+.stat{background:rgba(255,255,255,.12);border-radius:1.8cqh;padding:.7cqh 1cqw}
+.stat b{display:block;font:600 3cqh/1.1 Mitr,sans-serif;font-variant-numeric:tabular-nums}
+.stat span{font-size:max(12px,1.6cqh);opacity:.85}
+.rev{width:100%;max-height:26cqh;overflow-y:auto;background:rgba(255,255,255,.1);border-radius:1.8cqh;padding:.6cqh 3cqw;text-align:left;font-size:max(13px,1.8cqh)}
+.rev div{padding:.7cqh 0;border-bottom:1px solid rgba(255,255,255,.12)}
+.rev div:last-child{border:0}
+.rev b{font-family:Mitr,sans-serif;font-weight:500;color:var(--la)}
+.rev span{display:block;opacity:.85}
+@keyframes shake{25%{transform:translateX(-8px)}75%{transform:translateX(8px)}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+.home{position:absolute;top:2.4cqh;right:4cqw;z-index:9;width:max(40px,5.6cqh);height:max(40px,5.6cqh);border-radius:50%;background:rgba(255,255,255,.16);color:#fff;display:grid;place-items:center;text-decoration:none;font:600 2.6cqh Mitr,sans-serif;border:2px solid rgba(255,255,255,.4)}.home:focus-visible{outline:3px solid #fff;outline-offset:2px}
+</style>
+</head>
+<body>
+<div class="stage" id="stage">
+  <a class="home" href="../index.html" aria-label="กลับหน้ารวมเกม" title="หน้ารวมเกม"><svg width="55%" height="55%" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M3 11l9-8 9 8"/><path d="M5 10v10h14V10"/></svg></a>
+  <header>
+    <img class="logo" src="../logo.jpg" alt="Patt และ Matt">
+    <div><h1>Frasi</h1><p class="sub">Patt&amp;Matt · 🇹🇭 🇬🇧 → 🇮🇹 · เรียงประโยค</p></div>
+  </header>
+  <div class="prog"><span id="num">1/8</span><div class="dots" id="dots"></div><span id="starSum">★ 0</span></div>
+  <div class="prompt">
+    <div class="t"><small>แปลเป็นภาษาอิตาลี</small><b id="th"></b><span class="en" id="en"></span></div>
+    <button class="spk" id="spk" type="button" aria-label="ฟังประโยคภาษาอิตาลี">🔊</button>
+  </div>
+  <div class="rail" id="rail" aria-label="ประโยคของคุณ"></div>
+  <div class="pool" id="pool" aria-label="คำให้เลือก"></div>
+  <div class="fb" id="fb">แตะคำเพื่อวาง · แตะคำในแถวเพื่อเอาออก</div>
+  <div class="acts">
+    <button class="btn s" id="hint" type="button">💡 ใบ้</button>
+    <button class="btn s" id="clear" type="button">ล้าง</button>
+    <button class="btn" id="next" type="button" disabled>ต่อไป →</button>
+  </div>
+
+  <div class="ov on" id="start" role="dialog">
+    <img class="logo" src="../logo.jpg" alt="">
+    <h2>Frasi</h2>
+    <p>ดูประโยคภาษาไทยและอังกฤษ แล้วแตะคำอิตาลีเรียงให้เป็นประโยคที่ถูก</p>
+    <div class="lab">หมวด</div>
+    <div class="chips" id="cats"></div>
+    <div class="opt2"><label><input type="checkbox" id="showEn" checked> แสดงภาษาอังกฤษ 🇬🇧</label><label><input type="checkbox" id="voice" checked> อ่านประโยคเมื่อตอบถูก 🇮🇹</label></div>
+    <button class="btn" id="go">เริ่มเลย!</button>
+  </div>
+
+  <div class="ov" id="end" role="dialog" aria-live="polite">
+    <div class="stars" id="stars"></div>
+    <h2 id="endTitle">Bravissimo!</h2>
+    <div class="res" id="res"></div>
+    <div class="rev" id="rev"></div>
+    <button class="btn" id="again">เล่นอีกรอบ</button>
+    <button class="btn s" id="menu">เปลี่ยนหมวด</button>
+  </div>
+</div>
+
+<script>
+{
+// [Italian, Thai, accepted alternatives]
+const SETS={
+ "ร้านอาหาร":[
+  ["Vorrei un caffè, per favore.","ขอกาแฟหนึ่งแก้ว",["per favore vorrei un caffè"]],
+  ["Il conto, per favore.","ขอเช็กบิลด้วย",["per favore il conto"]],
+  ["Posso vedere il menù?","ขอดูเมนูได้ไหม"],
+  ["Un tavolo per due persone.","ขอโต๊ะสำหรับสองคน"],
+  ["È molto buono!","อร่อยมาก!"],
+  ["Vorrei una pizza margherita.","ขอพิซซ่ามาร์เกริต้าหนึ่งถาด"],
+  ["Non mangio la carne.","ฉันไม่กินเนื้อสัตว์"],
+  ["Dov'è il bagno?","ห้องน้ำอยู่ที่ไหน"],
+  ["Un bicchiere di vino rosso.","ไวน์แดงหนึ่งแก้ว"]],
+ "ทักทาย":[
+  ["Ciao, come stai?","สวัสดี สบายดีไหม"],
+  ["Mi chiamo Patt.","ฉันชื่อแพท"],
+  ["Vengo dalla Thailandia.","ฉันมาจากประเทศไทย"],
+  ["Piacere di conoscerti.","ยินดีที่ได้รู้จัก"],
+  ["Parlo un po' di italiano.","ฉันพูดภาษาอิตาลีได้นิดหน่อย"],
+  ["Non capisco, puoi ripetere?","ไม่เข้าใจ พูดอีกทีได้ไหม"],
+  ["Buona giornata a tutti!","ขอให้ทุกคนมีวันที่ดี!"],
+  ["Ci vediamo domani.","แล้วเจอกันพรุ่งนี้"]],
+ "เที่ยว":[
+  ["Dov'è la stazione?","สถานีรถไฟอยู่ที่ไหน"],
+  ["Un biglietto per Roma, per favore.","ขอตั๋วไปโรมหนึ่งใบ"],
+  ["A che ora parte il treno?","รถไฟออกกี่โมง"],
+  ["Quanto costa questo?","อันนี้ราคาเท่าไหร่"],
+  ["Vorrei prenotare una camera.","ฉันอยากจองห้องพัก"],
+  ["Mi sono perso.","ฉันหลงทาง"],
+  ["È lontano da qui?","ไกลจากที่นี่ไหม"],
+  ["Andiamo al mare!","ไปทะเลกันเถอะ!"]],
+ "คู่รัก":[
+  ["Ti amo tanto.","ฉันรักเธอมาก"],
+  ["Sei bellissima.","เธอสวยมาก"],
+  ["Mi manchi molto.","ฉันคิดถึงเธอมาก"],
+  ["Vuoi uscire con me?","ไปเที่ยวกับฉันไหม"],
+  ["Sei il mio amore.","เธอคือที่รักของฉัน"],
+  ["Andiamo a cena stasera?","คืนนี้ไปกินข้าวเย็นกันไหม"],
+  ["Sei la persona più importante.","เธอคือคนที่สำคัญที่สุด"]]
+};
+const EN={
+"Vorrei un caffè, per favore.":"I'd like a coffee, please.","Il conto, per favore.":"The bill, please.","Posso vedere il menù?":"Can I see the menu?",
+"Un tavolo per due persone.":"A table for two people.","È molto buono!":"It's very good!","Vorrei una pizza margherita.":"I'd like a margherita pizza.",
+"Non mangio la carne.":"I don't eat meat.","Dov'è il bagno?":"Where is the bathroom?","Un bicchiere di vino rosso.":"A glass of red wine.",
+"Ciao, come stai?":"Hi, how are you?","Mi chiamo Patt.":"My name is Patt.","Vengo dalla Thailandia.":"I come from Thailand.",
+"Piacere di conoscerti.":"Nice to meet you.","Parlo un po' di italiano.":"I speak a little Italian.","Non capisco, puoi ripetere?":"I don't understand, can you repeat?",
+"Buona giornata a tutti!":"Have a nice day, everyone!","Ci vediamo domani.":"See you tomorrow.",
+"Dov'è la stazione?":"Where is the station?","Un biglietto per Roma, per favore.":"A ticket to Rome, please.","A che ora parte il treno?":"What time does the train leave?",
+"Quanto costa questo?":"How much is this?","Vorrei prenotare una camera.":"I'd like to book a room.","Mi sono perso.":"I'm lost.",
+"È lontano da qui?":"Is it far from here?","Andiamo al mare!":"Let's go to the sea!",
+"Ti amo tanto.":"I love you so much.","Sei bellissima.":"You're very beautiful.","Mi manchi molto.":"I miss you a lot.",
+"Vuoi uscire con me?":"Do you want to go out with me?","Sei il mio amore.":"You are my love.","Andiamo a cena stasera?":"Shall we go to dinner tonight?",
+"Sei la persona più importante.":"You're the most important person."};
+const TTS=("speechSynthesis" in window)&&typeof SpeechSynthesisUtterance!=="undefined";
+let ttsWarned=false,ttsUnlocked=false;
+function noTTS(){if(ttsWarned)return;ttsWarned=true;const d=document.createElement("div");d.setAttribute("role","status");
+d.style.cssText="position:fixed;left:50%;bottom:16px;transform:translateX(-50%);z-index:99;max-width:92vw;background:#12224a;color:#fff;font:15px/1.4 Sarabun,sans-serif;padding:12px 16px;border-radius:14px;box-shadow:0 8px 24px rgba(0,0,0,.35);text-align:center";
+d.textContent="เครื่องนี้เล่นเสียงในแอปไม่ได้ ลองเปิดลิงก์เกมใน Chrome หรือ Safari แทน";document.body.appendChild(d);setTimeout(()=>d.remove(),7000)}
+function say(text,lang){
+  if(!TTS){noTTS();return}
+  try{const s=speechSynthesis;if(s.speaking||s.pending)s.cancel();if(s.paused)s.resume();
+    const u=new SpeechSynthesisUtterance(text);u.lang=lang;u.rate=.9;u.volume=1;
+    const vs=s.getVoices(),L=lang.toLowerCase();
+    const v=vs.find(x=>x.lang.replace("_","-").toLowerCase()===L)||vs.find(x=>x.lang.toLowerCase().startsWith(L.slice(0,2)));
+    if(v)u.voice=v;else if(vs.length&&!vs.some(x=>x.lang.toLowerCase().startsWith(L.slice(0,2))))noTTS();
+    s.speak(u)}catch(e){noTTS()}
+}
+if(TTS){try{speechSynthesis.getVoices();speechSynthesis.addEventListener&&speechSynthesis.addEventListener("voiceschanged",()=>{})}catch(e){}}
+document.addEventListener("pointerup",()=>{if(!TTS||ttsUnlocked)return;ttsUnlocked=true;try{const u=new SpeechSynthesisUtterance(" ");u.volume=0;speechSynthesis.speak(u)}catch(e){}},{capture:true});
+
+function speak(text){if($("voice").checked)say(text,"it-IT")}
+const $=id=>document.getElementById(id);
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const shuffle=a=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
+const store={get(k){try{return localStorage.getItem(k)}catch(e){return null}},set(k,v){try{localStorage.setItem(k,v)}catch(e){}}};
+const fmt=s=>Math.floor(s/60)+":"+String(s%60).padStart(2,"0");
+const ALL="รวมทุกหมวด",cats=[ALL,...Object.keys(SETS)],PER=8;
+const PROPER=new Set(["Patt","Roma","Thailandia"]);
+const norm=s=>s.replace(/[?!.,]/g,"").trim().split(/\s+/).map(w=>PROPER.has(w)?w:w.toLowerCase());
+let cat=store.get("frasi-cat");if(!cats.includes(cat))cat=ALL;
+
+let list=[],idx=0,cur=null,tiles=[],placed=[],errors=0,hints=0,solved=false,stars=[],t0=0;
+
+function chips(){$("cats").innerHTML=cats.map(c=>`<button type="button" data-c="${esc(c)}" aria-pressed="${c===cat}">${esc(c)}</button>`).join("")}
+function dots(){$("dots").innerHTML=list.map((_,i)=>`<i class="${i<idx?"d":i===idx?"c":""}"></i>`).join("");$("num").textContent=Math.min(idx+1,list.length)+"/"+list.length;$("starSum").textContent="★ "+stars.reduce((a,b)=>a+b,0)}
+function load(){
+  cur=list[idx];const words=norm(cur[0]);
+  let order=shuffle(words.map((w,i)=>({w,i})));
+  if(words.length>1&&order.every((o,k)=>o.i===k))order=order.reverse();
+  tiles=order;placed=[];errors=0;hints=0;solved=false;
+  $("th").textContent=cur[1];$("en").textContent=$("showEn").checked?"🇬🇧 "+(EN[cur[0]]||""):"";
+  $("rail").className="rail";$("fb").className="fb";$("fb").textContent="แตะคำเพื่อวาง · แตะคำในแถวเพื่อเอาออก";
+  $("next").disabled=true;$("hint").disabled=false;$("clear").disabled=false;
+  draw();dots();
+}
+function draw(){
+  $("rail").innerHTML=placed.map((p,k)=>`<button type="button" class="w${p.hint?" hint":""}${p.bad?" bad":""}" data-r="${k}">${esc(tiles[p.t].w)}</button>`).join("");
+  $("pool").innerHTML=tiles.map((t,k)=>`<button type="button" class="w${placed.some(p=>p.t===k)?" used":""}" data-t="${k}" ${placed.some(p=>p.t===k)?'tabindex="-1" aria-hidden="true"':""}>${esc(t.w)}</button>`).join("");
+}
+function put(k){if(solved||placed.some(p=>p.t===k))return;placed.forEach(p=>p.bad=false);placed.push({t:k});$("rail").classList.remove("no");draw();if(placed.length===tiles.length)check()}
+function take(r){if(solved||placed[r].hint)return;placed.splice(r,1);placed.forEach(p=>p.bad=false);$("rail").classList.remove("no");$("fb").className="fb";$("fb").textContent="แตะคำเพื่อวาง · แตะคำในแถวเพื่อเอาออก";draw()}
+function check(){
+  const ans=placed.map(p=>tiles[p.t].w).join(" ");
+  const okList=[norm(cur[0]).join(" "),...(cur[2]||[]).map(a=>norm(a).join(" "))];
+  if(okList.includes(ans)){
+    solved=true;const s=Math.max(1,3-errors-hints);stars.push(s);
+    $("rail").className="rail ok";$("fb").className="fb ok";
+    $("fb").innerHTML=`<span><b>${esc(cur[0])}</b> · ${"★".repeat(s)}</span>`;
+    speak(cur[0]);draw();
+    $("next").disabled=false;$("hint").disabled=true;$("clear").disabled=true;$("next").focus();dots();$("starSum").textContent="★ "+stars.reduce((a,b)=>a+b,0);
+  }else{
+    errors++;const right=norm(cur[0]);
+    placed.forEach((p,k)=>p.bad=tiles[p.t].w!==right[k]);
+    const r=$("rail");r.classList.remove("no");void r.offsetWidth;r.classList.add("no");
+    $("fb").className="fb no";$("fb").textContent="ยังไม่ถูก คำสีแดงอยู่ผิดตำแหน่ง แตะเพื่อเอาออกแล้วลองใหม่";
+    draw();
+  }
+}
+function hint(){
+  if(solved)return;const right=norm(cur[0]);
+  let k=0;while(k<placed.length&&tiles[placed[k].t].w===right[k])k++;
+  placed=placed.slice(0,k);
+  const t=tiles.findIndex((x,i)=>x.w===right[k]&&!placed.some(p=>p.t===i));
+  if(t<0)return;placed.push({t,hint:true});hints++;
+  $("fb").className="fb";$("fb").textContent="ใบ้แล้ว 1 คำ (ดาวลดลง)";
+  $("rail").classList.remove("no");draw();if(placed.length===tiles.length)check();
+}
+function next(){idx++;if(idx>=list.length)finish();else load()}
+function begin(){
+  const pool=cat===ALL?Object.values(SETS).flat():SETS[cat];
+  list=shuffle(pool).slice(0,PER);idx=0;stars=[];t0=Date.now();
+  $("start").classList.remove("on");$("end").classList.remove("on");load();
+}
+function finish(){
+  const tot=stars.reduce((a,b)=>a+b,0),max=list.length*3,pct=tot/max;
+  const big=pct>=.9?3:pct>=.6?2:1;
+  $("stars").textContent="★".repeat(big)+"☆".repeat(3-big);
+  $("endTitle").textContent=big===3?"Perfetto!":big===2?"Bravo!":"Forza! ลองอีกรอบ";
+  const secs=Math.round((Date.now()-t0)/1000),key="frasi-best-"+cat,prev=Number(store.get(key))||0;
+  if(tot>prev)store.set(key,tot);
+  $("res").innerHTML=`<div class="stat"><b>${tot}/${max}</b><span>ดาว</span></div><div class="stat"><b>${fmt(secs)}</b><span>เวลา</span></div><div class="stat"><b>${Math.max(prev,tot)}</b><span>ดีที่สุด</span></div>`;
+  $("rev").innerHTML=list.map((s,i)=>`<div><b>${esc(s[0])}</b> <span>${esc(s[1])} · ${esc(EN[s[0]]||"")} · ${"★".repeat(stars[i]||0)}</span></div>`).join("");
+  $("end").classList.add("on");$("again").focus();
+}
+
+$("pool").addEventListener("click",e=>{const b=e.target.closest(".w");if(b)put(Number(b.dataset.t))});
+$("rail").addEventListener("click",e=>{const b=e.target.closest(".w");if(b)take(Number(b.dataset.r))});
+$("hint").addEventListener("click",hint);
+$("clear").addEventListener("click",()=>{if(solved)return;placed=placed.filter(p=>p.hint);placed.forEach(p=>p.bad=false);$("rail").classList.remove("no");draw()});
+$("next").addEventListener("click",next);
+$("spk").addEventListener("click",()=>{if(cur)say(cur[0],"it-IT")});
+$("cats").addEventListener("click",e=>{const b=e.target.closest("button");if(!b)return;cat=b.dataset.c;store.set("frasi-cat",cat);chips()});
+$("go").addEventListener("click",()=>{speak("Iniziamo!");begin()});
+$("again").addEventListener("click",begin);
+$("menu").addEventListener("click",()=>{$("end").classList.remove("on");$("start").classList.add("on")});
+
+chips();list=[SETS["ร้านอาหาร"][0]];idx=0;load();
+}
+</script>
+</body>
+</html>

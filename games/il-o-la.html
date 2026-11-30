@@ -1,0 +1,378 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Patt&amp;Matt | il o la?</title>
+<link rel="manifest" href="../manifest.webmanifest">
+<link rel="icon" href="../icon-192.png">
+<link href="https://fonts.googleapis.com/css2?family=Mitr:wght@400;500;600&family=Sarabun:wght@400;600&display=swap" rel="stylesheet">
+<style>
+/* VOICE: snappy quiz-show challenge, "can you beat us?"
+   IDEA: one big majolica tile you flick left (il) or right (la)
+   PICTURE: the swipe card — blank article slot, the noun, its picture — with il/la wings either side
+   COLOUR and TYPE: cobalt field, sky for il, lemon for la, green/red feedback; Mitr + Sarabun
+   LAYOUT: header, stats, card fills the middle, feedback line, two big buttons */
+:root{color-scheme:light dark;--bg:light-dark(#1f4fa8,#0c1a3a);--ink:#12224a;--on:#fff;--tile:#fffdf6;--soft:#5a6a92;
+--il:#8fd3ff;--ild:#4aa6e0;--la:#f6d23a;--lad:#c9a40a;--ok:#3f9a4e;--bad:#e2463a}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;min-height:100dvh;display:grid;place-items:center;background:var(--bg);color:var(--on);font:16px/1.4 Sarabun,"Noto Sans Thai",system-ui,sans-serif;overflow:hidden;
+background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='64' height='64'%3E%3Cg fill='none' stroke='%23ffffff' stroke-opacity='.13' stroke-width='2'%3E%3Cpath d='M32 6c8 10 8 16 0 26-8-10-8-16 0-26zM32 58c8-10 8-16 0-26-8 10-8 16 0 26zM6 32c10-8 16-8 26 0-10 8-16 8-26 0zM58 32c-10-8-16-8-26 0 10 8 16 8 26 0z'/%3E%3Ccircle cx='32' cy='32' r='3'/%3E%3C/g%3E%3C/svg%3E")}
+.stage{position:relative;aspect-ratio:9/16;width:min(100vw,100dvh*9/16);height:min(100dvh,100vw*16/9);container-type:size;display:flex;flex-direction:column;gap:1.5cqh;padding:3cqh 4.5cqw 2.6cqh;overflow:hidden;user-select:none;-webkit-user-select:none}
+header{display:flex;align-items:center;gap:3cqw;flex:none}
+.logo{flex:none;width:8.5cqh;height:8.5cqh;border-radius:50%;object-fit:cover;border:.5cqh solid var(--la);box-shadow:0 .5cqh 0 rgba(0,0,0,.25)}
+h1{font:600 4.6cqh/1.02 Mitr,sans-serif;margin:0}
+.sub{margin:.2cqh 0 0;font-size:1.9cqh;opacity:.88}
+.stats{flex:none;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:2cqw}
+.stat{background:rgba(255,255,255,.12);border-radius:1.8cqh;padding:.7cqh 1cqw;text-align:center}
+.stat b{display:block;font:600 3.2cqh/1.1 Mitr,sans-serif;font-variant-numeric:tabular-nums;white-space:nowrap}
+.stat span{font-size:max(12px,1.6cqh);opacity:.85}
+.stat.hot b{color:var(--la)}
+.bar{flex:none;height:1cqh;border-radius:1cqh;background:rgba(255,255,255,.15);overflow:hidden}
+.bar i{display:block;height:100%;width:100%;background:var(--la);transform-origin:left;transition:transform .25s linear}
+.bar.low i{background:var(--bad)}
+.arena{flex:1;position:relative;display:grid;place-items:center}
+.wing{position:absolute;top:50%;transform:translateY(-50%);font:600 3.4cqh Mitr,sans-serif;opacity:.55;transition:opacity .15s,transform .15s}
+.wing.l{left:0;color:var(--il)}.wing.r{right:0;color:var(--la)}
+.wing.on{opacity:1;transform:translateY(-50%) scale(1.25)}
+.card{position:relative;width:74cqw;height:100%;max-height:44cqh;background:var(--tile);color:var(--ink);border-radius:3cqh;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:1cqh;padding:2cqh 4cqw;text-align:center;
+box-shadow:0 1cqh 0 rgba(0,0,0,.2),0 2cqh 4cqh rgba(0,0,0,.25);touch-action:none;cursor:grab;will-change:transform;border:.6cqh solid #fff}
+.card.drag{cursor:grabbing}
+.card.anim{transition:transform .28s ease,opacity .28s ease}
+.card.il{border-color:var(--il)}.card.la{border-color:var(--la)}
+.card.right{border-color:var(--ok)}.card.wrong{border-color:var(--bad)}
+.card .pic{font-size:9cqh;line-height:1}
+.card .word{font:600 6cqh/1.05 Mitr,sans-serif;display:flex;align-items:baseline;gap:2cqw;flex-wrap:wrap;justify-content:center}
+.slot{display:inline-block;min-width:9cqw;border-bottom:.6cqh solid var(--soft);color:var(--soft);font-size:5cqh;text-align:center}
+.slot.ok{color:var(--ok);border-color:var(--ok)}.slot.no{color:var(--bad);border-color:var(--bad)}
+.card .th{font:400 2.3cqh Sarabun,sans-serif;color:var(--soft)}
+.stamp{position:absolute;top:2cqh;font:600 3.2cqh Mitr,sans-serif;padding:.4cqh 2.4cqw;border-radius:1cqh;border:.4cqh solid;opacity:0;transform:rotate(-10deg)}
+.stamp.l{left:3cqw;color:var(--ild);border-color:var(--ild)}.stamp.r{right:3cqw;color:var(--lad);border-color:var(--lad);transform:rotate(10deg)}
+.fb{flex:none;min-height:6.4cqh;border-radius:1.8cqh;padding:.8cqh 3cqw;font-size:max(13px,1.9cqh);line-height:1.35;display:flex;align-items:center;justify-content:center;text-align:center;background:rgba(255,255,255,.1)}
+.fb.ok{background:var(--ok)}.fb.no{background:var(--bad)}
+.fb b{font-family:Mitr,sans-serif;font-weight:600}
+.btns{flex:none;display:grid;grid-template-columns:1fr 1fr;gap:3cqw}
+.big{font:600 5cqh/1 Mitr,sans-serif;min-height:10cqh;border:0;border-radius:2.4cqh;cursor:pointer;color:var(--ink);display:flex;align-items:center;justify-content:center;gap:2cqw}
+.big small{font:500 1.8cqh Mitr,sans-serif;opacity:.75}
+.big.il{background:var(--il);box-shadow:0 .8cqh 0 var(--ild)}.big.la{background:var(--la);box-shadow:0 .8cqh 0 var(--lad)}
+.big:active{transform:translateY(.4cqh);box-shadow:0 .4cqh 0 rgba(0,0,0,.2)}
+.big:focus-visible,.btn:focus-visible{outline:3px solid #fff;outline-offset:2px}
+.ov{position:absolute;inset:0;background:var(--bg);display:none;flex-direction:column;align-items:center;justify-content:center;gap:1.6cqh;padding:3cqh 7cqw;text-align:center;z-index:5}
+.ov.on{display:flex}
+.ov .logo{width:14cqh;height:14cqh;border-width:.7cqh}
+.ov h2{font:600 5.4cqh/1.05 Mitr,sans-serif;margin:0}
+.ov p{margin:0;font-size:2cqh;opacity:.9}
+.how{display:grid;grid-template-columns:1fr 1fr;gap:2.4cqw;width:100%}
+.how div{border-radius:1.8cqh;padding:1.2cqh 2cqw;color:var(--ink);font-size:max(13px,1.8cqh)}
+.how b{display:block;font:600 3.4cqh Mitr,sans-serif}
+.lab{font:500 1.9cqh Mitr,sans-serif;opacity:.85;margin-top:.4cqh}
+.chips{display:flex;flex-wrap:wrap;gap:1.2cqw;justify-content:center}
+.chips button{font:500 max(14px,1.9cqh) Mitr,sans-serif;min-height:max(40px,4.6cqh);padding:0 3cqw;border-radius:999px;border:2px solid rgba(255,255,255,.4);background:transparent;color:#fff;cursor:pointer}
+.chips button[aria-pressed=true]{background:var(--la);border-color:var(--la);color:var(--ink)}
+.opt2 label{display:flex;gap:1.6cqw;align-items:center;min-height:44px;cursor:pointer;font-size:max(14px,1.9cqh)}
+.opt2 input{width:20px;height:20px;accent-color:var(--la)}
+.btn{font:600 max(16px,2.6cqh) Mitr,sans-serif;min-height:max(48px,6cqh);padding:0 8cqw;border-radius:2cqh;border:0;background:var(--la);color:var(--ink);cursor:pointer;box-shadow:0 .7cqh 0 var(--lad)}
+.btn.s{background:transparent;color:#fff;box-shadow:none;border:2px solid rgba(255,255,255,.5);font-size:max(15px,2.1cqh)}
+.score{font:600 12cqh/1 Mitr,sans-serif;color:var(--la);text-shadow:0 .6cqh 0 rgba(0,0,0,.25)}
+.res{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:2cqw;width:100%}
+.miss{width:100%;max-height:22cqh;overflow-y:auto;background:rgba(255,255,255,.1);border-radius:1.8cqh;padding:1cqh 3cqw;text-align:left;font-size:max(13px,1.8cqh)}
+.miss:empty{display:none}
+.miss div{display:flex;gap:2cqw;padding:.5cqh 0;border-bottom:1px solid rgba(255,255,255,.12)}
+.miss div:last-child{border:0}
+.miss b{font-family:Mitr,sans-serif;font-weight:600;color:var(--la);white-space:nowrap}
+@keyframes shake{25%{transform:translateX(-8px)}75%{transform:translateX(8px)}}
+.shake{animation:shake .3s}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+.home{position:absolute;top:2.4cqh;right:4cqw;z-index:9;width:max(40px,5.6cqh);height:max(40px,5.6cqh);border-radius:50%;background:rgba(255,255,255,.16);color:#fff;display:grid;place-items:center;text-decoration:none;font:600 2.6cqh Mitr,sans-serif;border:2px solid rgba(255,255,255,.4)}.home:focus-visible{outline:3px solid #fff;outline-offset:2px}
+</style>
+</head>
+<body>
+<div class="stage" id="stage">
+  <a class="home" href="../index.html" aria-label="กลับหน้ารวมเกม" title="หน้ารวมเกม"><svg width="55%" height="55%" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M3 11l9-8 9 8"/><path d="M5 10v10h14V10"/></svg></a>
+  <header>
+    <img class="logo" src="../logo.jpg" alt="Patt และ Matt">
+    <div><h1>il o la?</h1><p class="sub">Patt&amp;Matt · 🇹🇭 Thai-🇮🇹 Ita · ทายเพศคำ</p></div>
+  </header>
+  <div class="stats">
+    <div class="stat" id="stT"><b id="time">0:30</b><span id="timeL">เวลา</span></div>
+    <div class="stat"><b id="score">0</b><span>คะแนน</span></div>
+    <div class="stat" id="stS"><b id="streak">0</b><span>ถูกติดกัน</span></div>
+  </div>
+  <div class="bar" id="bar"><i id="barI"></i></div>
+  <div class="arena" id="arena">
+    <span class="wing l" id="wl">← il</span>
+    <span class="wing r" id="wr">la →</span>
+    <div class="card" id="card"></div>
+  </div>
+  <div class="fb" id="fb">ปัดซ้าย = <b>il</b> · ปัดขวา = <b>la</b></div>
+  <div class="btns">
+    <button class="big il" id="bIl" type="button"><small>←</small>il</button>
+    <button class="big la" id="bLa" type="button">la<small>→</small></button>
+  </div>
+
+  <div class="ov on" id="start" role="dialog">
+    <img class="logo" src="../logo.jpg" alt="">
+    <h2>il o la?</h2>
+    <p>คำนามอิตาลีมีเพศ ทายให้ถูกว่าใช้ il (เพศชาย) หรือ la (เพศหญิง)</p>
+    <div class="how">
+      <div style="background:var(--il)"><b>← il</b>เพศชาย · ปัดซ้าย</div>
+      <div style="background:var(--la)"><b>la →</b>เพศหญิง · ปัดขวา</div>
+    </div>
+    <div class="lab">โหมด</div>
+    <div class="chips" id="modes"></div>
+    <div class="opt2"><label><input type="checkbox" id="voice" checked> อ่านออกเสียงคำตอบ 🇮🇹</label></div>
+    <button class="btn" id="go">เริ่มเลย!</button>
+  </div>
+
+  <div class="ov" id="end" role="dialog" aria-live="polite">
+    <h2 id="endTitle">หมดเวลา!</h2>
+    <div class="score" id="final">0</div>
+    <p id="endMsg"></p>
+    <div class="res" id="res"></div>
+    <div class="miss" id="miss"></div>
+    <button class="btn" id="again">ท้าอีกรอบ</button>
+    <button class="btn s" id="menu">เปลี่ยนโหมด</button>
+  </div>
+</div>
+
+<script>
+{
+// [article, noun, Thai, picture, tip]
+const WORDS=[
+["il","libro","หนังสือ","📕"],["il","gatto","แมว","🐱"],["il","vino","ไวน์","🍷"],["il","letto","เตียง","🛏️"],["il","treno","รถไฟ","🚆"],
+["il","piatto","จาน","🍽️"],["il","cucchiaio","ช้อน","🥄"],["il","formaggio","ชีส","🧀"],["il","gelato","ไอศกรีม","🍦"],["il","divano","โซฟา","🛋️"],
+["il","coltello","มีด","🔪"],["il","biglietto","ตั๋ว","🎫"],["il","cavallo","ม้า","🐴"],["il","topo","หนู","🐭"],["il","maiale","หมู","🐷"],
+["il","bicchiere","แก้ว","🥃"],["il","cane","สุนัข","🐶"],["il","pesce","ปลา","🐟"],["il","pane","ขนมปัง","🍞"],["il","latte","นม","🥛"],
+["il","mare","ทะเล","🌊"],["il","sole","ดวงอาทิตย์","☀️"],["il","fiore","ดอกไม้","🌸"],["il","limone","มะนาว","🍋"],["il","cuore","หัวใจ","❤️"],
+["il","caffè","กาแฟ","☕","คำนี้ต้องจำ: il caffè เป็นเพศชาย"],
+["il","problema","ปัญหา","❓","คำลงท้าย -ma ที่มาจากภาษากรีกเป็นเพศชาย"],
+["il","programma","รายการ / โปรแกรม","📋","คำลงท้าย -ma ที่มาจากภาษากรีกเป็นเพศชาย"],
+["il","clima","ภูมิอากาศ","🌡️","คำลงท้าย -ma ที่มาจากภาษากรีกเป็นเพศชาย"],
+["il","pianeta","ดาวเคราะห์","🪐","ข้อยกเว้น! ลงท้าย -a แต่เป็นเพศชาย"],
+["il","papà","พ่อ","👨","หมายถึงผู้ชาย จึงเป็นเพศชาย แม้จะลงท้าย -à"],
+["il","cinema","โรงภาพยนตร์","🎬","ย่อมาจาก il cinematografo จึงเป็นเพศชาย"],
+["la","casa","บ้าน","🏠"],["la","pizza","พิซซ่า","🍕"],["la","pasta","พาสต้า","🍝"],["la","mela","แอปเปิล","🍎"],["la","pera","ลูกแพร์","🍐"],
+["la","banana","กล้วย","🍌"],["la","porta","ประตู","🚪"],["la","sedia","เก้าอี้","🪑"],["la","finestra","หน้าต่าง","🪟"],["la","luna","ดวงจันทร์","🌕"],
+["la","tazza","ถ้วย","🍵"],["la","forchetta","ส้อม","🍴"],["la","bottiglia","ขวด","🍾"],["la","pentola","หม้อ","🍲"],["la","padella","กระทะ","🍳"],
+["la","mucca","วัว","🐮"],["la","pecora","แกะ","🐑"],["la","gallina","ไก่","🐔"],["la","spiaggia","ชายหาด","🏖️"],["la","valigia","กระเป๋าเดินทาง","🧳"],
+["la","macchina","รถยนต์","🚗"],["la","bicicletta","จักรยาน","🚲"],["la","barca","เรือ","⛵"],["la","fragola","สตรอว์เบอร์รี","🍓"],["la","ciotola","ชาม","🥣"],
+["la","chiave","กุญแจ","🔑"],["la","notte","กลางคืน","🌙"],["la","neve","หิมะ","❄️"],["la","carne","เนื้อสัตว์","🥩"],["la","nave","เรือใหญ่","🚢"],
+["la","mano","มือ","✋","ข้อยกเว้นดัง! ลงท้าย -o แต่เป็นเพศหญิง"],
+["la","foto","รูปถ่าย","📷","ย่อมาจาก la fotografia จึงเป็นเพศหญิง"],
+["la","moto","มอเตอร์ไซค์","🏍️","ย่อมาจาก la motocicletta จึงเป็นเพศหญิง"],
+["la","radio","วิทยุ","📻","ลงท้าย -o แต่เป็นเพศหญิง ต้องจำ"],
+["la","città","เมือง","🏙️","คำลงท้าย -tà เป็นเพศหญิง"],
+["la","televisione","โทรทัศน์","📺","คำลงท้าย -ione ส่วนใหญ่เป็นเพศหญิง"],
+["la","stazione","สถานี","🚉","คำลงท้าย -ione ส่วนใหญ่เป็นเพศหญิง"],
+["la","canzone","เพลง","🎵","คำลงท้าย -ione / -one นี้เป็นเพศหญิง ต้องจำ"],
+["il","riso","ข้าว","🍚"],
+["il","pollo","เนื้อไก่","🍗"],
+["il","gamberetto","กุ้ง","🍤"],
+["la","zuppa","ซุป","🍲"],
+["il","panino","แซนด์วิช","🥪"],
+["la","salsiccia","ไส้กรอก","🌭"],
+["il","burro","เนย","🧈"],
+["il","sale","เกลือ","🧂"],
+["il","miele","น้ำผึ้ง","🍯"],
+["la","frittata","ไข่เจียว","🍳"],
+["il","pomodoro","มะเขือเทศ","🍅"],
+["la","carota","แครอท","🥕"],
+["la","patata","มันฝรั่ง","🥔"],
+["la","cipolla","หัวหอม","🧅"],
+["il","peperone","พริกหวาน","🫑"],
+["il","peperoncino","พริก","🌶️"],
+["la","melanzana","มะเขือม่วง","🍆"],
+["il","cetriolo","แตงกวา","🥒"],
+["il","mais","ข้าวโพด","🌽"],
+["il","broccolo","บรอกโคลี","🥦"],
+["il","fungo","เห็ด","🍄"],
+["la","lattuga","ผักกาดหอม","🥬"],
+["la","pesca","ลูกพีช","🍑"],
+["il","mango","มะม่วง","🥭"],
+["il","cocco","มะพร้าว","🥥"],
+["il","melone","เมลอน","🍈"],
+["il","mirtillo","บลูเบอร์รี","🫐"],
+["il","kiwi","กีวี","🥝"],
+["il","tè","ชา","🍵"],
+["il","succo","น้ำผลไม้","🧃"],
+["la","birra","เบียร์","🍺"],
+["il","cocktail","ค็อกเทล","🍸"],
+["il","frullato","สมูทตี้","🥤"],
+["il","ghiaccio","น้ำแข็ง","🧊"],
+["la","torta","เค้ก","🍰"],
+["il","biscotto","คุกกี้","🍪"],
+["il","cioccolato","ช็อกโกแลต","🍫"],
+["la","caramella","ลูกอม","🍬"],
+["il","cornetto","ครัวซองต์","🥐"],
+["la","ciambella","โดนัท","🍩"],
+["il","budino","พุดดิ้ง","🍮"],
+["il","lecca-lecca","อมยิ้ม","🍭"],
+["il","popcorn","ป๊อปคอร์น","🍿"],
+["il","naso","จมูก","👃"],
+["la","bocca","ปาก","👄"],
+["il","dente","ฟัน","🦷"],
+["la","lingua","ลิ้น","👅"],
+["il","dito","นิ้ว","☝️","คำลงท้าย -o เพศชาย แต่พหูพจน์เปลี่ยนเป็น le dita"],
+["il","braccio","แขน","💪","คำลงท้าย -o เพศชาย แต่พหูพจน์เปลี่ยนเป็น le braccia"],
+["la","gamba","ขา","🦵"],
+["il","piede","เท้า","🦶"],
+["il","cervello","สมอง","🧠"],
+["la","faccia","ใบหน้า","🙂"],
+["il","padre","พ่อ","👨"],
+["la","madre","แม่","👩"],
+["il","nonno","ปู่ / ตา","👴"],
+["la","nonna","ย่า / ยาย","👵"],
+["il","figlio","ลูกชาย","👦"],
+["la","figlia","ลูกสาว","👧"],
+["il","neonato","ทารก","👶"],
+["il","marito","สามี","🤵"],
+["la","moglie","ภรรยา","👰"],
+["il","fratello","พี่ชาย / น้องชาย","👬"],
+["la","sorella","พี่สาว / น้องสาว","👭"],
+["la","famiglia","ครอบครัว","👨‍👩‍👧"],
+["la","coppia","คู่รัก","💑"]
+];
+const TTS=("speechSynthesis" in window)&&typeof SpeechSynthesisUtterance!=="undefined";
+let ttsWarned=false,ttsUnlocked=false;
+function noTTS(){if(ttsWarned)return;ttsWarned=true;const d=document.createElement("div");d.setAttribute("role","status");
+d.style.cssText="position:fixed;left:50%;bottom:16px;transform:translateX(-50%);z-index:99;max-width:92vw;background:#12224a;color:#fff;font:15px/1.4 Sarabun,sans-serif;padding:12px 16px;border-radius:14px;box-shadow:0 8px 24px rgba(0,0,0,.35);text-align:center";
+d.textContent="เครื่องนี้เล่นเสียงในแอปไม่ได้ ลองเปิดลิงก์เกมใน Chrome หรือ Safari แทน";document.body.appendChild(d);setTimeout(()=>d.remove(),7000)}
+function say(text,lang){
+  if(!TTS){noTTS();return}
+  try{const s=speechSynthesis;if(s.speaking||s.pending)s.cancel();if(s.paused)s.resume();
+    const u=new SpeechSynthesisUtterance(text);u.lang=lang;u.rate=.9;u.volume=1;
+    const vs=s.getVoices(),L=lang.toLowerCase();
+    const v=vs.find(x=>x.lang.replace("_","-").toLowerCase()===L)||vs.find(x=>x.lang.toLowerCase().startsWith(L.slice(0,2)));
+    if(v)u.voice=v;else if(vs.length&&!vs.some(x=>x.lang.toLowerCase().startsWith(L.slice(0,2))))noTTS();
+    s.speak(u)}catch(e){noTTS()}
+}
+if(TTS){try{speechSynthesis.getVoices();speechSynthesis.addEventListener&&speechSynthesis.addEventListener("voiceschanged",()=>{})}catch(e){}}
+document.addEventListener("pointerup",()=>{if(!TTS||ttsUnlocked)return;ttsUnlocked=true;try{const u=new SpeechSynthesisUtterance(" ");u.volume=0;speechSynthesis.speak(u)}catch(e){}},{capture:true});
+
+function speak(text){if($("voice").checked)say(text,"it-IT")}
+const $=id=>document.getElementById(id);
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const shuffle=a=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
+const store={get(k){try{return localStorage.getItem(k)}catch(e){return null}},set(k,v){try{localStorage.setItem(k,v)}catch(e){}}};
+const fmt=s=>Math.floor(s/60)+":"+String(s%60).padStart(2,"0");
+const MODES=[["30","ท้า 30 วิ"],["60","ท้า 60 วิ"],["0","ฝึก 20 ข้อ"]];
+let mode=store.get("gen-mode")||"30";if(!MODES.some(m=>m[0]===mode))mode="30";
+
+function tipFor(w){
+  if(w[4])return w[4];
+  const n=w[1];
+  if(n.endsWith("o"))return "ลงท้าย -o ส่วนใหญ่เป็นเพศชาย";
+  if(n.endsWith("a"))return "ลงท้าย -a ส่วนใหญ่เป็นเพศหญิง";
+  if(n.endsWith("e"))return "ลงท้าย -e เป็นได้ทั้งสองเพศ ต้องจำเป็นคำๆ";
+  return "";
+}
+let deck=[],cur=null,score=0,streak=0,best=0,total=0,misses=[],t0=0,limit=30,timer=null,busy=true,playing=false;
+
+function chips(){$("modes").innerHTML=MODES.map(([v,l])=>`<button type="button" data-m="${v}" aria-pressed="${v===mode}">${l}</button>`).join("")}
+function showCard(){
+  if(!deck.length)deck=shuffle(WORDS);
+  cur=deck.pop();
+  const c=$("card");
+  c.className="card";c.style.transform="";c.style.opacity="";
+  c.innerHTML=`<span class="stamp l" id="sl">IL</span><span class="stamp r" id="sr">LA</span>
+  <span class="pic">${esc(cur[3])}</span>
+  <span class="word"><span class="slot" id="slot">___</span><span>${esc(cur[1])}</span></span>
+  <span class="th">${esc(cur[2])}</span>`;
+  busy=false;
+}
+function updStats(){
+  $("score").textContent=score;$("streak").textContent=streak;
+  $("stS").classList.toggle("hot",streak>=5);
+}
+function tick(){
+  if(!limit){$("time").textContent=fmt(Math.floor((Date.now()-t0)/1000));return}
+  const left=Math.max(0,limit-(Date.now()-t0)/1000);
+  $("time").textContent=fmt(Math.ceil(left));
+  $("barI").style.transform=`scaleX(${left/limit})`;
+  $("bar").classList.toggle("low",left<=5);
+  if(left<=0)finish();
+}
+function answer(art){
+  if(busy||!playing)return;
+  busy=true;total++;
+  const ok=art===cur[0],c=$("card"),slot=$("slot"),dir=art==="il"?-1:1;
+  slot.textContent=cur[0];slot.classList.add(ok?"ok":"no");
+  c.classList.add(ok?"right":"wrong");
+  const fb=$("fb");
+  if(ok){
+    score++;streak++;best=Math.max(best,streak);
+    fb.className="fb ok";
+    fb.innerHTML=streak>=3&&streak%5===0?`<span><b>Fantastico! ×${streak}</b> · ${esc(tipFor(cur))}</span>`:`<span><b>Giusto! ${esc(cur[0]+" "+cur[1])}</b>${limit?"":" · "+esc(tipFor(cur))}</span>`;
+  }else{
+    streak=0;misses.push(cur);
+    fb.className="fb no";
+    fb.innerHTML=`<span><b>${esc(cur[0]+" "+cur[1])}</b> · ${esc(tipFor(cur))}</span>`;
+    c.classList.add("shake");
+  }
+  speak(cur[0]+" "+cur[1]);
+  updStats();
+  const hold=ok?(limit?350:900):(limit?1100:1800);
+  setTimeout(()=>{
+    if(!playing)return;
+    if(!limit&&total>=20){finish();return}
+    c.classList.remove("shake");c.classList.add("anim");
+    c.style.transform=`translateX(${dir*120}%) rotate(${dir*18}deg)`;c.style.opacity="0";
+    setTimeout(()=>{if(playing)showCard()},260);
+  },hold);
+}
+// swipe
+let sx=0,dx=0,dragging=false;
+const card=$("card");
+card.addEventListener("pointerdown",e=>{if(busy||!playing)return;dragging=true;sx=e.clientX;dx=0;card.classList.add("drag");card.classList.remove("anim");try{card.setPointerCapture(e.pointerId)}catch(_){}});
+card.addEventListener("pointermove",e=>{
+  if(!dragging)return;dx=e.clientX-sx;
+  card.style.transform=`translateX(${dx}px) rotate(${dx/18}deg)`;
+  const w=card.offsetWidth*.25,r=Math.min(1,Math.abs(dx)/w);
+  const sl=$("sl"),sr=$("sr");if(sl)sl.style.opacity=dx<0?r:0;if(sr)sr.style.opacity=dx>0?r:0;
+  $("wl").classList.toggle("on",dx<-w);$("wr").classList.toggle("on",dx>w);
+});
+const endDrag=()=>{
+  if(!dragging)return;dragging=false;card.classList.remove("drag");
+  $("wl").classList.remove("on");$("wr").classList.remove("on");
+  const w=card.offsetWidth*.25;
+  if(Math.abs(dx)>w){answer(dx<0?"il":"la")}
+  else{card.classList.add("anim");card.style.transform="";const sl=$("sl"),sr=$("sr");if(sl)sl.style.opacity=0;if(sr)sr.style.opacity=0}
+};
+card.addEventListener("pointerup",endDrag);card.addEventListener("pointercancel",endDrag);
+$("bIl").addEventListener("click",()=>answer("il"));
+$("bLa").addEventListener("click",()=>answer("la"));
+document.addEventListener("keydown",e=>{if(!playing)return;if(e.key==="ArrowLeft")answer("il");if(e.key==="ArrowRight")answer("la")});
+
+function begin(){
+  limit=Number(mode);deck=shuffle(WORDS);score=0;streak=0;best=0;total=0;misses=[];
+  $("timeL").textContent=limit?"เหลือเวลา":"เวลา";$("bar").style.visibility=limit?"visible":"hidden";
+  $("barI").style.transform="scaleX(1)";$("bar").classList.remove("low");
+  $("fb").className="fb";$("fb").innerHTML=limit?"ปัดซ้าย = <b>il</b> · ปัดขวา = <b>la</b> · เร็วเข้า!":"ปัดซ้าย = <b>il</b> · ปัดขวา = <b>la</b> · 20 ข้อ ค่อยๆ คิด มีเฉลยทุกข้อ";
+  $("start").classList.remove("on");$("end").classList.remove("on");
+  updStats();playing=true;t0=Date.now();clearInterval(timer);timer=setInterval(tick,200);tick();showCard();
+}
+function finish(){
+  if(!playing)return;playing=false;busy=true;clearInterval(timer);timer=null;
+  const acc=total?Math.round(score/total*100):0,key="gen-best-"+mode,prev=Number(store.get(key))||0;
+  const isNew=limit&&score>prev;if(isNew)store.set(key,score);
+  $("endTitle").textContent=limit?"หมดเวลา!":"จบการฝึก";
+  $("final").textContent=score;
+  $("endMsg").textContent=isNew?"สถิติใหม่! ท้าคนดูให้ทำได้มากกว่านี้":acc>=90?"Bravissimo! เหมือนคนอิตาลีเลย":acc>=70?"เก่งมาก! อีกนิดเดียว":"ไม่เป็นไร ลองอีกรอบ Forza!";
+  $("res").innerHTML=`<div class="stat"><b>${acc}%</b><span>แม่นยำ</span></div><div class="stat"><b>${best}</b><span>ถูกติดกันสูงสุด</span></div><div class="stat"><b>${limit?Math.max(prev,score):total}</b><span>${limit?"ดีที่สุด":"ข้อที่ตอบ"}</span></div>`;
+  const seen=new Set();
+  $("miss").innerHTML=misses.filter(w=>!seen.has(w[1])&&seen.add(w[1])).map(w=>`<div><b>${esc(w[0]+" "+w[1])}</b><span>${esc(w[2])} · ${esc(tipFor(w))}</span></div>`).join("");
+  if(misses.length)$("miss").insertAdjacentHTML("afterbegin",`<div style="opacity:.8">คำที่ตอบผิด</div>`);
+  $("end").classList.add("on");$("again").focus();
+}
+$("modes").addEventListener("click",e=>{const b=e.target.closest("button");if(!b)return;mode=b.dataset.m;store.set("gen-mode",mode);chips()});
+$("go").addEventListener("click",()=>{speak("Pronti? Via!");begin()});
+$("again").addEventListener("click",()=>{speak("Via!");begin()});
+$("menu").addEventListener("click",()=>{$("end").classList.remove("on");$("start").classList.add("on")});
+
+chips();cur=WORDS[33];deck=[];
+$("card").innerHTML=`<span class="pic">${esc(cur[3])}</span><span class="word"><span class="slot">___</span><span>${esc(cur[1])}</span></span><span class="th">${esc(cur[2])}</span>`;
+}
+</script>
+</body>
+</html>

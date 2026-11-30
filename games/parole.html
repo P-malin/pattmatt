@@ -1,0 +1,289 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Patt&amp;Matt | Thai-Ita</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="manifest" href="../manifest.webmanifest">
+<link rel="icon" href="../icon-192.png">
+<link href="https://fonts.googleapis.com/css2?family=Mitr:wght@400;500;600&family=Sarabun:wght@400;600&display=swap" rel="stylesheet">
+<style>
+/* VOICE: playful, sunny, quick — a pocket game for language learners
+   IDEA: an Amalfi majolica tile panel; every word is a glazed tile
+   PICTURE: the board itself, framed like a tiled counter with lemons
+   COLOUR and TYPE: cobalt field, white glaze, lemon accent; Mitr + Sarabun
+   LAYOUT: phone-first single column; title, stats, board, finish panel */
+:root{color-scheme:light dark;
+--bg:light-dark(#1f4fa8,#0c1a3a);--tile:light-dark(#fffdf6,#16274f);--ink:light-dark(#12224a,#eef2ff);
+--soft:light-dark(#5a6a92,#a9b6dc);--lemon:#f6d23a;--leaf:#3f9a4e;--bad:#e2463a;--line:light-dark(#d9e2f5,#2b3f73);--on:light-dark(#fff,#eef2ff)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;min-height:100dvh;display:grid;place-items:center;color:var(--ink);font:16px/1.5 Sarabun,"Noto Sans Thai",system-ui,sans-serif;overflow-x:clip;
+background-color:var(--bg);
+background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='64' height='64'%3E%3Cg fill='none' stroke='%23ffffff' stroke-opacity='.13' stroke-width='2'%3E%3Cpath d='M32 6c8 10 8 16 0 26-8-10-8-16 0-26zM32 58c8-10 8-16 0-26-8 10-8 16 0 26zM6 32c10-8 16-8 26 0-10 8-16 8-26 0zM58 32c-10-8-16-8-26 0 10 8 16 8 26 0z'/%3E%3Ccircle cx='32' cy='32' r='3'/%3E%3C/g%3E%3C/svg%3E")}
+.stage{position:relative;margin:0 auto;aspect-ratio:9/16;width:min(100vw,100dvh*9/16);height:min(100dvh,100vw*16/9);
+container-type:size;display:flex;flex-direction:column;padding:3.2cqh 4.5cqw 2.4cqh;overflow:hidden}
+header{display:flex;align-items:center;gap:3cqw;color:var(--on);flex:none}
+header .logo{flex:none;width:10cqh;height:10cqh;border-radius:50%;object-fit:cover;border:.5cqh solid var(--lemon);box-shadow:0 .5cqh 0 rgba(0,0,0,.25)}
+h1{font:600 5.4cqh/1.02 Mitr,sans-serif;margin:0}
+.sub{margin:.3cqh 0 0;font-size:2.1cqh;opacity:.88}
+.panel{flex:1;display:flex;flex-direction:column;background:var(--tile);border-radius:3cqh;padding:1.8cqh 3.4cqw;box-shadow:0 1cqh 0 rgba(0,0,0,.18),0 2cqh 4cqh rgba(0,0,0,.25);margin-top:1cqh;position:relative}
+.stats{flex:none;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:2cqw;margin-bottom:1.4cqh}
+.stat{border:2px solid var(--line);border-radius:1.8cqh;padding:.6cqh 1cqw;text-align:center}
+.stat b{display:block;font:600 3.1cqh/1.1 Mitr,sans-serif;font-variant-numeric:tabular-nums;white-space:nowrap}
+.stat span{font-size:max(12px,1.6cqh);color:var(--soft)}
+.heads{flex:none;display:grid;grid-template-columns:1fr 1fr;gap:2.4cqw;font:500 1.9cqh Mitr,sans-serif;color:var(--soft);padding:0 1cqw .8cqh}
+.board{flex:1;display:grid;grid-template-columns:1fr 1fr;gap:2.4cqw}
+.col{display:grid;grid-template-rows:repeat(6,minmax(0,1fr));gap:1.2cqh}
+.card{position:relative;border-radius:1.8cqh;border:2px solid var(--line);background:var(--tile);color:var(--ink);
+font:500 2.5cqh/1.15 Mitr,sans-serif;padding:.6cqh 2cqw;cursor:pointer;text-align:center;display:flex;flex-direction:column;align-items:center;justify-content:center;
+box-shadow:0 .5cqh 0 var(--line);transition:transform .12s,background .2s,opacity .35s}
+.card small{font:400 max(12px,1.65cqh) Sarabun,sans-serif;color:var(--soft);margin-top:.2cqh}
+.card.it{border-color:#9fb7ea}
+.card:active{transform:translateY(2px);box-shadow:0 2px 0 var(--line)}
+.card.sel{background:var(--lemon);border-color:#d9b414;color:#12224a;box-shadow:0 .5cqh 0 #c9a40a}
+.card.sel small{color:#4a4520}
+.card.ok{background:var(--leaf);border-color:var(--leaf);color:#fff;box-shadow:none;pointer-events:none;animation:pop .35s}
+.card.ok small{color:#e5f6e8}
+.card.gone{opacity:.28}
+.card.bad{background:var(--bad);border-color:var(--bad);color:#fff;animation:shake .35s}
+.card.bad small{color:#ffe1de}
+.card:focus-visible,button:focus-visible{outline:3px solid var(--lemon);outline-offset:2px}
+@keyframes pop{50%{transform:scale(1.07)}}
+@keyframes shake{25%{transform:translateX(-6px)}75%{transform:translateX(6px)}}
+.tools{flex:none;display:flex;flex-wrap:nowrap;white-space:nowrap;gap:1cqh 2.4cqw;margin-top:1.4cqh;align-items:center;color:var(--on)}
+.tools label{display:flex;align-items:center;gap:1.6cqw;font-size:max(13px,1.8cqh);min-height:max(40px,4.4cqh);cursor:pointer}
+.tools input{width:2.2cqh;height:2.2cqh;min-width:18px;min-height:18px;accent-color:var(--lemon)}
+.tools .btn{margin-left:auto;padding:0 3cqw}
+.btn{font:500 max(14px,2cqh) Mitr,sans-serif;min-height:max(44px,5cqh);padding:0 4cqw;border-radius:1.8cqh;border:0;cursor:pointer;background:var(--bg);color:#fff;box-shadow:0 .5cqh 0 rgba(0,0,0,.25)}
+:root[data-theme=dark] .btn{background:#2f63c9}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]) .btn{background:#2f63c9}}
+.btn.y{background:var(--lemon);color:#12224a}
+.combo{position:absolute;left:50%;top:46%;transform:translate(-50%,-50%);font:600 4.4cqh Mitr,sans-serif;color:var(--lemon);text-shadow:0 .4cqh 0 #12224a;pointer-events:none;opacity:0;white-space:nowrap}
+.combo.show{animation:float .9s}
+@keyframes float{0%{opacity:0;transform:translate(-50%,-30%)}20%{opacity:1}100%{opacity:0;transform:translate(-50%,-120%)}}
+.done{position:absolute;inset:0;border-radius:3cqh;background:var(--tile);display:none;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:3cqh 5cqw;gap:1cqh}
+.done.on{display:flex;animation:pop .4s}
+.done h2{font:600 5.6cqh/1.05 Mitr,sans-serif;margin:0}
+.done p{font-size:2cqh}
+.stars{font-size:7cqh;letter-spacing:1.5cqw;color:var(--lemon);text-shadow:0 .3cqh 0 #c9a40a}
+.res{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:2cqw;width:100%;margin:1.4cqh 0 2cqh}
+.row{display:flex;gap:3cqw;flex-wrap:wrap;justify-content:center}
+.note{flex:none;color:var(--on);opacity:.85;font-size:max(12px,1.7cqh);text-align:center;margin:1.2cqh 0 0;line-height:1.35}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+.home{position:absolute;top:2.4cqh;right:4cqw;z-index:9;width:max(40px,5.6cqh);height:max(40px,5.6cqh);border-radius:50%;background:rgba(255,255,255,.16);color:#fff;display:grid;place-items:center;text-decoration:none;font:600 2.6cqh Mitr,sans-serif;border:2px solid rgba(255,255,255,.4)}.home:focus-visible{outline:3px solid #fff;outline-offset:2px}
+.catbar{flex:none;display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:2cqw;padding:1.6cqh 0 .6cqh}
+.catbar button{font:500 2cqh Mitr,sans-serif;min-height:max(42px,5cqh);border-radius:999px;border:2px solid rgba(255,255,255,.4);background:transparent;color:var(--on);cursor:pointer}
+.catbar .arr{width:max(42px,5cqh);padding:0;font-size:2.6cqh}
+.catbtn{background:var(--lemon)!important;border-color:var(--lemon)!important;color:#12224a!important;display:flex;align-items:center;justify-content:center;gap:2cqw;padding:0 3cqw}
+.catbtn small{font-size:1.6cqh;opacity:.7}
+.sheet{position:absolute;inset:0;z-index:20;background:rgba(8,19,48,.6);display:none;align-items:flex-end}
+.sheet.on{display:flex}
+.sheetbox{width:100%;background:var(--tile);color:var(--ink);border-radius:3cqh 3cqh 0 0;padding:2.4cqh 4.5cqw 3cqh;max-height:80%;overflow-y:auto;animation:up .25s ease}
+@keyframes up{from{transform:translateY(30%);opacity:0}}
+.sheethead{display:flex;justify-content:space-between;align-items:center;margin-bottom:1.6cqh}
+.sheethead b{font:600 2.8cqh Mitr,sans-serif}
+.sheethead button{width:max(42px,5cqh);height:max(42px,5cqh);border-radius:50%;border:0;background:var(--line);color:var(--ink);font-size:2.4cqh;cursor:pointer}
+.catgrid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:1.2cqh 2.4cqw}
+.catgrid button{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:.4cqh;min-height:9cqh;border-radius:1.8cqh;border:2px solid var(--line);background:var(--tile);color:var(--ink);font:500 1.9cqh Mitr,sans-serif;cursor:pointer;padding:.6cqh 1cqw}
+.catgrid button span{font-size:3.4cqh;line-height:1}
+.catgrid button[aria-pressed=true]{background:var(--lemon);border-color:#d9b414}
+.catbar button:focus-visible,.catgrid button:focus-visible,.sheethead button:focus-visible{outline:3px solid var(--lemon);outline-offset:2px}
+</style>
+</head>
+<body>
+<div class="stage">
+  <a class="home" href="../index.html" aria-label="กลับหน้ารวมเกม" title="หน้ารวมเกม"><svg width="55%" height="55%" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M3 11l9-8 9 8"/><path d="M5 10v10h14V10"/></svg></a>
+  <header>
+    <img class="logo" src="../logo.jpg" alt="Patt และ Matt">
+    <div>
+      <h1>Patt&amp;Matt</h1>
+      <p class="sub">🇹🇭 Thai-🇮🇹 Ita · จับคู่คำศัพท์ ไทย ↔ อิตาลี</p>
+    </div>
+  </header>
+
+  <div class="catbar">
+    <button type="button" class="arr" id="catPrev" aria-label="หมวดก่อนหน้า">‹</button>
+    <button type="button" class="catbtn" id="catBtn" aria-haspopup="dialog"></button>
+    <button type="button" class="arr" id="catNext" aria-label="หมวดถัดไป">›</button>
+  </div>
+
+  <section class="panel" id="panel">
+    <div class="stats">
+      <div class="stat"><b id="time">0:00</b><span>เวลา</span></div>
+      <div class="stat"><b id="pairs">0/6</b><span>จับคู่แล้ว</span></div>
+      <div class="stat"><b id="miss">0</b><span>พลาด</span></div>
+    </div>
+    <div class="heads"><span>🇹🇭 ไทย</span><span>🇮🇹 Italiano</span></div>
+    <div class="board">
+      <div class="col" id="en"></div>
+      <div class="col" id="it"></div>
+    </div>
+    <div class="combo" id="combo"></div>
+
+    <div class="done" id="done" role="dialog" aria-live="polite">
+      <div class="stars" id="stars">★★★</div>
+      <h2>Bravissimo!</h2>
+      <p id="msg" style="margin:0;color:var(--soft)"></p>
+      <div class="res">
+        <div class="stat"><b id="rTime">0:00</b><span>เวลา</span></div>
+        <div class="stat"><b id="rAcc">100%</b><span>แม่นยำ</span></div>
+        <div class="stat"><b id="rBest">–</b><span>ดีที่สุด</span></div>
+      </div>
+      <div class="row">
+        <button class="btn" id="again">เล่นอีกครั้ง</button>
+        <button class="btn y" id="next">หมวดถัดไป →</button>
+      </div>
+    </div>
+  </section>
+
+  <div class="tools">
+    <label><input type="checkbox" id="thai"> อังกฤษ</label>
+    <label><input type="checkbox" id="voiceTh" checked> เสียง🇹🇭</label>
+    <label><input type="checkbox" id="voice" checked> เสียง🇮🇹</label>
+    <button class="btn y" id="shuffle">สุ่มใหม่</button>
+  </div>
+  <p class="note">แตะคำไทย แล้วแตะคำอิตาลีที่ความหมายตรงกัน · สุ่ม 6 คำต่อรอบ</p>
+<div class="sheet" id="sheet" role="dialog" aria-label="เลือกหมวด">
+    <div class="sheetbox">
+      <div class="sheethead"><b>เลือกหมวด</b><button type="button" id="sheetX" aria-label="ปิด">✕</button></div>
+      <div class="catgrid" id="cats"></div>
+    </div>
+  </div>
+</div>
+
+<script>
+{
+const DATA={
+ "ทักทาย":[["hello","ciao","สวัสดี"],["good morning","buongiorno","สวัสดีตอนเช้า"],["good evening","buonasera","สวัสดีตอนเย็น"],["good night","buonanotte","ราตรีสวัสดิ์"],["goodbye","arrivederci","ลาก่อน"],["see you later","a dopo","แล้วเจอกัน"],["thank you","grazie","ขอบคุณ"],["you're welcome","prego","ด้วยความยินดี"],["please","per favore","กรุณา"],["excuse me / sorry","scusi","ขอโทษ"],["how are you?","come stai?","สบายดีไหม"],["I'm fine","sto bene","สบายดี"],["nice to meet you","piacere","ยินดีที่ได้รู้จัก"]],
+ "อาหาร":[["bread","il pane","ขนมปัง"],["rice","il riso","ข้าว"],["pasta","la pasta","พาสต้า"],["pizza","la pizza","พิซซ่า"],["cheese","il formaggio","ชีส"],["egg","l'uovo","ไข่"],["meat","la carne","เนื้อสัตว์"],["chicken","il pollo","เนื้อไก่"],["fish","il pesce","ปลา"],["shrimp","il gamberetto","กุ้ง"],["soup","la zuppa","ซุป"],["salad","l'insalata","สลัด"],["sandwich","il panino","แซนด์วิช"],["sausage","la salsiccia","ไส้กรอก"],["butter","il burro","เนย"],["salt","il sale","เกลือ"],["honey","il miele","น้ำผึ้ง"],["omelette","la frittata","ไข่เจียว"],["French fries","le patatine fritte","เฟรนช์ฟรายส์"],["olive","l'oliva","มะกอก"]],
+ "ผัก":[["tomato","il pomodoro","มะเขือเทศ"],["carrot","la carota","แครอท"],["potato","la patata","มันฝรั่ง"],["onion","la cipolla","หัวหอม"],["garlic","l'aglio","กระเทียม"],["bell pepper","il peperone","พริกหวาน"],["chili","il peperoncino","พริก"],["eggplant","la melanzana","มะเขือม่วง"],["cucumber","il cetriolo","แตงกวา"],["corn","il mais","ข้าวโพด"],["broccoli","il broccolo","บรอกโคลี"],["mushroom","il fungo","เห็ด"],["lettuce","la lattuga","ผักกาดหอม"],["avocado","l'avocado","อะโวคาโด"],["beans","i fagioli","ถั่ว"]],
+ "ผลไม้":[["banana","la banana","กล้วย"],["grapes","l'uva","องุ่น"],["strawberry","la fragola","สตรอว์เบอร์รี"],["orange","l'arancia","ส้ม"],["watermelon","l'anguria","แตงโม"],["peach","la pesca","ลูกพีช"],["cherries","le ciliegie","เชอร์รี"],["pear","la pera","ลูกแพร์"],["pineapple","l'ananas","สับปะรด"],["lemon","il limone","มะนาว"],["mango","il mango","มะม่วง"],["coconut","il cocco","มะพร้าว"],["apple","la mela","แอปเปิล"],["melon","il melone","เมลอน"],["blueberry","il mirtillo","บลูเบอร์รี"],["kiwi","il kiwi","กีวี"]],
+ "เครื่องดื่ม":[["water","l'acqua","น้ำ"],["coffee","il caffè","กาแฟ"],["tea","il tè","ชา"],["milk","il latte","นม"],["juice","il succo","น้ำผลไม้"],["wine","il vino","ไวน์"],["beer","la birra","เบียร์"],["cocktail","il cocktail","ค็อกเทล"],["smoothie","il frullato","สมูทตี้"],["ice","il ghiaccio","น้ำแข็ง"]],
+ "ของหวาน":[["ice cream","il gelato","ไอศกรีม"],["cake","la torta","เค้ก"],["cookie","il biscotto","คุกกี้"],["chocolate","il cioccolato","ช็อกโกแลต"],["candy","la caramella","ลูกอม"],["croissant","il cornetto","ครัวซองต์"],["doughnut","la ciambella","โดนัท"],["pudding","il budino","พุดดิ้ง"],["lollipop","il lecca-lecca","อมยิ้ม"],["popcorn","il popcorn","ป๊อปคอร์น"]],
+ "โต๊ะอาหาร":[["plate","il piatto","จาน"],["bowl","la ciotola","ชาม"],["spoon","il cucchiaio","ช้อน"],["fork","la forchetta","ส้อม"],["knife","il coltello","มีด"],["teaspoon","il cucchiaino","ช้อนชา"],["chopsticks","le bacchette","ตะเกียบ"],["glass","il bicchiere","แก้ว"],["cup","la tazza","ถ้วย"],["bottle","la bottiglia","ขวด"],["napkin","il tovagliolo","ผ้าเช็ดปาก"],["tablecloth","la tovaglia","ผ้าปูโต๊ะ"],["pot","la pentola","หม้อ"],["pan","la padella","กระทะ"]],
+ "ร่างกาย":[["eye","l'occhio","ตา"],["ear","l'orecchio","หู"],["nose","il naso","จมูก"],["mouth","la bocca","ปาก"],["tooth","il dente","ฟัน"],["tongue","la lingua","ลิ้น"],["hand","la mano","มือ"],["finger","il dito","นิ้ว"],["arm","il braccio","แขน"],["leg","la gamba","ขา"],["foot","il piede","เท้า"],["heart","il cuore","หัวใจ"],["brain","il cervello","สมอง"],["bone","l'osso","กระดูก"],["hair","i capelli","ผม"],["face","la faccia","ใบหน้า"]],
+ "ครอบครัว":[["father","il padre","พ่อ"],["mother","la madre","แม่"],["grandfather","il nonno","ปู่ / ตา"],["grandmother","la nonna","ย่า / ยาย"],["son","il figlio","ลูกชาย"],["daughter","la figlia","ลูกสาว"],["baby","il neonato","ทารก"],["husband","il marito","สามี"],["wife","la moglie","ภรรยา"],["brother","il fratello","พี่ชาย / น้องชาย"],["sister","la sorella","พี่สาว / น้องสาว"],["family","la famiglia","ครอบครัว"],["couple","la coppia","คู่รัก"]],
+ "อาชีพ":[["doctor","il medico","หมอ"],["nurse","l'infermiere","พยาบาล"],["teacher","l'insegnante","ครู"],["cook","il cuoco","พ่อครัว"],["police officer","il poliziotto","ตำรวจ"],["firefighter","il pompiere","นักดับเพลิง"],["farmer","il contadino","เกษตรกร"],["pilot","il pilota","นักบิน"],["astronaut","l'astronauta","นักบินอวกาศ"],["singer","il cantante","นักร้อง"],["painter","il pittore","จิตรกร"],["mechanic","il meccanico","ช่างซ่อมรถ"],["judge","il giudice","ผู้พิพากษา"],["programmer","il programmatore","โปรแกรมเมอร์"],["waiter","il cameriere","พนักงานเสิร์ฟ"],["footballer","il calciatore","นักฟุตบอล"],["postman","il postino","บุรุษไปรษณีย์"],["hairdresser","il parrucchiere","ช่างทำผม"]],
+ "สัตว์":[["dog","il cane","สุนัข"],["cat","il gatto","แมว"],["horse","il cavallo","ม้า"],["bird","l'uccello","นก"],["cow","la mucca","วัว"],["mouse","il topo","หนู"],["sheep","la pecora","แกะ"],["pig","il maiale","หมู"],["rabbit","il coniglio","กระต่าย"],["bear","l'orso","หมี"]],
+ "บ้าน":[["house","la casa","บ้าน"],["door","la porta","ประตู"],["window","la finestra","หน้าต่าง"],["table","il tavolo","โต๊ะ"],["chair","la sedia","เก้าอี้"],["bed","il letto","เตียง"],["kitchen","la cucina","ห้องครัว"],["key","la chiave","กุญแจ"],["bathroom","il bagno","ห้องน้ำ"],["book","il libro","หนังสือ"]],
+ "เที่ยว":[["train","il treno","รถไฟ"],["station","la stazione","สถานี"],["ticket","il biglietto","ตั๋ว"],["beach","la spiaggia","ชายหาด"],["street","la strada","ถนน"],["airport","l'aeroporto","สนามบิน"],["suitcase","la valigia","กระเป๋าเดินทาง"],["map","la mappa","แผนที่"],["hotel","l'albergo","โรงแรม"],["sea","il mare","ทะเล"]],
+ "สี":[["red","rosso","สีแดง"],["blue","blu","สีน้ำเงิน"],["green","verde","สีเขียว"],["yellow","giallo","สีเหลือง"],["white","bianco","สีขาว"],["black","nero","สีดำ"],["pink","rosa","สีชมพู"],["orange","arancione","สีส้ม"],["brown","marrone","สีน้ำตาล"],["grey","grigio","สีเทา"]],
+ "กริยา":[["to eat","mangiare","กิน"],["to drink","bere","ดื่ม"],["to sleep","dormire","นอน"],["to speak","parlare","พูด"],["to go","andare","ไป"],["to see","vedere","เห็น"],["to write","scrivere","เขียน"],["to read","leggere","อ่าน"],["to run","correre","วิ่ง"],["to love","amare","รัก"]]
+};
+const N=6, names=Object.keys(DATA);
+const ICONS={"ทักทาย":"👋","อาหาร":"🍝","ผัก":"🥕","ผลไม้":"🍓","เครื่องดื่ม":"☕","ของหวาน":"🍰","โต๊ะอาหาร":"🍽️","ร่างกาย":"💪","ครอบครัว":"👨‍👩‍👧","อาชีพ":"🧑‍🍳","สัตว์":"🐶","บ้าน":"🏠","เที่ยว":"✈️","สี":"🎨","กริยา":"🏃"};
+const $=id=>document.getElementById(id);
+const store={get(k){try{return localStorage.getItem(k)}catch(e){return null}},set(k,v){try{localStorage.setItem(k,v)}catch(e){}}};
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const shuffle=a=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
+const fmt=s=>Math.floor(s/60)+":"+String(s%60).padStart(2,"0");
+
+let cat=store.get("abbina-cat"); if(!names.includes(cat)) cat=names[0];
+let round=[],selEn=null,selIt=null,matched=0,miss=0,streak=0,t0=0,timer=null,lock=false,started=false;
+
+function renderCats(){
+  const ic=ICONS;$("catBtn").innerHTML=`${esc(ic[cat]||"")} ${esc(cat)} <small>▾</small>`;
+  $("cats").innerHTML=names.map(n=>`<button type="button" data-c="${esc(n)}" aria-pressed="${n===cat}"><span>${esc(ic[n]||"•")}</span>${esc(n)}</button>`).join("");
+}
+function card(w,i,side){
+  const label=side==="en"?w[2]:w[1];
+  const th=side==="en"?`<small class="th">${esc(w[0])}</small>`:"";
+  return `<button type="button" class="card ${side}" data-i="${i}" data-side="${side}">${esc(label)}${th}</button>`;
+}
+function start(){
+  clearInterval(timer);timer=null;started=false;
+  round=shuffle(DATA[cat]).slice(0,N);
+  matched=0;miss=0;streak=0;selEn=selIt=null;lock=false;
+  $("en").innerHTML=shuffle(round.map((w,i)=>[w,i])).map(([w,i])=>card(w,i,"en")).join("");
+  $("it").innerHTML=shuffle(round.map((w,i)=>[w,i])).map(([w,i])=>card(w,i,"it")).join("");
+  $("done").classList.remove("on");
+  $("time").textContent="0:00";
+  update();applyThai();
+}
+function update(){$("pairs").textContent=matched+"/"+N;$("miss").textContent=miss}
+function tick(){$("time").textContent=fmt(Math.floor((Date.now()-t0)/1000))}
+function applyThai(){document.querySelectorAll(".th").forEach(e=>e.style.display=$("thai").checked?"":"none")}
+const TTS=("speechSynthesis" in window)&&typeof SpeechSynthesisUtterance!=="undefined";
+let ttsWarned=false,ttsUnlocked=false;
+function noTTS(){if(ttsWarned)return;ttsWarned=true;const d=document.createElement("div");d.setAttribute("role","status");
+d.style.cssText="position:fixed;left:50%;bottom:16px;transform:translateX(-50%);z-index:99;max-width:92vw;background:#12224a;color:#fff;font:15px/1.4 Sarabun,sans-serif;padding:12px 16px;border-radius:14px;box-shadow:0 8px 24px rgba(0,0,0,.35);text-align:center";
+d.textContent="เครื่องนี้เล่นเสียงในแอปไม่ได้ ลองเปิดลิงก์เกมใน Chrome หรือ Safari แทน";document.body.appendChild(d);setTimeout(()=>d.remove(),7000)}
+function say(text,lang){
+  if(!TTS){noTTS();return}
+  try{const s=speechSynthesis;if(s.speaking||s.pending)s.cancel();if(s.paused)s.resume();
+    const u=new SpeechSynthesisUtterance(text);u.lang=lang;u.rate=.9;u.volume=1;
+    const vs=s.getVoices(),L=lang.toLowerCase();
+    const v=vs.find(x=>x.lang.replace("_","-").toLowerCase()===L)||vs.find(x=>x.lang.toLowerCase().startsWith(L.slice(0,2)));
+    if(v)u.voice=v;else if(vs.length&&!vs.some(x=>x.lang.toLowerCase().startsWith(L.slice(0,2))))noTTS();
+    s.speak(u)}catch(e){noTTS()}
+}
+if(TTS){try{speechSynthesis.getVoices();speechSynthesis.addEventListener&&speechSynthesis.addEventListener("voiceschanged",()=>{})}catch(e){}}
+document.addEventListener("pointerup",()=>{if(!TTS||ttsUnlocked)return;ttsUnlocked=true;try{const u=new SpeechSynthesisUtterance(" ");u.volume=0;speechSynthesis.speak(u)}catch(e){}},{capture:true});
+function speak(text,lang){
+  if(!$(lang==="th-TH"?"voiceTh":"voice").checked)return;
+  say(text,lang);
+}
+function combo(txt){const c=$("combo");c.textContent=txt;c.classList.remove("show");void c.offsetWidth;c.classList.add("show")}
+
+function pick(el){
+  if(lock||el.classList.contains("ok"))return;
+  if(!started){started=true;t0=Date.now();timer=setInterval(tick,250)}
+  const side=el.dataset.side;
+  if(side==="it")speak(round[el.dataset.i][1],"it-IT");else speak(round[el.dataset.i][2],"th-TH");
+  if(side==="en"){if(selEn)selEn.classList.remove("sel");selEn=selEn===el?null:el}
+  else{if(selIt)selIt.classList.remove("sel");selIt=selIt===el?null:el}
+  if(selEn&&selEn===el||selIt&&selIt===el)el.classList.add("sel");
+  if(selEn&&selIt)check();
+}
+function check(){
+  const a=selEn,b=selIt;selEn=selIt=null;
+  a.classList.remove("sel");b.classList.remove("sel");
+  if(a.dataset.i===b.dataset.i){
+    a.classList.add("ok");b.classList.add("ok");matched++;streak++;
+    if(streak>=3)combo("Perfetto! ×"+streak);
+    setTimeout(()=>{a.classList.add("gone");b.classList.add("gone")},700);
+    update();
+    if(matched===N)finish();
+  }else{
+    miss++;streak=0;lock=true;
+    a.classList.add("bad");b.classList.add("bad");
+    update();
+    setTimeout(()=>{a.classList.remove("bad");b.classList.remove("bad");lock=false},550);
+  }
+}
+function finish(){
+  clearInterval(timer);timer=null;
+  const secs=Math.max(1,Math.round((Date.now()-t0)/1000));
+  const acc=Math.round(N/(N+miss)*100);
+  const stars=miss===0?3:miss<=2?2:1;
+  const key="abbina-best-"+cat, prev=Number(store.get(key))||0;
+  const best=prev&&prev<secs?prev:secs;
+  if(!prev||secs<prev)store.set(key,secs);
+  $("stars").textContent="★".repeat(stars)+"☆".repeat(3-stars);
+  $("rTime").textContent=fmt(secs);$("rAcc").textContent=acc+"%";$("rBest").textContent=fmt(best);
+  $("msg").textContent=(!prev||secs<prev)?"สถิติใหม่ในหมวด "+cat+"!":"หมวด "+cat+" · พลาด "+miss+" ครั้ง";
+  setTimeout(()=>{$("done").classList.add("on");$("again").focus()},800);
+}
+
+const pickCat=c=>{cat=c;store.set("abbina-cat",cat);renderCats();start()};
+const openSheet=on=>{$("sheet").classList.toggle("on",on);if(on)($("cats").querySelector("[aria-pressed=true]")||$("cats").firstElementChild).focus();else $("catBtn").focus()};
+$("cats").addEventListener("click",e=>{const b=e.target.closest("button");if(!b)return;openSheet(false);pickCat(b.dataset.c)});
+$("catBtn").addEventListener("click",()=>openSheet(true));
+$("sheetX").addEventListener("click",()=>openSheet(false));
+$("sheet").addEventListener("click",e=>{if(e.target.id==="sheet")openSheet(false)});
+document.addEventListener("keydown",e=>{if(e.key==="Escape"&&$("sheet").classList.contains("on"))openSheet(false)});
+$("catPrev").addEventListener("click",()=>pickCat(names[(names.indexOf(cat)-1+names.length)%names.length]));
+$("catNext").addEventListener("click",()=>pickCat(names[(names.indexOf(cat)+1)%names.length]));
+$("panel").addEventListener("click",e=>{const c=e.target.closest(".card");if(c)pick(c)});
+$("again").addEventListener("click",start);
+$("shuffle").addEventListener("click",start);
+$("next").addEventListener("click",()=>{cat=names[(names.indexOf(cat)+1)%names.length];store.set("abbina-cat",cat);renderCats();start()});
+$("thai").addEventListener("change",applyThai);
+
+renderCats();start();
+}
+</script>
+</body>
+</html>

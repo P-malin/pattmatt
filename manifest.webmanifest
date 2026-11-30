@@ -1,0 +1,22 @@
+{
+ "name": "Patt&Matt | เกมฝึกภาษาอิตาลี",
+ "short_name": "Patt&Matt",
+ "start_url": "./",
+ "scope": "./",
+ "display": "standalone",
+ "background_color": "#1f4fa8",
+ "theme_color": "#1f4fa8",
+ "lang": "th",
+ "icons": [
+  {
+   "src": "icon-192.png",
+   "sizes": "192x192",
+   "type": "image/png"
+  },
+  {
+   "src": "icon-512.png",
+   "sizes": "512x512",
+   "type": "image/png"
+  }
+ ]
+}

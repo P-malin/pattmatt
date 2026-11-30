@@ -1,0 +1,174 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Patt&amp;Matt | เกมฝึกภาษาอิตาลี</title>
+<meta name="description" content="เกมฝึกภาษาอิตาลีสำหรับคนไทย เล่นฟรีบนมือถือ จาก Patt&Matt">
+<meta property="og:title" content="Patt&Matt | เกมฝึกภาษาอิตาลี">
+<meta property="og:description" content="6 เกมฝึกคำศัพท์และประโยคภาษาอิตาลี เล่นฟรีบนมือถือ">
+<meta property="og:image" content="icon-512.png">
+<meta name="theme-color" content="#1f4fa8">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icon-192.png">
+<link rel="apple-touch-icon" href="icon-192.png">
+<link href="https://fonts.googleapis.com/css2?family=Mitr:wght@400;500;600&family=Sarabun:wght@400;600&display=swap" rel="stylesheet">
+<style>
+/* VOICE: warm, playful, a couple inviting you to their kitchen table to learn Italian
+   IDEA: an Amalfi majolica tile wall; every game is one glazed tile
+   PICTURE: the hero — their round portrait framed by a fan of word tiles (ciao, grazie, il/la)
+   COLOUR and TYPE: cobalt field, lemon accent, white glaze; Mitr + Sarabun
+   LAYOUT: hero band, game tile grid, how-to strip, follow band, footer */
+:root{color-scheme:light dark;--bg:light-dark(#1f4fa8,#0c1a3a);--deep:light-dark(#163a80,#081330);--ink:#12224a;--on:#fff;--tile:#fffdf6;--soft:#5a6a92;
+--la:#f6d23a;--lad:#c9a40a;--sky:#8fd3ff;--leaf:#3f9a4e;--coral:#ff8a7a}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:20px}
+body{margin:0;background:var(--bg);color:var(--on);font:17px/1.6 Sarabun,"Noto Sans Thai",system-ui,sans-serif;overflow-x:clip;
+background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='64' height='64'%3E%3Cg fill='none' stroke='%23ffffff' stroke-opacity='.12' stroke-width='2'%3E%3Cpath d='M32 6c8 10 8 16 0 26-8-10-8-16 0-26zM32 58c8-10 8-16 0-26-8 10-8 16 0 26zM6 32c10-8 16-8 26 0-10 8-16 8-26 0zM58 32c-10-8-16-8-26 0 10 8 16 8 26 0z'/%3E%3Ccircle cx='32' cy='32' r='3'/%3E%3C/g%3E%3C/svg%3E")}
+.wrap{max-width:1120px;margin:0 auto;padding:0 max(5vw,18px)}
+a{color:inherit}
+h1,h2,h3{font-family:Mitr,sans-serif;font-weight:600;line-height:1.08;margin:0;text-wrap:balance}
+
+.hero{padding-top:clamp(32px,6vw,72px);padding-bottom:clamp(36px,6vw,64px);display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,1fr);gap:clamp(24px,4vw,56px);align-items:center}
+.kicker{display:inline-flex;gap:8px;align-items:center;background:rgba(255,255,255,.14);border-radius:999px;padding:6px 14px;font:500 15px Mitr,sans-serif}
+.hero h1{font-size:clamp(44px,7vw,76px);margin:16px 0 14px}
+.hero h1 span{color:var(--la)}
+.lead{font-size:clamp(17px,2vw,20px);max-width:34em;margin:0 0 26px;opacity:.95}
+.cta{display:flex;flex-wrap:wrap;gap:12px}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:52px;padding:0 26px;border-radius:16px;font:600 18px Mitr,sans-serif;text-decoration:none;border:0;cursor:pointer;background:var(--la);color:var(--ink);box-shadow:0 6px 0 var(--lad);transition:transform .12s}
+.btn:active{transform:translateY(3px);box-shadow:0 3px 0 var(--lad)}
+.btn.ghost{background:transparent;color:#fff;box-shadow:none;border:2px solid rgba(255,255,255,.5)}
+.btn:focus-visible,.game:focus-visible{outline:3px solid #fff;outline-offset:3px}
+
+.stagepic{position:relative;aspect-ratio:1/1;max-width:440px;width:100%;justify-self:center}
+.portrait{position:absolute;inset:14%;border-radius:50%;overflow:hidden;border:10px solid var(--la);box-shadow:0 14px 0 rgba(0,0,0,.2),0 30px 60px rgba(0,0,0,.3);background:var(--deep)}
+.portrait img{width:100%;height:100%;object-fit:cover;display:block}
+.chip{position:absolute;background:var(--tile);color:var(--ink);font:600 clamp(15px,2.2vw,21px) Mitr,sans-serif;padding:10px 16px;border-radius:14px;box-shadow:0 6px 0 rgba(0,0,0,.2);white-space:nowrap;animation:bob 5s ease-in-out infinite}
+.chip small{display:block;font:400 13px Sarabun,sans-serif;color:var(--soft)}
+.c1{top:4%;left:0;transform:rotate(-8deg)}
+.c2{top:10%;right:-2%;transform:rotate(7deg);animation-delay:-1.5s;background:var(--la)}
+.c3{bottom:8%;left:-2%;transform:rotate(6deg);animation-delay:-3s;background:var(--sky)}
+.c4{bottom:2%;right:4%;transform:rotate(-6deg);animation-delay:-2s}
+@keyframes bob{50%{translate:0 -8px}}
+
+.band{padding:clamp(36px,6vw,72px) 0}
+.band.deep{background:var(--deep)}
+.head{display:flex;justify-content:space-between;align-items:end;gap:16px;flex-wrap:wrap;margin-bottom:26px}
+.head h2{font-size:clamp(30px,4.4vw,46px)}
+.head p{margin:0;opacity:.88;max-width:30em}
+
+.games{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,320px),1fr));gap:18px}
+.game{position:relative;display:grid;grid-template-columns:96px minmax(0,1fr);gap:16px;align-items:start;background:var(--tile);color:var(--ink);border-radius:22px;padding:18px;text-decoration:none;box-shadow:0 8px 0 rgba(0,0,0,.18);transition:transform .15s,box-shadow .15s}
+.game:hover{transform:translateY(-4px);box-shadow:0 12px 0 rgba(0,0,0,.18)}
+.game .ico{width:96px;height:96px;border-radius:18px;display:grid;place-items:center;font:600 30px Mitr,sans-serif;position:relative;overflow:hidden}
+.game .ico svg{width:100%;height:100%}
+.game h3{font-size:22px;margin:2px 0 4px}
+.game p{margin:0 0 10px;font-size:15.5px;line-height:1.5;color:#3a4a72}
+.tags{display:flex;flex-wrap:wrap;gap:6px}
+.tags span{font:500 13px Mitr,sans-serif;background:#eef2fb;color:var(--soft);border-radius:999px;padding:3px 10px;white-space:nowrap}
+.play{position:absolute;right:16px;top:16px;font:600 14px Mitr,sans-serif;color:var(--bg)}
+:root[data-theme=dark] .play{color:#1f4fa8}
+.new{background:var(--coral)!important;color:#fff!important}
+
+.steps{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px;counter-reset:s}
+.step{background:rgba(255,255,255,.08);border-radius:20px;padding:20px}
+.step b{display:grid;place-items:center;width:44px;height:44px;border-radius:50%;background:var(--la);color:var(--ink);font:600 20px Mitr,sans-serif;margin-bottom:10px}
+.step h3{font-size:20px;margin-bottom:6px}
+.step p{margin:0;opacity:.9;font-size:16px}
+
+.follow{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:22px;align-items:center;background:var(--la);color:var(--ink);border-radius:26px;padding:clamp(20px,3vw,32px);box-shadow:0 10px 0 var(--lad)}
+.follow img{width:88px;height:88px;border-radius:50%;object-fit:cover;border:5px solid #fff}
+.follow h2{font-size:clamp(24px,3.4vw,34px)}
+.follow p{margin:4px 0 0}
+.follow .btn{background:var(--ink);color:#fff;box-shadow:0 6px 0 #000}
+footer{padding-top:28px;padding-bottom:40px;font-size:14px;opacity:.8;text-align:center}
+
+@media(max-width:820px){.hero{grid-template-columns:minmax(0,1fr)}.stagepic{max-width:360px;order:-1}.steps{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:600px){.follow{grid-template-columns:minmax(0,1fr);text-align:center;justify-items:center}.game{grid-template-columns:80px minmax(0,1fr)}.game .ico{width:80px;height:80px}.play{display:none}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
+</style>
+</head>
+<body>
+
+<header class="wrap hero">
+  <div>
+    <span class="kicker">🇹🇭 Thai · 🇮🇹 Italiano</span>
+    <h1>เรียนภาษาอิตาลี<br>ผ่านเกมกับ <span>Patt&amp;Matt</span></h1>
+    <p class="lead">6 เกมฝึกคำศัพท์ เพศของคำ และประโยคที่ใช้จริง เล่นฟรีบนมือถือ ไม่ต้องสมัคร ไม่ต้องโหลดแอป มีเสียงอ่านภาษาไทยและอิตาลี</p>
+    <div class="cta">
+      <a class="btn" href="#games">เลือกเกม ↓</a>
+      <a class="btn ghost" href="games/duello.html">ท้าแข่ง 2 คน</a>
+    </div>
+  </div>
+  <div class="stagepic" aria-hidden="true">
+    <div class="portrait"><img src="logo.jpg" alt=""></div>
+    <span class="chip c1">ciao!<small>สวัสดี</small></span>
+    <span class="chip c2">il o la?</span>
+    <span class="chip c3">grazie<small>ขอบคุณ</small></span>
+    <span class="chip c4">🍕 la pizza</span>
+  </div>
+</header>
+
+<section class="band deep" id="games">
+  <div class="wrap">
+    <div class="head">
+      <h2>เลือกเกมที่อยากเล่น</h2>
+      <p>ทุกเกมออกแบบเป็นจอแนวตั้ง 9:16 อัดหน้าจอลง TikTok ได้ทันที</p>
+    </div>
+    <div class="games" id="list"></div>
+  </div>
+</section>
+
+<section class="band">
+  <div class="wrap">
+    <div class="head"><h2>เริ่มยังไงดี</h2></div>
+    <div class="steps">
+      <div class="step"><b>1</b><h3>เริ่มจากคำศัพท์</h3><p>เล่นเกมจับคู่คำหรือจับคู่รูป ให้คุ้นกับคำพื้นฐานก่อน</p></div>
+      <div class="step"><b>2</b><h3>ฝึกจำให้แม่น</h3><p>Memory กับ il o la? ช่วยให้จำคำและเพศของคำได้นานขึ้น</p></div>
+      <div class="step"><b>3</b><h3>ใช้เป็นประโยค</h3><p>Frasi ฝึกเรียงประโยคที่ใช้จริงในร้านอาหาร ตอนเที่ยว และกับคนรัก</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="band" style="padding-top:0">
+  <div class="wrap">
+    <div class="follow">
+      <img src="logo.jpg" alt="Patt และ Matt">
+      <div>
+        <h2>ติดตาม Patt&amp;Matt</h2>
+        <p>คลิปเล่นเกม คำศัพท์ใหม่ และเรื่องราวไทย-อิตาลี</p>
+      </div>
+      <a class="btn" id="tiktok" href="https://www.tiktok.com/" rel="noopener">TikTok ↗</a>
+    </div>
+  </div>
+</section>
+
+<footer class="wrap">© <span id="yr"></span> Patt&amp;Matt · 🇹🇭 Thai-🇮🇹 Ita · เกมทั้งหมดเล่นฟรี</footer>
+
+<script>
+{
+// ใส่ลิงก์ TikTok ของช่องตรงนี้ เช่น "https://www.tiktok.com/@ชื่อช่อง"
+const TIKTOK_URL="";
+
+const GAMES=[
+ {href:"games/parole.html",name:"Parole",sub:"จับคู่คำศัพท์",desc:"แตะคำไทยแล้วแตะคำอิตาลีที่ตรงกัน มี 15 หมวด ตั้งแต่ทักทาย อาหาร ร่างกาย ครอบครัว จนถึงอาชีพ",tags:["1 คน","จับเวลา","เสียง 🇹🇭🇮🇹"],bg:"#1f4fa8",art:'<text x="50" y="44" text-anchor="middle" font-size="22" fill="#fff" font-family="Mitr">ciao</text><text x="50" y="74" text-anchor="middle" font-size="18" fill="#f6d23a" font-family="Mitr">สวัสดี</text>'},
+ {href:"games/immagini.html",name:"Immagini",sub:"จับคู่รูปภาพ",desc:"ดูรูปแล้วหาคำอิตาลี เหมาะกับมือใหม่และเด็กๆ",tags:["1 คน","13 หมวด","ง่าย"],bg:"#8fd3ff",art:'<text x="50" y="66" text-anchor="middle" font-size="46">🍋</text>'},
+ {href:"games/duello.html",name:"Patt vs Matt",sub:"แข่งกัน 2 คน",desc:"มือถือเครื่องเดียว นั่งคนละฝั่ง ใครแตะคำถูกก่อนได้แต้ม",tags:["2 คน","มันส์สุด","ถ่ายคลิปได้"],bg:"#ff8a7a",art:'<rect x="0" y="0" width="100" height="50" fill="#f6d23a"/><rect x="0" y="50" width="100" height="50" fill="#8fd3ff"/><text x="50" y="60" text-anchor="middle" font-size="22" fill="#12224a" font-family="Mitr">VS</text>',hot:true},
+ {href:"games/memory.html",name:"Memory",sub:"เปิดไพ่จำคู่",desc:"เปิดไพ่ทีละ 2 ใบ หาคู่ไทยกับอิตาลี เล่นคนเดียวหรือผลัดกัน 2 คน",tags:["1–2 คน","12/16 ใบ","ฝึกความจำ"],bg:"#2a5fc4",art:'<rect x="14" y="18" width="32" height="44" rx="6" fill="#fff" transform="rotate(-8 30 40)"/><rect x="50" y="26" width="32" height="44" rx="6" fill="#f6d23a" transform="rotate(8 66 48)"/><text x="30" y="47" text-anchor="middle" font-size="18" transform="rotate(-8 30 40)">🐱</text>'},
+ {href:"games/il-o-la.html",name:"il o la?",sub:"ทายเพศคำ",desc:"ปัดซ้ายถ้าเป็น il ปัดขวาถ้าเป็น la ท้าตัวเองใน 30 วินาที พร้อมเฉลยข้อยกเว้น",tags:["1 คน","30/60 วิ","ปัดการ์ด"],bg:"#f6d23a",art:'<text x="28" y="60" text-anchor="middle" font-size="24" fill="#1f4fa8" font-family="Mitr">il</text><text x="50" y="60" text-anchor="middle" font-size="18" fill="#12224a">?</text><text x="72" y="60" text-anchor="middle" font-size="24" fill="#12224a" font-family="Mitr">la</text>'},
+ {href:"games/frasi.html",name:"Frasi",sub:"เรียงประโยค",desc:"แตะคำเรียงเป็นประโยคที่ใช้จริง ร้านอาหาร เที่ยว ทักทาย และหมวดคู่รัก",tags:["1 คน","32 ประโยค","🇹🇭🇬🇧→🇮🇹"],bg:"#3f9a4e",art:'<rect x="10" y="30" width="34" height="18" rx="5" fill="#fff"/><rect x="48" y="30" width="42" height="18" rx="5" fill="#f6d23a"/><rect x="22" y="54" width="52" height="18" rx="5" fill="#fff"/>'}
+];
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+document.getElementById("list").innerHTML=GAMES.map(g=>`<a class="game" href="${esc(g.href)}">
+  <span class="ico" style="background:${esc(g.bg)}"><svg viewBox="0 0 100 100" aria-hidden="true">${g.art}</svg></span>
+  <span><h3>${esc(g.name)}</h3><p><b>${esc(g.sub)}</b> · ${esc(g.desc)}</p>
+  <span class="tags">${g.hot?'<span class="new">แนะนำ</span>':""}${g.tags.map(t=>`<span>${esc(t)}</span>`).join("")}</span></span>
+  <span class="play">เล่น →</span></a>`).join("");
+const tk=document.getElementById("tiktok");
+if(TIKTOK_URL)tk.href=TIKTOK_URL;else tk.closest(".follow").querySelector("p").textContent="คลิปเล่นเกม คำศัพท์ใหม่ และเรื่องราวไทย-อิตาลี บน TikTok";
+document.getElementById("yr").textContent=new Date().getFullYear();
+}
+</script>
+</body>
+</html>
