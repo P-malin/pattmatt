@@ -9,6 +9,8 @@
 <link rel="icon" href="../icon-192.png">
 <link href="https://fonts.googleapis.com/css2?family=Mitr:wght@400;500;600&family=Sarabun:wght@400;600&display=swap" rel="stylesheet">
 <style>
+@font-face{font-family:"Twemoji Country Flags";unicode-range:U+1F1E6-1F1FF,U+1F3F4,U+E0062-E007F;src:url(../flags.woff2) format("woff2");font-display:swap}
+
 /* VOICE: playful, sunny, quick — a pocket game for language learners
    IDEA: an Amalfi majolica tile panel; every word is a glazed tile
    PICTURE: the board itself, framed like a tiled counter with lemons
@@ -19,27 +21,27 @@
 --soft:light-dark(#5a6a92,#a9b6dc);--lemon:#f6d23a;--leaf:#3f9a4e;--bad:#e2463a;--line:light-dark(#d9e2f5,#2b3f73);--on:light-dark(#fff,#eef2ff)}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
-body{margin:0;min-height:100dvh;display:grid;place-items:center;color:var(--ink);font:16px/1.5 Sarabun,"Noto Sans Thai",system-ui,sans-serif;overflow-x:clip;
+body{margin:0;min-height:100dvh;display:grid;place-items:center;color:var(--ink);font:16px/1.5 "Twemoji Country Flags",Sarabun,"Noto Sans Thai",system-ui,sans-serif;overflow-x:clip;
 background-color:var(--bg);
 background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='64' height='64'%3E%3Cg fill='none' stroke='%23ffffff' stroke-opacity='.13' stroke-width='2'%3E%3Cpath d='M32 6c8 10 8 16 0 26-8-10-8-16 0-26zM32 58c8-10 8-16 0-26-8 10-8 16 0 26zM6 32c10-8 16-8 26 0-10 8-16 8-26 0zM58 32c-10-8-16-8-26 0 10 8 16 8 26 0z'/%3E%3Ccircle cx='32' cy='32' r='3'/%3E%3C/g%3E%3C/svg%3E")}
 .stage{position:relative;margin:0 auto;aspect-ratio:9/16;width:min(100vw,100dvh*9/16);height:min(100dvh,100vw*16/9);
 container-type:size;display:flex;flex-direction:column;padding:3.2cqh 4.5cqw 2.4cqh;overflow:hidden}
 header{display:flex;align-items:center;gap:3cqw;color:var(--on);flex:none}
 header .logo{flex:none;width:10cqh;height:10cqh;border-radius:50%;object-fit:cover;border:.5cqh solid var(--lemon);box-shadow:0 .5cqh 0 rgba(0,0,0,.25)}
-h1{font:600 5.4cqh/1.02 Mitr,sans-serif;margin:0}
+h1{font:600 5.4cqh/1.02 "Twemoji Country Flags",Mitr,sans-serif;margin:0}
 .sub{margin:.3cqh 0 0;font-size:2.1cqh;opacity:.88}
 .panel{flex:1;display:flex;flex-direction:column;background:var(--tile);border-radius:3cqh;padding:1.8cqh 3.4cqw;box-shadow:0 1cqh 0 rgba(0,0,0,.18),0 2cqh 4cqh rgba(0,0,0,.25);margin-top:1cqh;position:relative}
 .stats{flex:none;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:2cqw;margin-bottom:1.4cqh}
 .stat{border:2px solid var(--line);border-radius:1.8cqh;padding:.6cqh 1cqw;text-align:center}
-.stat b{display:block;font:600 3.1cqh/1.1 Mitr,sans-serif;font-variant-numeric:tabular-nums;white-space:nowrap}
+.stat b{display:block;font:600 3.1cqh/1.1 "Twemoji Country Flags",Mitr,sans-serif;font-variant-numeric:tabular-nums;white-space:nowrap}
 .stat span{font-size:max(12px,1.6cqh);color:var(--soft)}
-.heads{flex:none;display:grid;grid-template-columns:1fr 1fr;gap:2.4cqw;font:500 1.9cqh Mitr,sans-serif;color:var(--soft);padding:0 1cqw .8cqh}
+.heads{flex:none;display:grid;grid-template-columns:1fr 1fr;gap:2.4cqw;font:500 1.9cqh "Twemoji Country Flags",Mitr,sans-serif;color:var(--soft);padding:0 1cqw .8cqh}
 .board{flex:1;display:grid;grid-template-columns:1fr 1fr;gap:2.4cqw}
 .col{display:grid;grid-template-rows:repeat(6,minmax(0,1fr));gap:1.2cqh}
 .card{position:relative;border-radius:1.8cqh;border:2px solid var(--line);background:var(--tile);color:var(--ink);
-font:500 2.5cqh/1.15 Mitr,sans-serif;padding:.6cqh 2cqw;cursor:pointer;text-align:center;display:flex;flex-direction:column;align-items:center;justify-content:center;
+font:500 2.5cqh/1.15 "Twemoji Country Flags",Mitr,sans-serif;padding:.6cqh 2cqw;cursor:pointer;text-align:center;display:flex;flex-direction:column;align-items:center;justify-content:center;
 box-shadow:0 .5cqh 0 var(--line);transition:transform .12s,background .2s,opacity .35s}
-.card small{font:400 max(12px,1.65cqh) Sarabun,sans-serif;color:var(--soft);margin-top:.2cqh}
+.card small{font:400 max(12px,1.65cqh) "Twemoji Country Flags",Sarabun,sans-serif;color:var(--soft);margin-top:.2cqh}
 .card.it{border-color:#9fb7ea}
 .card:active{transform:translateY(2px);box-shadow:0 2px 0 var(--line)}
 .card.sel{background:var(--lemon);border-color:#d9b414;color:#12224a;box-shadow:0 .5cqh 0 #c9a40a}
@@ -56,25 +58,25 @@ box-shadow:0 .5cqh 0 var(--line);transition:transform .12s,background .2s,opacit
 .tools label{display:flex;align-items:center;gap:1.6cqw;font-size:max(13px,1.8cqh);min-height:max(40px,4.4cqh);cursor:pointer}
 .tools input{width:2.2cqh;height:2.2cqh;min-width:18px;min-height:18px;accent-color:var(--lemon)}
 .tools .btn{margin-left:auto;padding:0 3cqw}
-.btn{font:500 max(14px,2cqh) Mitr,sans-serif;min-height:max(44px,5cqh);padding:0 4cqw;border-radius:1.8cqh;border:0;cursor:pointer;background:var(--bg);color:#fff;box-shadow:0 .5cqh 0 rgba(0,0,0,.25)}
+.btn{font:500 max(14px,2cqh) "Twemoji Country Flags",Mitr,sans-serif;min-height:max(44px,5cqh);padding:0 4cqw;border-radius:1.8cqh;border:0;cursor:pointer;background:var(--bg);color:#fff;box-shadow:0 .5cqh 0 rgba(0,0,0,.25)}
 :root[data-theme=dark] .btn{background:#2f63c9}
 @media(prefers-color-scheme:dark){:root:not([data-theme=light]) .btn{background:#2f63c9}}
 .btn.y{background:var(--lemon);color:#12224a}
-.combo{position:absolute;left:50%;top:46%;transform:translate(-50%,-50%);font:600 4.4cqh Mitr,sans-serif;color:var(--lemon);text-shadow:0 .4cqh 0 #12224a;pointer-events:none;opacity:0;white-space:nowrap}
+.combo{position:absolute;left:50%;top:46%;transform:translate(-50%,-50%);font:600 4.4cqh "Twemoji Country Flags",Mitr,sans-serif;color:var(--lemon);text-shadow:0 .4cqh 0 #12224a;pointer-events:none;opacity:0;white-space:nowrap}
 .combo.show{animation:float .9s}
 @keyframes float{0%{opacity:0;transform:translate(-50%,-30%)}20%{opacity:1}100%{opacity:0;transform:translate(-50%,-120%)}}
 .done{position:absolute;inset:0;border-radius:3cqh;background:var(--tile);display:none;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:3cqh 5cqw;gap:1cqh}
 .done.on{display:flex;animation:pop .4s}
-.done h2{font:600 5.6cqh/1.05 Mitr,sans-serif;margin:0}
+.done h2{font:600 5.6cqh/1.05 "Twemoji Country Flags",Mitr,sans-serif;margin:0}
 .done p{font-size:2cqh}
 .stars{font-size:7cqh;letter-spacing:1.5cqw;color:var(--lemon);text-shadow:0 .3cqh 0 #c9a40a}
 .res{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:2cqw;width:100%;margin:1.4cqh 0 2cqh}
 .row{display:flex;gap:3cqw;flex-wrap:wrap;justify-content:center}
 .note{flex:none;color:var(--on);opacity:.85;font-size:max(12px,1.7cqh);text-align:center;margin:1.2cqh 0 0;line-height:1.35}
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
-.home{position:absolute;top:2.4cqh;right:4cqw;z-index:9;width:max(40px,5.6cqh);height:max(40px,5.6cqh);border-radius:50%;background:rgba(255,255,255,.16);color:#fff;display:grid;place-items:center;text-decoration:none;font:600 2.6cqh Mitr,sans-serif;border:2px solid rgba(255,255,255,.4)}.home:focus-visible{outline:3px solid #fff;outline-offset:2px}
+.home{position:absolute;top:2.4cqh;right:4cqw;z-index:9;width:max(40px,5.6cqh);height:max(40px,5.6cqh);border-radius:50%;background:rgba(255,255,255,.16);color:#fff;display:grid;place-items:center;text-decoration:none;font:600 2.6cqh "Twemoji Country Flags",Mitr,sans-serif;border:2px solid rgba(255,255,255,.4)}.home:focus-visible{outline:3px solid #fff;outline-offset:2px}
 .catbar{flex:none;display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:2cqw;padding:1.6cqh 0 .6cqh}
-.catbar button{font:500 2cqh Mitr,sans-serif;min-height:max(42px,5cqh);border-radius:999px;border:2px solid rgba(255,255,255,.4);background:transparent;color:var(--on);cursor:pointer}
+.catbar button{font:500 2cqh "Twemoji Country Flags",Mitr,sans-serif;min-height:max(42px,5cqh);border-radius:999px;border:2px solid rgba(255,255,255,.4);background:transparent;color:var(--on);cursor:pointer}
 .catbar .arr{width:max(42px,5cqh);padding:0;font-size:2.6cqh}
 .catbtn{background:var(--lemon)!important;border-color:var(--lemon)!important;color:#12224a!important;display:flex;align-items:center;justify-content:center;gap:2cqw;padding:0 3cqw}
 .catbtn small{font-size:1.6cqh;opacity:.7}
@@ -83,10 +85,10 @@ box-shadow:0 .5cqh 0 var(--line);transition:transform .12s,background .2s,opacit
 .sheetbox{width:100%;background:var(--tile);color:var(--ink);border-radius:3cqh 3cqh 0 0;padding:2.4cqh 4.5cqw 3cqh;max-height:80%;overflow-y:auto;animation:up .25s ease}
 @keyframes up{from{transform:translateY(30%);opacity:0}}
 .sheethead{display:flex;justify-content:space-between;align-items:center;margin-bottom:1.6cqh}
-.sheethead b{font:600 2.8cqh Mitr,sans-serif}
+.sheethead b{font:600 2.8cqh "Twemoji Country Flags",Mitr,sans-serif}
 .sheethead button{width:max(42px,5cqh);height:max(42px,5cqh);border-radius:50%;border:0;background:var(--line);color:var(--ink);font-size:2.4cqh;cursor:pointer}
 .catgrid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:1.2cqh 2.4cqw}
-.catgrid button{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:.4cqh;min-height:9cqh;border-radius:1.8cqh;border:2px solid var(--line);background:var(--tile);color:var(--ink);font:500 1.9cqh Mitr,sans-serif;cursor:pointer;padding:.6cqh 1cqw}
+.catgrid button{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:.4cqh;min-height:9cqh;border-radius:1.8cqh;border:2px solid var(--line);background:var(--tile);color:var(--ink);font:500 1.9cqh "Twemoji Country Flags",Mitr,sans-serif;cursor:pointer;padding:.6cqh 1cqw}
 .catgrid button span{font-size:3.4cqh;line-height:1}
 .catgrid button[aria-pressed=true]{background:var(--lemon);border-color:#d9b414}
 .catbar button:focus-visible,.catgrid button:focus-visible,.sheethead button:focus-visible{outline:3px solid var(--lemon);outline-offset:2px}
@@ -211,7 +213,7 @@ function applyThai(){document.querySelectorAll(".th").forEach(e=>e.style.display
 const TTS=("speechSynthesis" in window)&&typeof SpeechSynthesisUtterance!=="undefined";
 let ttsWarned=false,ttsUnlocked=false;
 function noTTS(){if(ttsWarned)return;ttsWarned=true;const d=document.createElement("div");d.setAttribute("role","status");
-d.style.cssText="position:fixed;left:50%;bottom:16px;transform:translateX(-50%);z-index:99;max-width:92vw;background:#12224a;color:#fff;font:15px/1.4 Sarabun,sans-serif;padding:12px 16px;border-radius:14px;box-shadow:0 8px 24px rgba(0,0,0,.35);text-align:center";
+d.style.cssText="position:fixed;left:50%;bottom:16px;transform:translateX(-50%);z-index:99;max-width:92vw;background:#12224a;color:#fff;font:15px/1.4 'Twemoji Country Flags',Sarabun,sans-serif;padding:12px 16px;border-radius:14px;box-shadow:0 8px 24px rgba(0,0,0,.35);text-align:center";
 d.textContent="เครื่องนี้เล่นเสียงในแอปไม่ได้ ลองเปิดลิงก์เกมใน Chrome หรือ Safari แทน";document.body.appendChild(d);setTimeout(()=>d.remove(),7000)}
 function say(text,lang){
   if(!TTS){noTTS();return}

@@ -22,3 +22,7 @@ Patt&Matt — เว็บไซต์เกมฝึกภาษาอิตา
    - Settings > Pages > Branch: main > Save ได้ลิงก์ ชื่อผู้ใช้.github.io/ชื่อrepo
 3) Cloudflare Pages
    - Workers & Pages > Create > Pages > Upload assets แล้วลาก zip วาง ได้ลิงก์ ...pages.dev
+
+เครดิต
+- flags.woff2: ฟอนต์ธงชาติจาก Twemoji (CC BY 4.0) ผ่าน country-flag-emoji-polyfill (MIT)
+  ช่วยให้ธงชาติแสดงเป็นรูปบน Windows
