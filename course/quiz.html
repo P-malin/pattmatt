@@ -1,0 +1,137 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>แบบทดสอบ | Patt&amp;Matt</title>
+<link rel="manifest" href="../manifest.webmanifest">
+<link rel="icon" href="../icon-192.png">
+<link href="https://fonts.googleapis.com/css2?family=Mitr:wght@400;500;600&family=Sarabun:wght@400;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="course.css">
+<style>
+main{padding:20px 0 10px}
+.dots{display:flex;gap:6px;margin:4px 0 16px}
+.dots i{flex:1;height:10px;border-radius:10px;background:rgba(255,255,255,.18)}
+.dots i.ok{background:var(--ok)}.dots i.no{background:var(--bad)}.dots i.cur{background:#fff}
+.meta{display:flex;justify-content:space-between;font:500 15px Mitr,sans-serif;opacity:.9;margin-bottom:6px}
+.q{text-align:center;padding:26px 20px 22px}
+.q .kind{font:500 15px Mitr,sans-serif;color:var(--soft)}
+.q .e{font-size:64px;line-height:1.15;margin-top:8px}
+.q .big{font:600 clamp(26px,7vw,36px)/1.2 Mitr,sans-serif;margin:8px 0 2px;display:flex;justify-content:center;align-items:center;gap:12px;flex-wrap:wrap}
+.q .sub{color:var(--soft)}
+.slot{display:inline-block;min-width:64px;border-bottom:5px solid var(--soft);color:var(--soft)}
+.opts{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin-top:16px}
+.opts.one{grid-template-columns:minmax(0,1fr)}
+.o{min-height:64px;border:0;border-radius:18px;background:var(--tile);color:var(--ink);font:500 19px/1.25 Mitr,sans-serif;padding:10px 14px;cursor:pointer;box-shadow:0 6px 0 rgba(0,0,0,.2)}
+.o:active{transform:translateY(3px)}
+.o.right{background:var(--ok);color:#fff}.o.wrong{background:var(--bad);color:#fff}
+.o:disabled{cursor:default}
+.fb{margin-top:16px;border-radius:18px;padding:12px 16px;display:none;align-items:center;gap:12px}
+.fb.on{display:flex}
+.fb.ok{background:var(--ok)}.fb.no{background:var(--bad)}
+.fb div{flex:1}
+.fb b{font:600 18px Mitr,sans-serif;display:block}
+.fb .btn{min-height:46px;padding:0 18px}
+.end{text-align:center;padding:28px 20px}
+.end .big{font-size:70px;line-height:1}
+.end h1{font-size:34px;margin:10px 0 4px;color:var(--ink)}
+.end .score{font:600 64px/1 Mitr,sans-serif;color:#1f4fa8;margin:10px 0}
+.end p{margin:0 0 16px}
+.end .row{display:grid;gap:12px;margin-top:14px}
+.miss{text-align:left;background:#eef2fb;border-radius:16px;padding:10px 14px;margin-top:14px;font-size:15.5px}
+.miss div{padding:6px 0;border-bottom:1px solid var(--line)}
+.miss div:last-child{border:0}
+.miss b{font-family:Mitr,sans-serif;font-weight:500;color:#1f4fa8}
+.lock{text-align:center;padding:60px 0}
+</style>
+</head>
+<body>
+<div class="top"><div class="col">
+  <a class="ib" id="back" href="unit.html" aria-label="กลับไปบทเรียน">‹ บทเรียน</a>
+  <b id="topT">แบบทดสอบ</b>
+  <a class="ib" href="../index.html" aria-label="หน้าแรก">⌂</a>
+</div></div>
+<main class="col" id="app"></main>
+
+<script src="data.js"></script>
+<script src="tts.js"></script>
+<script>
+{
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const shuffle=a=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
+const app=document.getElementById("app"),N=10;
+let U=null,Q=[],i=0,score=0,res=[],wrong=[];
+
+function pickOpts(right,pool,key){return shuffle([right,...shuffle(pool.filter(x=>key(x)!==key(right))).slice(0,3)])}
+function build(){
+  const V=shuffle(U.vocab),nouns=U.vocab.filter(v=>v.art==="il"||v.art==="la"),ph=shuffle(U.phrases);
+  const plan=nouns.length>=6?{pic:3,it:3,ph:2,art:2}:{pic:4,it:4,ph:2,art:0};
+  const q=[];let k=0;
+  for(let n=0;n<plan.pic;n++){const v=V[k++%V.length];q.push({t:"pic",v,opts:pickOpts(v,U.vocab,PM.full)})}
+  for(let n=0;n<plan.it;n++){const v=V[k++%V.length];q.push({t:"it",v,opts:pickOpts(v,U.vocab,x=>x.th)})}
+  for(let n=0;n<plan.ph;n++){const p=ph[n%ph.length];q.push({t:"ph",p,opts:pickOpts(p,U.phrases,x=>x.it)})}
+  const sn=shuffle(nouns);for(let n=0;n<plan.art;n++){const v=sn[n];q.push({t:"art",v,opts:["il","la"]})}
+  return shuffle(q).slice(0,N);
+}
+function start(){
+  U=PM.unitFromHash()||PM_UNITS[0];
+  document.getElementById("back").href=`unit.html#u${U.id}`;
+  document.getElementById("topT").textContent=`แบบทดสอบ Unit ${U.id}`;
+  if(!PM.unlocked(U.id)){app.innerHTML=`<div class="lock"><div style="font-size:64px">🔒</div><h1>Unit ${U.id} ยังล็อกอยู่</h1><p><a class="btn" href="unit.html#u${U.id-1}">ไป Unit ${U.id-1}</a></p></div>`;return}
+  Q=build();i=0;score=0;res=[];wrong=[];show();
+}
+function dots(){return `<div class="meta"><span>ข้อ ${Math.min(i+1,N)} / ${N}</span><span>ถูก ${score}</span></div><div class="dots">${Q.map((_,n)=>`<i class="${n<i?res[n]?"ok":"no":n===i?"cur":""}"></i>`).join("")}</div>`}
+function show(){
+  const q=Q[i];let head="",opts="",one=false;
+  if(q.t==="pic"){head=`<div class="kind">ภาษาอิตาลีคือคำไหน?</div><div class="e">${esc(q.v.em)}</div><div class="big">${esc(q.v.th)}</div>`;opts=q.opts.map((o,n)=>`<button class="o" data-n="${n}">${esc(PM.full(o))}</button>`).join("")}
+  if(q.t==="it"){head=`<div class="kind">คำนี้แปลว่าอะไร?</div><div class="big">${esc(PM.full(q.v))}<button class="spk" id="say" type="button" aria-label="ฟัง">🔊</button></div>`;opts=q.opts.map((o,n)=>`<button class="o" data-n="${n}">${esc(o.th)}</button>`).join("")}
+  if(q.t==="ph"){one=true;head=`<div class="kind">ประโยคนี้พูดเป็นภาษาอิตาลีว่าอะไร?</div><div class="big">${esc(q.p.th)}</div><div class="sub">🇬🇧 ${esc(q.p.en)}</div>`;opts=q.opts.map((o,n)=>`<button class="o" data-n="${n}">${esc(o.it)}</button>`).join("")}
+  if(q.t==="art"){head=`<div class="kind">ใช้คำนำหน้าไหน?</div><div class="e">${esc(q.v.em)}</div><div class="big"><span class="slot">___</span> ${esc(q.v.w)}</div><div class="sub">${esc(q.v.th)}</div>`;opts=q.opts.map((o,n)=>`<button class="o" data-n="${n}" style="font-size:26px">${o}</button>`).join("")}
+  app.innerHTML=`${dots()}<div class="card q">${head}</div><div class="opts${one?" one":""}" id="opts">${opts}</div><div class="fb" id="fb" aria-live="polite"></div>`;
+  if(q.t==="it")say(PM.full(q.v),"it-IT");
+  const f=app.querySelector(".o");if(f)f.focus({preventScroll:true});
+}
+function answerText(q){return q.t==="ph"?q.p.it:q.t==="art"?PM.full(q.v):q.t==="it"?q.v.th:PM.full(q.v)}
+function choose(n){
+  const q=Q[i];if(res[i]!=null)return;
+  const pick=q.opts[n];
+  const ok=q.t==="art"?pick===q.v.art:q.t==="ph"?pick===q.p:pick===q.v;
+  res[i]=ok;if(ok)score++;else wrong.push(q);
+  const right=q.t==="art"?q.opts.indexOf(q.v.art):q.opts.indexOf(q.t==="ph"?q.p:q.v);
+  app.querySelectorAll(".o").forEach((b,k)=>{b.disabled=true;if(k===right)b.classList.add("right");else if(k===n)b.classList.add("wrong")});
+  say(q.t==="ph"?q.p.it:PM.full(q.v),"it-IT");
+  const fb=document.getElementById("fb");fb.className="fb on "+(ok?"ok":"no");
+  fb.innerHTML=`<div><b>${ok?"Giusto! ถูกต้อง":"ยังไม่ถูก"}</b>${ok?"":"คำตอบคือ "+esc(answerText(q))}</div><button class="btn" id="nx" type="button">${i+1<N?"ต่อไป →":"ดูผล"}</button>`;
+  document.getElementById("nx").focus({preventScroll:true});
+  app.querySelector(".meta span:last-child").textContent="ถูก "+score;
+}
+function finish(){
+  const pass=score>=Math.ceil(N*PM.PASS),P=PM.progress(),prev=P[U.id]||{};
+  P[U.id]={passed:!!prev.passed||pass,best:Math.max(prev.best||0,score)};PM.save(P);
+  const next=PM_UNITS.find(x=>x.id===U.id+1);
+  const msg=pass?(next?`ปลดล็อก Unit ${next.id} ${esc(next.name)} แล้ว!`:"เรียนครบทุก Unit ที่มีตอนนี้แล้ว รอ Unit ใหม่ได้เลย"):`ต้องได้ ${Math.ceil(N*PM.PASS)} ข้อขึ้นไป ทบทวนคำศัพท์แล้วลองใหม่นะ`;
+  app.innerHTML=`<div class="card end">
+    <div class="big">${pass?"🏆":"💪"}</div>
+    <h1>${pass?"Bravissimo! ผ่านแล้ว":"เกือบแล้ว! Forza!"}</h1>
+    <div class="score">${score}/${N}</div>
+    <p>${msg}</p>
+    ${wrong.length?`<div class="miss"><div style="color:var(--soft)">ข้อที่ตอบผิด</div>${wrong.map(q=>`<div><b>${esc(q.t==="ph"?q.p.it:PM.full(q.v))}</b> · ${esc(q.t==="ph"?q.p.th:q.v.th)}</div>`).join("")}</div>`:""}
+    <div class="row">
+      ${pass&&next?`<a class="btn" href="unit.html#u${next.id}">ไป Unit ${next.id} →</a>`:""}
+      ${pass?"":`<button class="btn" type="button" id="again">ทำแบบทดสอบอีกครั้ง</button>`}
+      <a class="btn ghost" style="color:var(--ink);border-color:var(--line)" href="unit.html#u${U.id}">กลับไปทบทวน Unit ${U.id}</a>
+    </div></div>`;
+  const a=document.getElementById("again");if(a)a.addEventListener("click",start);
+  scrollTo(0,0);
+}
+app.addEventListener("click",e=>{
+  const o=e.target.closest(".o");if(o){choose(Number(o.dataset.n));return}
+  if(e.target.closest("#say")){const q=Q[i];say(PM.full(q.v),"it-IT");return}
+  if(e.target.closest("#nx")){i++;if(i<N)show();else finish()}
+});
+addEventListener("hashchange",()=>{if(PM.unitFromHash())start()});
+start();
+}
+</script>
+</body>
+</html>

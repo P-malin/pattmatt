@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>บทเรียน | Patt&amp;Matt</title>
+<link rel="manifest" href="../manifest.webmanifest">
+<link rel="icon" href="../icon-192.png">
+<link href="https://fonts.googleapis.com/css2?family=Mitr:wght@400;500;600&family=Sarabun:wght@400;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="course.css">
+<style>
+.hero{padding:30px 0 10px}
+.hero h1{font-size:clamp(34px,8vw,48px);margin:6px 0 8px}
+.hero p{margin:0;opacity:.92}
+.meter{margin:18px 0 4px;height:14px;border-radius:14px;background:rgba(255,255,255,.18);overflow:hidden}
+.meter i{display:block;height:100%;background:var(--la);border-radius:14px;transition:width .4s}
+.meterL{display:flex;justify-content:space-between;font:500 15px Mitr,sans-serif;opacity:.9}
+.path{position:relative;display:grid;gap:22px;padding:24px 0 10px}
+.path::before{content:"";position:absolute;left:42px;top:40px;bottom:40px;width:6px;border-radius:6px;background:repeating-linear-gradient(to bottom,rgba(255,255,255,.35) 0 12px,transparent 12px 22px)}
+.unit{position:relative;display:grid;grid-template-columns:84px minmax(0,1fr);gap:16px;align-items:center;text-decoration:none;color:var(--ink);background:var(--tile);border-radius:24px;padding:16px;box-shadow:0 8px 0 rgba(0,0,0,.18)}
+.unit .em{width:84px;height:84px;border-radius:22px;display:grid;place-items:center;font-size:42px;position:relative}
+.unit .em b{position:absolute;top:-8px;left:-8px;width:32px;height:32px;border-radius:50%;background:var(--ink);color:#fff;font:600 15px Mitr,sans-serif;display:grid;place-items:center}
+.unit h2{font-size:24px}
+.unit .th{margin:2px 0 8px;color:var(--soft);font-size:16px}
+.st{display:inline-flex;align-items:center;gap:6px;font:600 14px Mitr,sans-serif;padding:5px 12px;border-radius:999px;white-space:nowrap}
+.st.go{background:var(--la)}.st.done{background:var(--ok);color:#fff}.st.lock{background:#eef2fb;color:var(--soft)}
+.unit.locked{opacity:.72;cursor:not-allowed}
+.unit.locked .em{filter:grayscale(1)}
+.unit.cur{outline:4px solid var(--la);outline-offset:4px}
+.soon{border:2px dashed rgba(255,255,255,.4);border-radius:24px;padding:18px;text-align:center;opacity:.85;font-family:Mitr,sans-serif}
+.reset{margin-top:26px;text-align:center}
+.reset button{background:none;border:0;color:#fff;opacity:.7;text-decoration:underline;font:15px Sarabun,sans-serif;cursor:pointer;min-height:44px}
+.ask{display:none;background:rgba(0,0,0,.2);border-radius:18px;padding:14px;margin-top:8px}
+.ask.on{display:block}
+.ask .row{display:flex;gap:10px;justify-content:center;flex-wrap:wrap;margin-top:10px}
+</style>
+</head>
+<body>
+<div class="top"><div class="col">
+  <img src="../logo.jpg" alt="">
+  <b>บทเรียน Patt&amp;Matt</b>
+  <a class="ib" href="../index.html" aria-label="หน้าแรก">หน้าแรก</a>
+</div></div>
+
+<main class="col">
+  <section class="hero">
+    <span class="st go" style="display:inline-flex">🇹🇭 → 🇮🇹 ระดับเริ่มต้น</span>
+    <h1>เรียนทีละ Unit</h1>
+    <p>แต่ละ Unit มีคำศัพท์ วลี ไวยากรณ์ และเกมฝึก ทำแบบทดสอบท้ายบทให้ได้ 8 ใน 10 ข้อ เพื่อปลดล็อก Unit ถัดไป</p>
+    <div class="meter" aria-hidden="true"><i id="bar" style="width:0"></i></div>
+    <div class="meterL"><span id="done">ผ่านแล้ว 0 Unit</span><span id="pct">0%</span></div>
+  </section>
+
+  <div class="path" id="path"></div>
+  <div class="soon">Unit 4–6 · ตลาด · บ้านและสัตว์ · เดินทาง<br><small style="font-family:Sarabun">เร็วๆ นี้</small></div>
+
+  <div class="reset">
+    <button type="button" id="resetBtn">เริ่มนับความคืบหน้าใหม่</button>
+    <div class="ask" id="ask" role="alertdialog" aria-label="ยืนยันการล้างความคืบหน้า">
+      ล้างความคืบหน้าทั้งหมดในเครื่องนี้ใช่ไหม? Unit 2–3 จะถูกล็อกอีกครั้ง
+      <div class="row"><button class="btn" type="button" id="yes" style="min-height:44px">ใช่ ล้างเลย</button><button class="btn ghost" type="button" id="no" style="min-height:44px">ยกเลิก</button></div>
+    </div>
+  </div>
+</main>
+<footer>ความคืบหน้าบันทึกไว้ในเครื่องที่ใช้เรียน · © Patt&amp;Matt</footer>
+
+<script src="data.js"></script>
+<script>
+{
+const $=id=>document.getElementById(id);
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+function draw(){
+  const P=PM.progress(),U=PM_UNITS;
+  const passed=U.filter(u=>(P[u.id]||{}).passed).length;
+  const cur=U.find(u=>PM.unlocked(u.id)&&!(P[u.id]||{}).passed);
+  $("path").innerHTML=U.map(u=>{
+    const p=P[u.id]||{},open=PM.unlocked(u.id);
+    const st=p.passed?`<span class="st done">✓ ผ่านแล้ว · ${p.best}/10</span>`:open?`<span class="st go">เริ่มเรียน →</span>`:`<span class="st lock">🔒 ผ่าน Unit ${u.id-1} ก่อน</span>`;
+    const inner=`<span class="em" style="background:${esc(u.color)}"><b>${u.id}</b>${esc(u.em)}</span><span><h2>${esc(u.name)}</h2><p class="th">${esc(u.th)} · ${u.vocab.length} คำ · ${u.phrases.length} ประโยค</p>${st}</span>`;
+    return open?`<a class="unit${cur&&cur.id===u.id?" cur":""}" href="unit.html#u${u.id}">${inner}</a>`:`<div class="unit locked" aria-disabled="true">${inner}</div>`;
+  }).join("");
+  const pc=Math.round(passed/U.length*100);
+  $("bar").style.width=pc+"%";$("pct").textContent=pc+"%";$("done").textContent=`ผ่านแล้ว ${passed} จาก ${U.length} Unit`;
+}
+$("resetBtn").addEventListener("click",()=>$("ask").classList.add("on"));
+$("no").addEventListener("click",()=>$("ask").classList.remove("on"));
+$("yes").addEventListener("click",()=>{PM.save({});$("ask").classList.remove("on");draw()});
+addEventListener("pageshow",draw);
+draw();
+}
+</script>
+</body>
+</html>

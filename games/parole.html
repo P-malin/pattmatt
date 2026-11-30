@@ -153,9 +153,10 @@ box-shadow:0 .5cqh 0 var(--line);transition:transform .12s,background .2s,opacit
   </div>
 </div>
 
+<script src="../course/data.js"></script>
 <script>
 {
-const DATA={
+let DATA={
  "ทักทาย":[["hello","ciao","สวัสดี"],["good morning","buongiorno","สวัสดีตอนเช้า"],["good evening","buonasera","สวัสดีตอนเย็น"],["good night","buonanotte","ราตรีสวัสดิ์"],["goodbye","arrivederci","ลาก่อน"],["see you later","a dopo","แล้วเจอกัน"],["thank you","grazie","ขอบคุณ"],["you're welcome","prego","ด้วยความยินดี"],["please","per favore","กรุณา"],["excuse me / sorry","scusi","ขอโทษ"],["how are you?","come stai?","สบายดีไหม"],["I'm fine","sto bene","สบายดี"],["nice to meet you","piacere","ยินดีที่ได้รู้จัก"]],
  "อาหาร":[["bread","il pane","ขนมปัง"],["rice","il riso","ข้าว"],["pasta","la pasta","พาสต้า"],["pizza","la pizza","พิซซ่า"],["cheese","il formaggio","ชีส"],["egg","l'uovo","ไข่"],["meat","la carne","เนื้อสัตว์"],["chicken","il pollo","เนื้อไก่"],["fish","il pesce","ปลา"],["shrimp","il gamberetto","กุ้ง"],["soup","la zuppa","ซุป"],["salad","l'insalata","สลัด"],["sandwich","il panino","แซนด์วิช"],["sausage","la salsiccia","ไส้กรอก"],["butter","il burro","เนย"],["salt","il sale","เกลือ"],["honey","il miele","น้ำผึ้ง"],["omelette","la frittata","ไข่เจียว"],["French fries","le patatine fritte","เฟรนช์ฟรายส์"],["olive","l'oliva","มะกอก"]],
  "ผัก":[["tomato","il pomodoro","มะเขือเทศ"],["carrot","la carota","แครอท"],["potato","la patata","มันฝรั่ง"],["onion","la cipolla","หัวหอม"],["garlic","l'aglio","กระเทียม"],["bell pepper","il peperone","พริกหวาน"],["chili","il peperoncino","พริก"],["eggplant","la melanzana","มะเขือม่วง"],["cucumber","il cetriolo","แตงกวา"],["corn","il mais","ข้าวโพด"],["broccoli","il broccolo","บรอกโคลี"],["mushroom","il fungo","เห็ด"],["lettuce","la lattuga","ผักกาดหอม"],["avocado","l'avocado","อะโวคาโด"],["beans","i fagioli","ถั่ว"]],
@@ -172,6 +173,8 @@ const DATA={
  "สี":[["red","rosso","สีแดง"],["blue","blu","สีน้ำเงิน"],["green","verde","สีเขียว"],["yellow","giallo","สีเหลือง"],["white","bianco","สีขาว"],["black","nero","สีดำ"],["pink","rosa","สีชมพู"],["orange","arancione","สีส้ม"],["brown","marrone","สีน้ำตาล"],["grey","grigio","สีเทา"]],
  "กริยา":[["to eat","mangiare","กิน"],["to drink","bere","ดื่ม"],["to sleep","dormire","นอน"],["to speak","parlare","พูด"],["to go","andare","ไป"],["to see","vedere","เห็น"],["to write","scrivere","เขียน"],["to read","leggere","อ่าน"],["to run","correre","วิ่ง"],["to love","amare","รัก"]]
 };
+const UNIT=window.PM?PM.unitFromHash():null;
+if(UNIT)DATA={["Unit "+UNIT.id]:UNIT.vocab.map(v=>[v.en,PM.full(v),v.th])};
 const N=6, names=Object.keys(DATA);
 const ICONS={"ทักทาย":"👋","อาหาร":"🍝","ผัก":"🥕","ผลไม้":"🍓","เครื่องดื่ม":"☕","ของหวาน":"🍰","โต๊ะอาหาร":"🍽️","ร่างกาย":"💪","ครอบครัว":"👨‍👩‍👧","อาชีพ":"🧑‍🍳","สัตว์":"🐶","บ้าน":"🏠","เที่ยว":"✈️","สี":"🎨","กริยา":"🏃"};
 const $=id=>document.getElementById(id);
@@ -283,6 +286,14 @@ $("next").addEventListener("click",()=>{cat=names[(names.indexOf(cat)+1)%names.l
 $("thai").addEventListener("change",applyThai);
 
 renderCats();start();
+addEventListener("hashchange",()=>{if(/^#u\d+$/.test(location.hash)||UNIT)location.reload()});
+if(UNIT){document.body.classList.add("unit-mode");document.title=`Unit ${UNIT.id} · `+document.title;
+ document.querySelectorAll(".home").forEach(a=>{a.href="../course/unit.html#u"+UNIT.id;a.setAttribute("aria-label","กลับไปบทเรียน");a.title="กลับไปบทเรียน"});
+ const c=document.getElementById("cats");if(c&&!c.closest(".sheet")){c.style.display="none";const p=c.previousElementSibling;if(p&&p.classList.contains("lab"))p.style.display="none"}
+ const cb=document.querySelector(".catbar");if(cb)cb.style.display="none";
+ const s=document.querySelector(".sub");if(s)s.textContent=`Unit ${UNIT.id} · ${UNIT.name} · ${UNIT.th}`;
+}
+
 }
 </script>
 </body>

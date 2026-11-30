@@ -122,10 +122,11 @@ h1{font:600 4.6cqh/1.02 Mitr,sans-serif;margin:0}
   </div>
 </div>
 
+<script src="../course/data.js"></script>
 <script>
 {
 // [Italian, Thai, accepted alternatives]
-const SETS={
+let SETS={
  "ร้านอาหาร":[
   ["Vorrei un caffè, per favore.","ขอกาแฟหนึ่งแก้ว",["per favore vorrei un caffè"]],
   ["Il conto, per favore.","ขอเช็กบิลด้วย",["per favore il conto"]],
@@ -176,6 +177,8 @@ const EN={
 "Ti amo tanto.":"I love you so much.","Sei bellissima.":"You're very beautiful.","Mi manchi molto.":"I miss you a lot.",
 "Vuoi uscire con me?":"Do you want to go out with me?","Sei il mio amore.":"You are my love.","Andiamo a cena stasera?":"Shall we go to dinner tonight?",
 "Sei la persona più importante.":"You're the most important person."};
+const UNIT=window.PM?PM.unitFromHash():null;
+if(UNIT){SETS={["Unit "+UNIT.id]:UNIT.phrases.map(p=>[p.it,p.th,p.alt||[]])};UNIT.phrases.forEach(p=>{EN[p.it]=p.en})}
 const TTS=("speechSynthesis" in window)&&typeof SpeechSynthesisUtterance!=="undefined";
 let ttsWarned=false,ttsUnlocked=false;
 function noTTS(){if(ttsWarned)return;ttsWarned=true;const d=document.createElement("div");d.setAttribute("role","status");
@@ -279,7 +282,15 @@ $("go").addEventListener("click",()=>{speak("Iniziamo!");begin()});
 $("again").addEventListener("click",begin);
 $("menu").addEventListener("click",()=>{$("end").classList.remove("on");$("start").classList.add("on")});
 
-chips();list=[SETS["ร้านอาหาร"][0]];idx=0;load();
+chips();list=[Object.values(SETS)[0][0]];idx=0;load();
+addEventListener("hashchange",()=>{if(/^#u\d+$/.test(location.hash)||UNIT)location.reload()});
+if(UNIT){document.body.classList.add("unit-mode");document.title=`Unit ${UNIT.id} · `+document.title;
+ document.querySelectorAll(".home").forEach(a=>{a.href="../course/unit.html#u"+UNIT.id;a.setAttribute("aria-label","กลับไปบทเรียน");a.title="กลับไปบทเรียน"});
+ const c=document.getElementById("cats");if(c&&!c.closest(".sheet")){c.style.display="none";const p=c.previousElementSibling;if(p&&p.classList.contains("lab"))p.style.display="none"}
+ const cb=document.querySelector(".catbar");if(cb)cb.style.display="none";
+ const s=document.querySelector(".sub");if(s)s.textContent=`Unit ${UNIT.id} · ${UNIT.name} · ${UNIT.th}`;
+}
+
 }
 </script>
 </body>

@@ -136,10 +136,11 @@ box-shadow:0 1cqh 0 rgba(0,0,0,.2),0 2cqh 4cqh rgba(0,0,0,.25);touch-action:none
   </div>
 </div>
 
+<script src="../course/data.js"></script>
 <script>
 {
 // [article, noun, Thai, picture, tip]
-const WORDS=[
+let WORDS=[
 ["il","libro","หนังสือ","📕"],["il","gatto","แมว","🐱"],["il","vino","ไวน์","🍷"],["il","letto","เตียง","🛏️"],["il","treno","รถไฟ","🚆"],
 ["il","piatto","จาน","🍽️"],["il","cucchiaio","ช้อน","🥄"],["il","formaggio","ชีส","🧀"],["il","gelato","ไอศกรีม","🍦"],["il","divano","โซฟา","🛋️"],
 ["il","coltello","มีด","🔪"],["il","biglietto","ตั๋ว","🎫"],["il","cavallo","ม้า","🐴"],["il","topo","หนู","🐭"],["il","maiale","หมู","🐷"],
@@ -233,6 +234,8 @@ const WORDS=[
 ["la","famiglia","ครอบครัว","👨‍👩‍👧"],
 ["la","coppia","คู่รัก","💑"]
 ];
+const UNIT=window.PM?PM.unitFromHash():null;
+if(UNIT)WORDS=UNIT.vocab.filter(v=>v.art==="il"||v.art==="la").map(v=>[v.art,v.w,v.th,v.em]);
 const TTS=("speechSynthesis" in window)&&typeof SpeechSynthesisUtterance!=="undefined";
 let ttsWarned=false,ttsUnlocked=false;
 function noTTS(){if(ttsWarned)return;ttsWarned=true;const d=document.createElement("div");d.setAttribute("role","status");
@@ -370,8 +373,16 @@ $("go").addEventListener("click",()=>{speak("Pronti? Via!");begin()});
 $("again").addEventListener("click",()=>{speak("Via!");begin()});
 $("menu").addEventListener("click",()=>{$("end").classList.remove("on");$("start").classList.add("on")});
 
-chips();cur=WORDS[33];deck=[];
+chips();cur=WORDS[Math.min(33,WORDS.length-1)];deck=[];
 $("card").innerHTML=`<span class="pic">${esc(cur[3])}</span><span class="word"><span class="slot">___</span><span>${esc(cur[1])}</span></span><span class="th">${esc(cur[2])}</span>`;
+addEventListener("hashchange",()=>{if(/^#u\d+$/.test(location.hash)||UNIT)location.reload()});
+if(UNIT){document.body.classList.add("unit-mode");document.title=`Unit ${UNIT.id} · `+document.title;
+ document.querySelectorAll(".home").forEach(a=>{a.href="../course/unit.html#u"+UNIT.id;a.setAttribute("aria-label","กลับไปบทเรียน");a.title="กลับไปบทเรียน"});
+ const c=document.getElementById("cats");if(c&&!c.closest(".sheet")){c.style.display="none";const p=c.previousElementSibling;if(p&&p.classList.contains("lab"))p.style.display="none"}
+ const cb=document.querySelector(".catbar");if(cb)cb.style.display="none";
+ const s=document.querySelector(".sub");if(s)s.textContent=`Unit ${UNIT.id} · ${UNIT.name} · ${UNIT.th}`;
+}
+
 }
 </script>
 </body>
