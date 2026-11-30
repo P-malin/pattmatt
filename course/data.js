@@ -132,8 +132,146 @@ window.PM_UNITS = [
   },
   games: ["parole","immagini","memory","duello","il-o-la","frasi"]
 }
+,{
+  id: 4, name: "Al mercato", th: "ที่ตลาด", em: "🧺", color: "#a8e6a1",
+  intro: "ซื้อผักผลไม้ ถามราคา บอกจำนวน และใช้คำพหูพจน์",
+  vocab: [
+    {art:"la",w:"mela",th:"แอปเปิล",en:"apple",em:"🍎"},
+    {art:"la",w:"banana",th:"กล้วย",en:"banana",em:"🍌"},
+    {art:"l'",w:"arancia",th:"ส้ม",en:"orange",em:"🍊"},
+    {art:"la",w:"fragola",th:"สตรอว์เบอร์รี",en:"strawberry",em:"🍓"},
+    {art:"l'",w:"uva",th:"องุ่น",en:"grapes",em:"🍇"},
+    {art:"il",w:"limone",th:"มะนาว",en:"lemon",em:"🍋"},
+    {art:"il",w:"pomodoro",th:"มะเขือเทศ",en:"tomato",em:"🍅"},
+    {art:"la",w:"patata",th:"มันฝรั่ง",en:"potato",em:"🥔"},
+    {art:"la",w:"carota",th:"แครอท",en:"carrot",em:"🥕"},
+    {art:"la",w:"cipolla",th:"หัวหอม",en:"onion",em:"🧅"},
+    {art:"l'",w:"aglio",th:"กระเทียม",en:"garlic",em:"🧄"},
+    {art:"il",w:"peperone",th:"พริกหวาน",en:"bell pepper",em:"🫑"},
+    {art:"la",w:"melanzana",th:"มะเขือม่วง",en:"eggplant",em:"🍆"},
+    {art:"il",w:"fungo",th:"เห็ด",en:"mushroom",em:"🍄"},
+    {art:"il",w:"mercato",th:"ตลาด",en:"market",em:"🏪"},
+    {art:"il",w:"sacchetto",th:"ถุง",en:"bag",em:"🛍️"},
+    {art:"il",w:"prezzo",th:"ราคา",en:"price",em:"🏷️"},
+    {art:"il",w:"chilo",th:"กิโลกรัม",en:"kilo",em:"⚖️"},
+    {art:"",w:"rosso",th:"สีแดง",en:"red",em:"🔴"},
+    {art:"",w:"verde",th:"สีเขียว",en:"green",em:"🟢"},
+    {art:"",w:"giallo",th:"สีเหลือง",en:"yellow",em:"🟡"}
+  ],
+  phrases: [
+    {it:"Quanto costa?",th:"ราคาเท่าไหร่",en:"How much is it?"},
+    {it:"Quanto costano le mele?",th:"แอปเปิลราคาเท่าไหร่",en:"How much are the apples?"},
+    {it:"Vorrei un chilo di pomodori.",th:"ขอมะเขือเทศหนึ่งกิโล",en:"I'd like a kilo of tomatoes."},
+    {it:"Sono tre euro.",th:"สามยูโร",en:"That's three euros."},
+    {it:"Posso pagare con la carta?",th:"จ่ายด้วยบัตรได้ไหม",en:"Can I pay by card?"},
+    {it:"Basta così, grazie.",th:"แค่นี้พอ ขอบคุณ",en:"That's all, thank you.",alt:["grazie basta così"]},
+    {it:"Le fragole sono fresche?",th:"สตรอว์เบอร์รีสดไหม",en:"Are the strawberries fresh?"},
+    {it:"Vorrei una mela rossa.",th:"ขอแอปเปิลสีแดงหนึ่งลูก",en:"I'd like a red apple."}
+  ],
+  grammar: {
+    title: "พหูพจน์: หนึ่งชิ้น → หลายชิ้น",
+    intro: "เวลามีหลายชิ้น ทั้งท้ายคำและคำนำหน้าจะเปลี่ยน",
+    table: [["il pomodoro → i pomodori","-o เปลี่ยนเป็น -i"],["la mela → le mele","-a เปลี่ยนเป็น -e"],["il limone → i limoni","-e เปลี่ยนเป็น -i"],["l'arancia → le arance","l' เพศหญิงเปลี่ยนเป็น le"],["il fungo → i funghi","-go เติม h ให้เสียงเหมือนเดิม"]],
+    examples: [["due mele","แอปเปิลสองลูก"],["tre pomodori","มะเขือเทศสามลูก"],["una mela rossa","แอปเปิลสีแดงหนึ่งลูก"]],
+    tips: ["il เปลี่ยนเป็น i ส่วน la เปลี่ยนเป็น le",
+           "คำบอกสีเปลี่ยนตามคำนามด้วย: pomodoro rosso, mela rossa, mele rosse แต่ verde ใช้ได้ทั้งสองเพศ: mela verde",
+           "นับ 1–10: uno, due, tre, quattro, cinque, sei, sette, otto, nove, dieci"]
+  },
+  games: ["parole","immagini","memory","duello","il-o-la","frasi"]
+},
+{
+  id: 5, name: "La casa", th: "บ้านและสัตว์เลี้ยง", em: "🏠", color: "#ffc58a",
+  intro: "ห้องและของในบ้าน สัตว์เลี้ยง และบอกว่าอะไรอยู่ตรงไหน",
+  vocab: [
+    {art:"la",w:"casa",th:"บ้าน",en:"house",em:"🏠"},
+    {art:"la",w:"porta",th:"ประตู",en:"door",em:"🚪"},
+    {art:"la",w:"finestra",th:"หน้าต่าง",en:"window",em:"🪟"},
+    {art:"la",w:"cucina",th:"ห้องครัว",en:"kitchen",em:"🍳"},
+    {art:"il",w:"bagno",th:"ห้องน้ำ",en:"bathroom",em:"🚽"},
+    {art:"il",w:"letto",th:"เตียง",en:"bed",em:"🛏️"},
+    {art:"la",w:"sedia",th:"เก้าอี้",en:"chair",em:"🪑"},
+    {art:"il",w:"divano",th:"โซฟา",en:"sofa",em:"🛋️"},
+    {art:"la",w:"chiave",th:"กุญแจ",en:"key",em:"🔑"},
+    {art:"la",w:"lampada",th:"โคมไฟ",en:"lamp",em:"💡"},
+    {art:"l'",w:"orologio",th:"นาฬิกา",en:"clock",em:"🕰️"},
+    {art:"il",w:"giardino",th:"สวน",en:"garden",em:"🌳"},
+    {art:"il",w:"cane",th:"สุนัข",en:"dog",em:"🐶"},
+    {art:"il",w:"gatto",th:"แมว",en:"cat",em:"🐱"},
+    {art:"il",w:"pesce rosso",th:"ปลาทอง",en:"goldfish",em:"🐠"},
+    {art:"l'",w:"uccello",th:"นก",en:"bird",em:"🐦"},
+    {art:"il",w:"coniglio",th:"กระต่าย",en:"rabbit",em:"🐰"},
+    {art:"il",w:"cavallo",th:"ม้า",en:"horse",em:"🐴"},
+    {art:"la",w:"mucca",th:"วัว",en:"cow",em:"🐮"},
+    {art:"il",w:"topo",th:"หนู",en:"mouse",em:"🐭"}
+  ],
+  phrases: [
+    {it:"Dove abiti?",th:"คุณอยู่ที่ไหน",en:"Where do you live?"},
+    {it:"Abito in una casa piccola.",th:"ฉันอยู่บ้านหลังเล็ก",en:"I live in a small house."},
+    {it:"Il gatto è sul divano.",th:"แมวอยู่บนโซฟา",en:"The cat is on the sofa."},
+    {it:"Ho un cane e due gatti.",th:"ฉันมีสุนัขหนึ่งตัวกับแมวสองตัว",en:"I have a dog and two cats."},
+    {it:"La cucina è grande.",th:"ห้องครัวใหญ่",en:"The kitchen is big."},
+    {it:"C'è un giardino?",th:"มีสวนไหม",en:"Is there a garden?"},
+    {it:"Dov'è la chiave?",th:"กุญแจอยู่ที่ไหน",en:"Where is the key?"},
+    {it:"Il cane dorme nel giardino.",th:"สุนัขนอนอยู่ในสวน",en:"The dog sleeps in the garden."}
+  ],
+  grammar: {
+    title: "c'è / ci sono = มี และ nel / sul = ใน / บน",
+    intro: "ใช้บอกว่ามีอะไรอยู่ที่ไหน และอยู่ในหรืออยู่บนอะไร",
+    table: [["c'è","มี (สิ่งเดียว): C'è un gatto."],["ci sono","มี (หลายสิ่ง): Ci sono due gatti."],["in + il = nel","ใน: nel giardino"],["in + la = nella","ใน: nella cucina"],["su + il = sul","บน: sul divano"],["su + la = sulla","บน: sulla sedia"]],
+    examples: [["C'è un cane nel giardino.","มีสุนัขอยู่ในสวน"],["Ci sono due sedie.","มีเก้าอี้สองตัว"],["La chiave è sul tavolo.","กุญแจอยู่บนโต๊ะ"]],
+    tips: ["ho = ฉันมี (เป็นเจ้าของ) ส่วน c'è = มีอยู่ตรงนั้น: Ho un cane. ≠ C'è un cane.",
+           "in กับ su รวมกับคำนำหน้าเป็นคำเดียว: in + il = nel, su + la = sulla",
+           "Dove abiti? = คุณอยู่ที่ไหน ตอบว่า Abito a Bangkok. (เมืองใช้ a)"]
+  },
+  games: ["parole","immagini","memory","duello","il-o-la","frasi"]
+},
+{
+  id: 6, name: "In viaggio", th: "เดินทาง", em: "✈️", color: "#c9b8ff",
+  intro: "ยานพาหนะ ที่เที่ยว ซื้อตั๋ว ถามทาง และจองที่พัก",
+  vocab: [
+    {art:"il",w:"treno",th:"รถไฟ",en:"train",em:"🚆"},
+    {art:"l'",w:"aereo",th:"เครื่องบิน",en:"airplane",em:"✈️"},
+    {art:"la",w:"macchina",th:"รถยนต์",en:"car",em:"🚗"},
+    {art:"l'",w:"autobus",th:"รถบัส",en:"bus",em:"🚌"},
+    {art:"la",w:"bicicletta",th:"จักรยาน",en:"bicycle",em:"🚲"},
+    {art:"la",w:"barca",th:"เรือ",en:"boat",em:"⛵"},
+    {art:"la",w:"stazione",th:"สถานีรถไฟ",en:"station",em:"🚉"},
+    {art:"l'",w:"aeroporto",th:"สนามบิน",en:"airport",em:"🛫"},
+    {art:"il",w:"biglietto",th:"ตั๋ว",en:"ticket",em:"🎫"},
+    {art:"la",w:"valigia",th:"กระเป๋าเดินทาง",en:"suitcase",em:"🧳"},
+    {art:"la",w:"mappa",th:"แผนที่",en:"map",em:"🗺️"},
+    {art:"l'",w:"albergo",th:"โรงแรม",en:"hotel",em:"🏨"},
+    {art:"la",w:"spiaggia",th:"ชายหาด",en:"beach",em:"🏖️"},
+    {art:"il",w:"mare",th:"ทะเล",en:"sea",em:"🌊"},
+    {art:"la",w:"montagna",th:"ภูเขา",en:"mountain",em:"⛰️"},
+    {art:"la",w:"città",th:"เมือง",en:"city",em:"🏙️"},
+    {art:"il",w:"passaporto",th:"หนังสือเดินทาง",en:"passport",em:"🛂"},
+    {art:"la",w:"strada",th:"ถนน",en:"road",em:"🛣️"},
+    {art:"il",w:"museo",th:"พิพิธภัณฑ์",en:"museum",em:"🏛️"},
+    {art:"la",w:"chiesa",th:"โบสถ์",en:"church",em:"⛪"}
+  ],
+  phrases: [
+    {it:"Dov'è la stazione?",th:"สถานีรถไฟอยู่ที่ไหน",en:"Where is the station?"},
+    {it:"Un biglietto per Roma, per favore.",th:"ขอตั๋วไปโรมหนึ่งใบ",en:"A ticket to Rome, please."},
+    {it:"A che ora parte il treno?",th:"รถไฟออกกี่โมง",en:"What time does the train leave?"},
+    {it:"Vorrei prenotare una camera.",th:"ฉันอยากจองห้องพัก",en:"I'd like to book a room."},
+    {it:"Mi sono perso.",th:"ฉันหลงทาง",en:"I'm lost."},
+    {it:"È lontano da qui?",th:"ไกลจากที่นี่ไหม",en:"Is it far from here?"},
+    {it:"Andiamo al mare!",th:"ไปทะเลกันเถอะ!",en:"Let's go to the sea!"},
+    {it:"Vado in Italia in aereo.",th:"ฉันไปอิตาลีโดยเครื่องบิน",en:"I'm going to Italy by plane."}
+  ],
+  grammar: {
+    title: "andare = ไป และ a / in",
+    intro: "ใช้บอกว่าจะไปไหน และไปด้วยอะไร",
+    table: [["io vado","ฉันไป"],["tu vai","เธอไป"],["lui / lei va","เขาไป"],["noi andiamo","เราไป"],["voi andate","พวกเธอไป"],["loro vanno","พวกเขาไป"]],
+    examples: [["Vado a Roma.","ฉันไปโรม"],["Vado in Italia.","ฉันไปอิตาลี"],["Andiamo in treno.","เราไปโดยรถไฟ"]],
+    tips: ["ไปเมืองใช้ a: Vado a Milano ส่วนไปประเทศใช้ in: Vado in Thailandia",
+           "ไปด้วยพาหนะใช้ in: in treno, in macchina, in aereo แต่เดินไปใช้ a piedi",
+           "Andiamo! = ไปกันเถอะ ใช้ชวนคนอื่นได้ทุกสถานการณ์"]
+  },
+  games: ["parole","immagini","memory","duello","il-o-la","frasi"]
+}
 ];
-
 window.PM_GAMES = {
   "parole":   {name:"Parole",   th:"จับคู่คำศัพท์", em:"🔤"},
   "immagini": {name:"Immagini", th:"จับคู่รูปภาพ",  em:"🖼️"},
