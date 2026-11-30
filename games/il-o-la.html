@@ -234,8 +234,9 @@ let WORDS=[
 ["la","famiglia","ครอบครัว","👨‍👩‍👧"],
 ["la","coppia","คู่รัก","💑"]
 ];
+const ENW={"libro":"book","gatto":"cat","vino":"wine","letto":"bed","treno":"train","piatto":"plate","cucchiaio":"spoon","formaggio":"cheese","gelato":"ice cream","divano":"sofa","coltello":"knife","biglietto":"ticket","cavallo":"horse","topo":"mouse","maiale":"pig","bicchiere":"glass","cane":"dog","pesce":"fish","pane":"bread","latte":"milk","mare":"sea","sole":"sun","fiore":"flower","limone":"lemon","cuore":"heart","caffè":"coffee","problema":"problem","programma":"programme / show","clima":"climate","pianeta":"planet","papà":"dad","cinema":"cinema","casa":"house","pizza":"pizza","pasta":"pasta","mela":"apple","pera":"pear","banana":"banana","porta":"door","sedia":"chair","finestra":"window","luna":"moon","tazza":"cup","forchetta":"fork","bottiglia":"bottle","pentola":"pot","padella":"pan","mucca":"cow","pecora":"sheep","gallina":"hen","spiaggia":"beach","valigia":"suitcase","macchina":"car","bicicletta":"bicycle","barca":"boat","fragola":"strawberry","ciotola":"bowl","chiave":"key","notte":"night","neve":"snow","carne":"meat","nave":"ship","mano":"hand","foto":"photo","moto":"motorbike","radio":"radio","città":"city","televisione":"television","stazione":"station","canzone":"song","riso":"rice","pollo":"chicken","gamberetto":"shrimp","zuppa":"soup","panino":"sandwich","salsiccia":"sausage","burro":"butter","sale":"salt","miele":"honey","frittata":"omelette","pomodoro":"tomato","carota":"carrot","patata":"potato","cipolla":"onion","peperone":"bell pepper","peperoncino":"chili","melanzana":"eggplant","cetriolo":"cucumber","mais":"corn","broccolo":"broccoli","fungo":"mushroom","lattuga":"lettuce","pesca":"peach","mango":"mango","cocco":"coconut","melone":"melon","mirtillo":"blueberry","kiwi":"kiwi","tè":"tea","succo":"juice","birra":"beer","cocktail":"cocktail","frullato":"smoothie","ghiaccio":"ice","torta":"cake","biscotto":"cookie","cioccolato":"chocolate","caramella":"candy","cornetto":"croissant","ciambella":"doughnut","budino":"pudding","lecca-lecca":"lollipop","popcorn":"popcorn","naso":"nose","bocca":"mouth","dente":"tooth","lingua":"tongue","dito":"finger","braccio":"arm","gamba":"leg","piede":"foot","cervello":"brain","faccia":"face","padre":"father","madre":"mother","nonno":"grandfather","nonna":"grandmother","figlio":"son","figlia":"daughter","neonato":"baby","marito":"husband","moglie":"wife","fratello":"brother","sorella":"sister","famiglia":"family","coppia":"couple"};
 const UNIT=window.PM?PM.unitFromHash():null;
-if(UNIT)WORDS=UNIT.vocab.filter(v=>v.art==="il"||v.art==="la").map(v=>[v.art,v.w,v.th,v.em]);
+if(UNIT){WORDS=UNIT.vocab.filter(v=>v.art==="il"||v.art==="la").map(v=>[v.art,v.w,v.th,v.em]);UNIT.vocab.forEach(v=>{ENW[v.w]=v.en})}
 const TTS=("speechSynthesis" in window)&&typeof SpeechSynthesisUtterance!=="undefined";
 let ttsWarned=false,ttsUnlocked=false;
 function noTTS(){if(ttsWarned)return;ttsWarned=true;const d=document.createElement("div");d.setAttribute("role","status");
@@ -281,7 +282,7 @@ function showCard(){
   c.innerHTML=`<span class="stamp l" id="sl">IL</span><span class="stamp r" id="sr">LA</span>
   <span class="pic">${esc(cur[3])}</span>
   <span class="word"><span class="slot" id="slot">___</span><span>${esc(cur[1])}</span></span>
-  <span class="th">${esc(cur[2])}</span>`;
+  <span class="th">${esc(cur[2])}${ENW[cur[1]]?" · "+esc(ENW[cur[1]]):""}</span>`;
   busy=false;
 }
 function updStats(){
@@ -364,7 +365,7 @@ function finish(){
   $("endMsg").textContent=isNew?"สถิติใหม่! ท้าคนดูให้ทำได้มากกว่านี้":acc>=90?"Bravissimo! เหมือนคนอิตาลีเลย":acc>=70?"เก่งมาก! อีกนิดเดียว":"ไม่เป็นไร ลองอีกรอบ Forza!";
   $("res").innerHTML=`<div class="stat"><b>${acc}%</b><span>แม่นยำ</span></div><div class="stat"><b>${best}</b><span>ถูกติดกันสูงสุด</span></div><div class="stat"><b>${limit?Math.max(prev,score):total}</b><span>${limit?"ดีที่สุด":"ข้อที่ตอบ"}</span></div>`;
   const seen=new Set();
-  $("miss").innerHTML=misses.filter(w=>!seen.has(w[1])&&seen.add(w[1])).map(w=>`<div><b>${esc(w[0]+" "+w[1])}</b><span>${esc(w[2])} · ${esc(tipFor(w))}</span></div>`).join("");
+  $("miss").innerHTML=misses.filter(w=>!seen.has(w[1])&&seen.add(w[1])).map(w=>`<div><b>${esc(w[0]+" "+w[1])}</b><span>${esc(w[2])}${ENW[w[1]]?" ("+esc(ENW[w[1]])+")":""} · ${esc(tipFor(w))}</span></div>`).join("");
   if(misses.length)$("miss").insertAdjacentHTML("afterbegin",`<div style="opacity:.8">คำที่ตอบผิด</div>`);
   $("end").classList.add("on");$("again").focus();
 }

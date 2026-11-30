@@ -24,6 +24,7 @@ main{padding:20px 0 10px}
 .opts.one{grid-template-columns:minmax(0,1fr)}
 .o{min-height:64px;border:0;border-radius:18px;background:var(--tile);color:var(--ink);font:500 19px/1.25 Mitr,sans-serif;padding:10px 14px;cursor:pointer;box-shadow:0 6px 0 rgba(0,0,0,.2)}
 .o:active{transform:translateY(3px)}
+.o small{display:block;font:400 14px/1.3 Sarabun,sans-serif;opacity:.75;margin-top:2px}
 .o.right{background:var(--ok);color:#fff}.o.wrong{background:var(--bad);color:#fff}
 .o:disabled{cursor:default}
 .fb{margin-top:16px;border-radius:18px;padding:12px 16px;display:none;align-items:center;gap:12px}
@@ -83,15 +84,15 @@ function start(){
 function dots(){return `<div class="meta"><span>ข้อ ${Math.min(i+1,N)} / ${N}</span><span>ถูก ${score}</span></div><div class="dots">${Q.map((_,n)=>`<i class="${n<i?res[n]?"ok":"no":n===i?"cur":""}"></i>`).join("")}</div>`}
 function show(){
   const q=Q[i];let head="",opts="",one=false;
-  if(q.t==="pic"){head=`<div class="kind">ภาษาอิตาลีคือคำไหน?</div><div class="e">${esc(q.v.em)}</div><div class="big">${esc(q.v.th)}</div>`;opts=q.opts.map((o,n)=>`<button class="o" data-n="${n}">${esc(PM.full(o))}</button>`).join("")}
-  if(q.t==="it"){head=`<div class="kind">คำนี้แปลว่าอะไร?</div><div class="big">${esc(PM.full(q.v))}<button class="spk" id="say" type="button" aria-label="ฟัง">🔊</button></div>`;opts=q.opts.map((o,n)=>`<button class="o" data-n="${n}">${esc(o.th)}</button>`).join("")}
+  if(q.t==="pic"){head=`<div class="kind">ภาษาอิตาลีคือคำไหน?</div><div class="e">${esc(q.v.em)}</div><div class="big">${esc(q.v.th)}</div><div class="sub">🇬🇧 ${esc(q.v.en)}</div>`;opts=q.opts.map((o,n)=>`<button class="o" data-n="${n}">${esc(PM.full(o))}</button>`).join("")}
+  if(q.t==="it"){head=`<div class="kind">คำนี้แปลว่าอะไร?</div><div class="big">${esc(PM.full(q.v))}<button class="spk" id="say" type="button" aria-label="ฟัง">🔊</button></div>`;opts=q.opts.map((o,n)=>`<button class="o" data-n="${n}">${esc(o.th)}<small>${esc(o.en)}</small></button>`).join("")}
   if(q.t==="ph"){one=true;head=`<div class="kind">ประโยคนี้พูดเป็นภาษาอิตาลีว่าอะไร?</div><div class="big">${esc(q.p.th)}</div><div class="sub">🇬🇧 ${esc(q.p.en)}</div>`;opts=q.opts.map((o,n)=>`<button class="o" data-n="${n}">${esc(o.it)}</button>`).join("")}
-  if(q.t==="art"){head=`<div class="kind">ใช้คำนำหน้าไหน?</div><div class="e">${esc(q.v.em)}</div><div class="big"><span class="slot">___</span> ${esc(q.v.w)}</div><div class="sub">${esc(q.v.th)}</div>`;opts=q.opts.map((o,n)=>`<button class="o" data-n="${n}" style="font-size:26px">${o}</button>`).join("")}
+  if(q.t==="art"){head=`<div class="kind">ใช้คำนำหน้าไหน?</div><div class="e">${esc(q.v.em)}</div><div class="big"><span class="slot">___</span> ${esc(q.v.w)}</div><div class="sub">${esc(q.v.th)} · ${esc(q.v.en)}</div>`;opts=q.opts.map((o,n)=>`<button class="o" data-n="${n}" style="font-size:26px">${o}</button>`).join("")}
   app.innerHTML=`${dots()}<div class="card q">${head}</div><div class="opts${one?" one":""}" id="opts">${opts}</div><div class="fb" id="fb" aria-live="polite"></div>`;
   if(q.t==="it")say(PM.full(q.v),"it-IT");
   const f=app.querySelector(".o");if(f)f.focus({preventScroll:true});
 }
-function answerText(q){return q.t==="ph"?q.p.it:q.t==="art"?PM.full(q.v):q.t==="it"?q.v.th:PM.full(q.v)}
+function answerText(q){return q.t==="ph"?q.p.it:q.t==="art"?PM.full(q.v):q.t==="it"?q.v.th+" ("+q.v.en+")":PM.full(q.v)}
 function choose(n){
   const q=Q[i];if(res[i]!=null)return;
   const pick=q.opts[n];
@@ -115,7 +116,7 @@ function finish(){
     <h1>${pass?"Bravissimo! ผ่านแล้ว":"เกือบแล้ว! Forza!"}</h1>
     <div class="score">${score}/${N}</div>
     <p>${msg}</p>
-    ${wrong.length?`<div class="miss"><div style="color:var(--soft)">ข้อที่ตอบผิด</div>${wrong.map(q=>`<div><b>${esc(q.t==="ph"?q.p.it:PM.full(q.v))}</b> · ${esc(q.t==="ph"?q.p.th:q.v.th)}</div>`).join("")}</div>`:""}
+    ${wrong.length?`<div class="miss"><div style="color:var(--soft)">ข้อที่ตอบผิด</div>${wrong.map(q=>`<div><b>${esc(q.t==="ph"?q.p.it:PM.full(q.v))}</b> · ${esc(q.t==="ph"?q.p.th:q.v.th)} · ${esc(q.t==="ph"?q.p.en:q.v.en)}</div>`).join("")}</div>`:""}
     <div class="row">
       ${pass&&next?`<a class="btn" href="unit.html#u${next.id}">ไป Unit ${next.id} →</a>`:""}
       ${pass?"":`<button class="btn" type="button" id="again">ทำแบบทดสอบอีกครั้ง</button>`}
