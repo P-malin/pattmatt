@@ -635,6 +635,345 @@ window.PM_UNITS = [
   },
   games: ["parole", "immagini", "memory", "duello", "il-o-la", "frasi"]
 }
+,{
+  id: 15, name: "I numeri", th: "ตัวเลขและเงิน", em: "🔢", color: "#e0f0ff",
+  intro: "นับเลข บอกอายุ บอกราคา และจ่ายเงิน",
+  vocab: [
+    {"art":"","w":"uno","th":"หนึ่ง","en":"one","em":"1️⃣"},
+    {"art":"","w":"due","th":"สอง","en":"two","em":"2️⃣"},
+    {"art":"","w":"tre","th":"สาม","en":"three","em":"3️⃣"},
+    {"art":"","w":"quattro","th":"สี่","en":"four","em":"4️⃣"},
+    {"art":"","w":"cinque","th":"ห้า","en":"five","em":"5️⃣"},
+    {"art":"","w":"sei","th":"หก","en":"six","em":"6️⃣"},
+    {"art":"","w":"sette","th":"เจ็ด","en":"seven","em":"7️⃣"},
+    {"art":"","w":"otto","th":"แปด","en":"eight","em":"8️⃣"},
+    {"art":"","w":"nove","th":"เก้า","en":"nine","em":"9️⃣"},
+    {"art":"","w":"dieci","th":"สิบ","en":"ten","em":"🔟"},
+    {"art":"","w":"venti","th":"ยี่สิบ","en":"twenty","em":"20"},
+    {"art":"","w":"cinquanta","th":"ห้าสิบ","en":"fifty","em":"50"},
+    {"art":"","w":"cento","th":"หนึ่งร้อย","en":"one hundred","em":"100"},
+    {"art":"","w":"mille","th":"หนึ่งพัน","en":"one thousand","em":"1000"},
+    {"art":"l'","w":"euro","th":"ยูโร","en":"euro","em":"💶"},
+    {"art":"il","w":"centesimo","th":"เซ็นต์","en":"cent","em":"🪙"},
+    {"art":"i","w":"soldi","th":"เงิน","en":"money","em":"💰"},
+    {"art":"la","w":"carta di credito","th":"บัตรเครดิต","en":"credit card","em":"💳"},
+    {"art":"lo","w":"scontrino","th":"ใบเสร็จ","en":"receipt","em":"🧾"},
+    {"art":"il","w":"bancomat","th":"ตู้เอทีเอ็ม","en":"ATM","em":"🏧"}
+  ],
+  phrases: [
+    {"it":"Quanti anni hai?","th":"เธออายุเท่าไหร่","en":"How old are you?"},
+    {"it":"Ho trentadue anni.","th":"ฉันอายุสามสิบสองปี","en":"I'm thirty-two years old."},
+    {"it":"Quant'è?","th":"ทั้งหมดเท่าไหร่","en":"How much is it altogether?"},
+    {"it":"Sono dodici euro e cinquanta.","th":"สิบสองยูโรห้าสิบเซ็นต์","en":"It's twelve euros fifty."},
+    {"it":"Posso pagare in contanti?","th":"จ่ายเงินสดได้ไหม","en":"Can I pay in cash?"},
+    {"it":"Qual è il tuo numero di telefono?","th":"เบอร์โทรของเธอคืออะไร","en":"What's your phone number?"},
+    {"it":"Dov'è un bancomat?","th":"ตู้เอทีเอ็มอยู่ที่ไหน","en":"Where is an ATM?"},
+    {"it":"Mi dà lo scontrino, per favore?","th":"ขอใบเสร็จด้วยได้ไหม","en":"Could I have the receipt, please?"},
+    {"it":"Tenga il resto.","th":"ไม่ต้องทอน","en":"Keep the change."}
+  ],
+  grammar: {
+    title: "ตัวเลข 11–100",
+    intro: "ตัวเลข 11–19 มีชื่อเฉพาะ ส่วนหลักสิบเอามาต่อกับเลขหลักหน่วยได้เลย",
+    table: [["11 · 12 · 13", "undici · dodici · tredici"], ["14 · 15 · 16", "quattordici · quindici · sedici"], ["17 · 18 · 19", "diciassette · diciotto · diciannove"], ["20 · 30 · 40", "venti · trenta · quaranta"], ["50 · 60 · 70", "cinquanta · sessanta · settanta"], ["80 · 90 · 100", "ottanta · novanta · cento"], ["21 · 28", "ventuno · ventotto (ตัดสระท้ายของหลักสิบ)"]],
+    examples: [["Ho trentadue anni.", "ฉันอายุสามสิบสองปี"], ["Sono tre euro e cinquanta.", "สามยูโรห้าสิบเซ็นต์"], ["Il numero è trentatré.", "เลขที่สามสิบสาม"]],
+    tips: ["บอกอายุใช้ avere: Ho trent'anni ไม่ใช่ Sono trent'anni", "euro ไม่เปลี่ยนรูปพหูพจน์: un euro, due euro", "ราคาอ่านว่า … euro e … (centesimi): 3,50 € = tre euro e cinquanta", "ภาษาอิตาลีใช้จุลภาคแทนจุดทศนิยม: 3,50 ไม่ใช่ 3.50"]
+  },
+  games: ["parole", "immagini", "memory", "duello", "frasi"]
+},
+{
+  id: 16, name: "Le domande", th: "คำถาม", em: "❓", color: "#fff0c2",
+  intro: "คำที่ใช้ถาม ใคร อะไร ที่ไหน เมื่อไหร่ ทำไม อย่างไร และวิธีตอบสั้นๆ",
+  vocab: [
+    {"art":"","w":"chi","th":"ใคร","en":"who","em":"👤"},
+    {"art":"","w":"che cosa","th":"อะไร","en":"what","em":"❓"},
+    {"art":"","w":"dove","th":"ที่ไหน","en":"where","em":"📍"},
+    {"art":"","w":"quando","th":"เมื่อไหร่","en":"when","em":"📅"},
+    {"art":"","w":"perché","th":"ทำไม / เพราะว่า","en":"why / because","em":"🤔"},
+    {"art":"","w":"come","th":"อย่างไร","en":"how","em":"🧐"},
+    {"art":"","w":"quanto","th":"เท่าไหร่","en":"how much","em":"💲"},
+    {"art":"","w":"quanti","th":"กี่ (อัน / คน)","en":"how many","em":"🔢"},
+    {"art":"","w":"quale","th":"อันไหน","en":"which","em":"👉"},
+    {"art":"","w":"a che ora","th":"กี่โมง","en":"at what time","em":"🕒"},
+    {"art":"","w":"di dove","th":"มาจากไหน","en":"where from","em":"🌍"},
+    {"art":"","w":"non lo so","th":"ไม่รู้","en":"I don't know","em":"🤷"},
+    {"art":"","w":"forse","th":"บางที","en":"maybe","em":"🤞"},
+    {"art":"","w":"certo","th":"แน่นอน","en":"of course","em":"👌"},
+    {"art":"","w":"va bene","th":"ตกลง","en":"OK","em":"👍"}
+  ],
+  phrases: [
+    {"it":"Chi è?","th":"นั่นใคร","en":"Who is it?"},
+    {"it":"Che cosa fai?","th":"เธอทำอะไรอยู่","en":"What are you doing?"},
+    {"it":"Dove vai?","th":"เธอจะไปไหน","en":"Where are you going?"},
+    {"it":"Quando parti?","th":"เธอจะออกเดินทางเมื่อไหร่","en":"When are you leaving?"},
+    {"it":"Perché studi l'italiano?","th":"ทำไมเธอเรียนภาษาอิตาลี","en":"Why are you studying Italian?"},
+    {"it":"Come si chiama?","th":"เขาชื่ออะไร","en":"What's his / her name?"},
+    {"it":"Quanto costa questo libro?","th":"หนังสือเล่มนี้ราคาเท่าไหร่","en":"How much is this book?"},
+    {"it":"Quale preferisci?","th":"เธอชอบอันไหนมากกว่า","en":"Which one do you prefer?"},
+    {"it":"Quanti fratelli hai?","th":"เธอมีพี่น้องผู้ชายกี่คน","en":"How many brothers do you have?"}
+  ],
+  grammar: {
+    title: "คำถามและการเรียงคำ",
+    intro: "วางคำถามไว้หน้าสุด ตามด้วยกริยา ส่วนคำถามแบบใช่/ไม่ใช่ไม่ต้องสลับคำ แค่ขึ้นเสียงท้ายประโยค",
+    table: [["chi", "ใคร: Chi è?"], ["(che) cosa", "อะไร: Cosa mangi?"], ["dove", "ที่ไหน: Dove abiti?"], ["quando", "เมื่อไหร่: Quando arrivi?"], ["perché", "ทำไม และเพราะว่า: Perché? – Perché sì!"], ["come", "อย่างไร: Come stai?"], ["quanto · quanta · quanti · quante", "เท่าไหร่ / กี่ (เปลี่ยนตามเพศและจำนวน)"]],
+    examples: [["Parli italiano?", "เธอพูดภาษาอิตาลีได้ไหม (แค่ขึ้นเสียงท้าย)"], ["Quante sorelle hai?", "เธอมีพี่สาวน้องสาวกี่คน"], ["Perché è buono!", "เพราะมันอร่อย!"]],
+    tips: ["dove + è รวมเป็น dov'è: Dov'è il bagno?", "quanto เปลี่ยนตามคำนาม: quanti fratelli (ชาย) · quante sorelle (หญิง)", "ตอบไม่รู้ใช้ Non lo so ส่วนตอบได้เลยใช้ Certo! หรือ Va bene!"]
+  },
+  games: ["parole", "immagini", "memory", "duello", "frasi"]
+},
+{
+  id: 17, name: "In città", th: "ในเมืองและการถามทาง", em: "🗺️", color: "#d9f7d0",
+  intro: "สถานที่ในเมือง และการถามทางกับบอกทางแบบสุภาพ",
+  vocab: [
+    {"art":"la","w":"banca","th":"ธนาคาร","en":"bank","em":"🏦"},
+    {"art":"la","w":"farmacia","th":"ร้านขายยา","en":"pharmacy","em":"💊"},
+    {"art":"il","w":"supermercato","th":"ซูเปอร์มาร์เก็ต","en":"supermarket","em":"🛒"},
+    {"art":"l'","w":"ospedale","th":"โรงพยาบาล","en":"hospital","em":"🏥"},
+    {"art":"la","w":"posta","th":"ไปรษณีย์","en":"post office","em":"🏤"},
+    {"art":"la","w":"scuola","th":"โรงเรียน","en":"school","em":"🏫"},
+    {"art":"il","w":"bar","th":"ร้านกาแฟ","en":"café","em":"☕"},
+    {"art":"il","w":"ristorante","th":"ร้านอาหาร","en":"restaurant","em":"🍽️"},
+    {"art":"la","w":"piazza","th":"จัตุรัส","en":"square","em":"⛲"},
+    {"art":"il","w":"parco","th":"สวนสาธารณะ","en":"park","em":"🌳"},
+    {"art":"il","w":"ponte","th":"สะพาน","en":"bridge","em":"🌉"},
+    {"art":"il","w":"semaforo","th":"ไฟจราจร","en":"traffic light","em":"🚦"},
+    {"art":"la","w":"fermata dell'autobus","th":"ป้ายรถเมล์","en":"bus stop","em":"🚏"},
+    {"art":"il","w":"negozio","th":"ร้านค้า","en":"shop","em":"🏬"},
+    {"art":"","w":"a destra","th":"ทางขวา","en":"to the right","em":"➡️"},
+    {"art":"","w":"a sinistra","th":"ทางซ้าย","en":"to the left","em":"⬅️"},
+    {"art":"","w":"dritto","th":"ตรงไป","en":"straight on","em":"⬆️"},
+    {"art":"","w":"vicino","th":"ใกล้","en":"near","em":"🤏"},
+    {"art":"","w":"lontano","th":"ไกล","en":"far","em":"🔭"}
+  ],
+  phrases: [
+    {"it":"Scusi, dov'è la farmacia?","th":"ขอโทษค่ะ ร้านขายยาอยู่ที่ไหน","en":"Excuse me, where is the pharmacy?"},
+    {"it":"Vada sempre dritto.","th":"ตรงไปเรื่อยๆ","en":"Go straight on."},
+    {"it":"Giri a destra.","th":"เลี้ยวขวา","en":"Turn right."},
+    {"it":"Giri a sinistra al semaforo.","th":"เลี้ยวซ้ายที่ไฟจราจร","en":"Turn left at the traffic light."},
+    {"it":"È vicino alla piazza.","th":"อยู่ใกล้จัตุรัส","en":"It's near the square."},
+    {"it":"C'è un supermercato qui vicino?","th":"แถวนี้มีซูเปอร์มาร์เก็ตไหม","en":"Is there a supermarket near here?"},
+    {"it":"Quanto dista la stazione?","th":"สถานีอยู่ไกลแค่ไหน","en":"How far is the station?"},
+    {"it":"La banca è accanto alla posta.","th":"ธนาคารอยู่ข้างไปรษณีย์","en":"The bank is next to the post office."}
+  ],
+  grammar: {
+    title: "บอกทางแบบสุภาพ และคำบอกตำแหน่ง",
+    intro: "บอกทางคนแปลกหน้าใช้คำสั่งแบบสุภาพ (Lei) และใช้คำบอกตำแหน่งตามด้วย a หรือ da",
+    table: [["giri", "เลี้ยว (สุภาพ): Giri a destra."], ["vada", "ไป (สุภาพ): Vada dritto."], ["prenda", "ขึ้น / ใช้ (สุภาพ): Prenda l'autobus."], ["accanto a", "ข้างๆ: accanto alla banca"], ["davanti a · dietro a", "ข้างหน้า · ข้างหลัง"], ["di fronte a", "ตรงข้าม: di fronte al parco"], ["vicino a · lontano da", "ใกล้ · ไกลจาก"]],
+    examples: [["Prenda la prima a destra.", "เลี้ยวขวาที่แยกแรก"], ["Il bar è di fronte al parco.", "ร้านกาแฟอยู่ตรงข้ามสวนสาธารณะ"], ["È lontano da qui?", "ไกลจากที่นี่ไหม"]],
+    tips: ["ขึ้นต้นด้วย Scusi เพื่อเรียกคนแปลกหน้าอย่างสุภาพ", "a + la = alla, a + il = al: vicino alla piazza, accanto al bar", "ถามคนรู้จักใช้รูปเป็นกันเอง: Gira a destra! ส่วนคนแปลกหน้าใช้ Giri a destra."]
+  },
+  games: ["parole", "immagini", "memory", "duello", "il-o-la", "frasi"]
+},
+{
+  id: 18, name: "Il tempo libero", th: "งานอดิเรก", em: "🎨", color: "#ffd9ec",
+  intro: "งานอดิเรก กีฬา ดนตรี และบอกว่าชอบหรือไม่ชอบทำอะไร",
+  vocab: [
+    {"art":"la","w":"musica","th":"ดนตรี","en":"music","em":"🎵"},
+    {"art":"il","w":"calcio","th":"ฟุตบอล","en":"football","em":"⚽"},
+    {"art":"il","w":"nuoto","th":"ว่ายน้ำ","en":"swimming","em":"🏊"},
+    {"art":"la","w":"fotografia","th":"การถ่ายรูป","en":"photography","em":"📷"},
+    {"art":"la","w":"pittura","th":"การวาดภาพ","en":"painting","em":"🎨"},
+    {"art":"la","w":"danza","th":"การเต้น","en":"dance","em":"💃"},
+    {"art":"la","w":"lettura","th":"การอ่าน","en":"reading","em":"📚"},
+    {"art":"i","w":"videogiochi","th":"วิดีโอเกม","en":"video games","em":"🎮"},
+    {"art":"il","w":"cinema","th":"ภาพยนตร์","en":"cinema","em":"🎬"},
+    {"art":"la","w":"chitarra","th":"กีตาร์","en":"guitar","em":"🎸"},
+    {"art":"il","w":"ciclismo","th":"ปั่นจักรยาน","en":"cycling","em":"🚴"},
+    {"art":"lo","w":"yoga","th":"โยคะ","en":"yoga","em":"🧘"},
+    {"art":"il","w":"giardinaggio","th":"การทำสวน","en":"gardening","em":"🌱"},
+    {"art":"il","w":"tennis","th":"เทนนิส","en":"tennis","em":"🎾"},
+    {"art":"","w":"viaggiare","th":"ท่องเที่ยว","en":"to travel","em":"🧳"},
+    {"art":"","w":"cantare","th":"ร้องเพลง","en":"to sing","em":"🎤"},
+    {"art":"","w":"ballare","th":"เต้นรำ","en":"to dance","em":"🕺"},
+    {"art":"","w":"camminare","th":"เดินเล่น","en":"to walk","em":"🚶"}
+  ],
+  phrases: [
+    {"it":"Che cosa fai nel tempo libero?","th":"ยามว่างเธอทำอะไร","en":"What do you do in your free time?"},
+    {"it":"Mi piace ballare.","th":"ฉันชอบเต้นรำ","en":"I like dancing."},
+    {"it":"Mi piace molto la musica italiana.","th":"ฉันชอบเพลงอิตาลีมาก","en":"I really like Italian music."},
+    {"it":"Gioco a calcio il sabato.","th":"ฉันเล่นฟุตบอลทุกวันเสาร์","en":"I play football on Saturdays.","alt":["il sabato gioco a calcio"]},
+    {"it":"Suono la chitarra.","th":"ฉันเล่นกีตาร์","en":"I play the guitar."},
+    {"it":"Non mi piace correre.","th":"ฉันไม่ชอบวิ่ง","en":"I don't like running."},
+    {"it":"Andiamo al cinema stasera?","th":"คืนนี้ไปดูหนังกันไหม","en":"Shall we go to the cinema tonight?"},
+    {"it":"Il mio hobby è la fotografia.","th":"งานอดิเรกของฉันคือการถ่ายรูป","en":"My hobby is photography."}
+  ],
+  grammar: {
+    title: "giocare · suonare · fare และ mi piace",
+    intro: "ภาษาไทยใช้ “เล่น” คำเดียว แต่ภาษาอิตาลีแยกเล่นกีฬากับเล่นดนตรี",
+    table: [["giocare a …", "เล่นกีฬา / เกม: gioco a calcio, a tennis"], ["suonare …", "เล่นดนตรี: suono la chitarra, il piano"], ["fare …", "ทำกิจกรรม: faccio yoga, faccio sport"], ["mi piace + กริยา", "ชอบทำ…: Mi piace cantare."], ["non mi piace", "ไม่ชอบ: Non mi piace correre."], ["ti piace…?", "เธอชอบ…ไหม: Ti piace ballare?"]],
+    examples: [["Ti piace il calcio?", "เธอชอบฟุตบอลไหม"], ["Gioco ai videogiochi.", "ฉันเล่นวิดีโอเกม"], ["Faccio yoga la mattina.", "ฉันเล่นโยคะตอนเช้า"]],
+    tips: ["giocare a + กีฬา: a + il = al, a + i = ai: giocare ai videogiochi", "lo yoga ใช้ lo เพราะขึ้นต้นด้วย y", "ชอบหลายอย่างใช้ mi piacciono: Mi piacciono i film italiani."]
+  },
+  games: ["parole", "immagini", "memory", "duello", "il-o-la", "frasi"]
+},
+{
+  id: 19, name: "Paesi e lingue", th: "ประเทศและภาษา", em: "🌍", color: "#e2e0ff",
+  intro: "ชื่อประเทศ บอกว่ามาจากไหน สัญชาติอะไร และพูดภาษาอะไรได้บ้าง",
+  vocab: [
+    {"art":"l'","w":"Italia","th":"ประเทศอิตาลี","en":"Italy","em":"🇮🇹"},
+    {"art":"la","w":"Thailandia","th":"ประเทศไทย","en":"Thailand","em":"🇹🇭"},
+    {"art":"la","w":"Francia","th":"ฝรั่งเศส","en":"France","em":"🇫🇷"},
+    {"art":"la","w":"Spagna","th":"สเปน","en":"Spain","em":"🇪🇸"},
+    {"art":"la","w":"Germania","th":"เยอรมนี","en":"Germany","em":"🇩🇪"},
+    {"art":"l'","w":"Inghilterra","th":"อังกฤษ","en":"England","em":"🏴󠁧󠁢󠁥󠁮󠁧󠁿"},
+    {"art":"gli","w":"Stati Uniti","th":"สหรัฐอเมริกา","en":"United States","em":"🇺🇸"},
+    {"art":"il","w":"Giappone","th":"ญี่ปุ่น","en":"Japan","em":"🇯🇵"},
+    {"art":"la","w":"Cina","th":"จีน","en":"China","em":"🇨🇳"},
+    {"art":"la","w":"Corea","th":"เกาหลี","en":"Korea","em":"🇰🇷"},
+    {"art":"il","w":"Brasile","th":"บราซิล","en":"Brazil","em":"🇧🇷"},
+    {"art":"la","w":"Svizzera","th":"สวิตเซอร์แลนด์","en":"Switzerland","em":"🇨🇭"},
+    {"art":"l'","w":"Europa","th":"ยุโรป","en":"Europe","em":"🇪🇺"},
+    {"art":"l'","w":"Asia","th":"เอเชีย","en":"Asia","em":"🌏"},
+    {"art":"il","w":"mondo","th":"โลก","en":"world","em":"🌍"},
+    {"art":"la","w":"lingua","th":"ภาษา","en":"language","em":"💬"}
+  ],
+  phrases: [
+    {"it":"Di dove sei?","th":"เธอมาจากไหน","en":"Where are you from?"},
+    {"it":"Sono thailandese.","th":"ฉันเป็นคนไทย","en":"I'm Thai."},
+    {"it":"Lui è italiano.","th":"เขาเป็นคนอิตาลี","en":"He's Italian."},
+    {"it":"Abito in Italia.","th":"ฉันอาศัยอยู่ที่อิตาลี","en":"I live in Italy."},
+    {"it":"Parli inglese?","th":"เธอพูดภาษาอังกฤษได้ไหม","en":"Do you speak English?"},
+    {"it":"Parlo thailandese e un po' di italiano.","th":"ฉันพูดภาษาไทยได้ และพูดอิตาลีได้นิดหน่อย","en":"I speak Thai and a little Italian."},
+    {"it":"Sei mai stato in Giappone?","th":"เธอเคยไปญี่ปุ่นไหม","en":"Have you ever been to Japan?"},
+    {"it":"Vorrei visitare la Spagna.","th":"ฉันอยากไปเที่ยวสเปน","en":"I'd like to visit Spain."}
+  ],
+  grammar: {
+    title: "สัญชาติและภาษา",
+    intro: "คำบอกสัญชาติที่ลงท้าย -o เปลี่ยนเป็น -a สำหรับผู้หญิง ส่วนที่ลงท้าย -ese ใช้ได้ทั้งสองเพศ ชื่อภาษาใช้คำเดียวกับสัญชาติ",
+    table: [["italiano · italiana", "คนอิตาลี (ชาย · หญิง)"], ["thailandese", "คนไทย (ทั้งชายและหญิง)"], ["francese · inglese", "คนฝรั่งเศส · คนอังกฤษ"], ["giapponese · cinese", "คนญี่ปุ่น · คนจีน"], ["spagnolo · tedesco", "คนสเปน · คนเยอรมัน"], ["in Italia · a Roma", "ประเทศใช้ in · เมืองใช้ a"]],
+    examples: [["Patt è thailandese.", "แพทเป็นคนไทย"], ["Parlo italiano.", "ฉันพูดภาษาอิตาลีได้"], ["Vado in Francia.", "ฉันไปฝรั่งเศส"]],
+    tips: ["ชื่อสัญชาติและภาษาเขียนด้วยตัวพิมพ์เล็ก: italiano, thailandese แต่ชื่อประเทศใช้ตัวพิมพ์ใหญ่: Italia", "ชื่อประเทศมีคำนำหน้า: l'Italia è bella แต่หลัง in ไม่ต้องใส่: in Italia", "ภาษาอิตาลีเรียกประเทศไทยว่า Thailandia หรือ Tailandia ก็ได้"]
+  },
+  games: ["parole", "immagini", "memory", "duello", "il-o-la", "frasi"]
+},
+{
+  id: 20, name: "I contrari", th: "คำตรงข้าม", em: "↔️", color: "#ffe7c7",
+  intro: "คำคุณศัพท์ที่ใช้บ่อยเป็นคู่ตรงข้าม เพื่อบรรยายคน สิ่งของ และสถานที่",
+  vocab: [
+    {"art":"","w":"grande","th":"ใหญ่","en":"big","em":"🐘"},
+    {"art":"","w":"piccolo","th":"เล็ก","en":"small","em":"🐭"},
+    {"art":"","w":"alto","th":"สูง","en":"tall","em":"🦒"},
+    {"art":"","w":"basso","th":"เตี้ย","en":"short","em":"🐧"},
+    {"art":"","w":"caldo","th":"ร้อน","en":"hot","em":"🔥"},
+    {"art":"","w":"freddo","th":"เย็น","en":"cold","em":"🧊"},
+    {"art":"","w":"bello","th":"สวย","en":"beautiful","em":"🌹"},
+    {"art":"","w":"brutto","th":"น่าเกลียด","en":"ugly","em":"👹"},
+    {"art":"","w":"nuovo","th":"ใหม่","en":"new","em":"✨"},
+    {"art":"","w":"vecchio","th":"เก่า","en":"old","em":"🏚️"},
+    {"art":"","w":"veloce","th":"เร็ว","en":"fast","em":"🐆"},
+    {"art":"","w":"lento","th":"ช้า","en":"slow","em":"🐢"},
+    {"art":"","w":"pieno","th":"เต็ม","en":"full","em":"🔋"},
+    {"art":"","w":"vuoto","th":"ว่างเปล่า","en":"empty","em":"🪫"},
+    {"art":"","w":"aperto","th":"เปิด","en":"open","em":"🔓"},
+    {"art":"","w":"chiuso","th":"ปิด","en":"closed","em":"🔒"},
+    {"art":"","w":"facile","th":"ง่าย","en":"easy","em":"👌"},
+    {"art":"","w":"difficile","th":"ยาก","en":"difficult","em":"🧩"},
+    {"art":"","w":"giovane","th":"อายุน้อย","en":"young","em":"🧒"},
+    {"art":"","w":"anziano","th":"สูงอายุ","en":"elderly","em":"👵"}
+  ],
+  phrases: [
+    {"it":"La casa è grande ma la cucina è piccola.","th":"บ้านหลังใหญ่แต่ห้องครัวเล็ก","en":"The house is big but the kitchen is small."},
+    {"it":"Il negozio è chiuso.","th":"ร้านปิดแล้ว","en":"The shop is closed."},
+    {"it":"Questo esercizio è facile.","th":"แบบฝึกหัดนี้ง่าย","en":"This exercise is easy."},
+    {"it":"L'italiano è difficile?","th":"ภาษาอิตาลียากไหม","en":"Is Italian difficult?"},
+    {"it":"Il treno è molto veloce.","th":"รถไฟเร็วมาก","en":"The train is very fast."},
+    {"it":"Ho una macchina vecchia.","th":"ฉันมีรถเก่าอยู่คันหนึ่ง","en":"I have an old car."},
+    {"it":"Che bella giornata!","th":"วันนี้อากาศดีจัง!","en":"What a beautiful day!"},
+    {"it":"Il bicchiere è vuoto.","th":"แก้วว่างแล้ว","en":"The glass is empty."}
+  ],
+  grammar: {
+    title: "คำคุณศัพท์เปลี่ยนตามคำนาม",
+    intro: "คำคุณศัพท์มักวางหลังคำนาม และเปลี่ยนท้ายคำตามเพศกับจำนวนของคำนาม",
+    table: [["il gatto piccolo", "แมวตัวเล็ก (ชาย)"], ["la casa piccola", "บ้านหลังเล็ก (หญิง)"], ["i gatti piccoli · le case piccole", "พหูพจน์ ชาย · หญิง"], ["il letto grande · la casa grande", "คำลงท้าย -e ใช้ได้ทั้งสองเพศ"], ["molto · troppo", "มาก · เกินไป: troppo caro = แพงเกินไป"], ["più … di", "…กว่า: più grande di = ใหญ่กว่า"]],
+    examples: [["Roma è più grande di Firenze.", "โรมใหญ่กว่าฟลอเรนซ์"], ["Il caffè è troppo caldo.", "กาแฟร้อนเกินไป"], ["Le scarpe sono nuove.", "รองเท้าคู่นี้ใหม่"]],
+    tips: ["คำบางคำวางหน้าคำนามได้และให้ความรู้สึกต่างไป: una bella casa (บ้านสวย) · un grande amico (เพื่อนที่ดีมาก)", "bello วางหน้าคำนามจะเปลี่ยนรูปคล้ายคำนำหน้า: bel tempo, bella giornata", "vecchio ใช้กับคนอาจฟังไม่สุภาพ ใช้ anziano จะสุภาพกว่า"]
+  },
+  games: ["parole", "immagini", "memory", "duello", "frasi"]
+},
+{
+  id: 21, name: "Buon Natale!", th: "คริสต์มาสและปีใหม่", em: "🎄", color: "#ffd6d6",
+  intro: "คำอวยพร ของตกแต่ง อาหาร และประเพณีช่วงคริสต์มาสถึงปีใหม่ของอิตาลี",
+  vocab: [
+    {"art":"","w":"Buon Natale!","th":"สุขสันต์วันคริสต์มาส","en":"Merry Christmas!","em":"🎄"},
+    {"art":"l'","w":"albero di Natale","th":"ต้นคริสต์มาส","en":"Christmas tree","em":"🌲"},
+    {"art":"","w":"Babbo Natale","th":"ซานตาคลอส","en":"Santa Claus","em":"🎅"},
+    {"art":"il","w":"regalo","th":"ของขวัญ","en":"present","em":"🎁"},
+    {"art":"la","w":"stella","th":"ดาว","en":"star","em":"⭐"},
+    {"art":"la","w":"candela","th":"เทียน","en":"candle","em":"🕯️"},
+    {"art":"il","w":"pupazzo di neve","th":"ตุ๊กตาหิมะ","en":"snowman","em":"⛄"},
+    {"art":"la","w":"renna","th":"กวางเรนเดียร์","en":"reindeer","em":"🦌"},
+    {"art":"la","w":"campana","th":"ระฆัง","en":"bell","em":"🔔"},
+    {"art":"il","w":"panettone","th":"ขนมปาเนตโตเน","en":"panettone","em":"🍞"},
+    {"art":"la","w":"vigilia","th":"คืนก่อนวันคริสต์มาส","en":"Christmas Eve","em":"🌃"},
+    {"art":"il","w":"Capodanno","th":"วันขึ้นปีใหม่","en":"New Year's Day","em":"🎆"},
+    {"art":"lo","w":"spumante","th":"สปาร์กลิงไวน์","en":"sparkling wine","em":"🍾"},
+    {"art":"la","w":"Befana","th":"แม่มดเบฟานา","en":"the Befana","em":"🧹"},
+    {"art":"la","w":"calza","th":"ถุงเท้าคริสต์มาส","en":"Christmas stocking","em":"🧦"},
+    {"art":"il","w":"biglietto di auguri","th":"การ์ดอวยพร","en":"greeting card","em":"💌"},
+    {"art":"la","w":"festa","th":"งานฉลอง","en":"party","em":"🎉"},
+    {"art":"","w":"Auguri!","th":"ขอให้มีความสุข!","en":"Best wishes!","em":"🥳"},
+    {"art":"","w":"Buon anno!","th":"สวัสดีปีใหม่!","en":"Happy New Year!","em":"🥂"}
+  ],
+  phrases: [
+    {"it":"Buon Natale e felice anno nuovo!","th":"สุขสันต์วันคริสต์มาสและสวัสดีปีใหม่!","en":"Merry Christmas and Happy New Year!"},
+    {"it":"Che cosa fai a Natale?","th":"วันคริสต์มาสเธอทำอะไร","en":"What are you doing for Christmas?"},
+    {"it":"Passo il Natale con la famiglia.","th":"ฉันฉลองคริสต์มาสกับครอบครัว","en":"I spend Christmas with my family."},
+    {"it":"Questo regalo è per te.","th":"ของขวัญชิ้นนี้ให้เธอ","en":"This present is for you."},
+    {"it":"Grazie, è bellissimo!","th":"ขอบคุณ สวยมากเลย!","en":"Thank you, it's beautiful!"},
+    {"it":"Facciamo l'albero di Natale?","th":"มาตกแต่งต้นคริสต์มาสกันไหม","en":"Shall we put up the Christmas tree?"},
+    {"it":"Mangiamo il panettone.","th":"เรากินปาเนตโตเนกัน","en":"Let's eat panettone."},
+    {"it":"Tanti auguri a tutti!","th":"ขอให้ทุกคนมีความสุข!","en":"Best wishes to everyone!"}
+  ],
+  grammar: {
+    title: "ปฏิทินเทศกาลของอิตาลี",
+    intro: "ช่วงเทศกาลของอิตาลียาวเกือบหนึ่งเดือน แต่ละวันมีชื่อและธรรมเนียมของตัวเอง",
+    table: [["8 dicembre · l'Immacolata", "หลายบ้านเริ่มตั้งต้นคริสต์มาส"], ["24 dicembre · la Vigilia", "คืนก่อนคริสต์มาส หลายบ้านกินอาหารทะเล"], ["25 dicembre · Natale", "วันคริสต์มาส กินข้าวกลางวันกับครอบครัว"], ["26 dicembre · Santo Stefano", "วันหยุดต่อจากคริสต์มาส"], ["31 dicembre · San Silvestro", "คืนส่งท้ายปีเก่า"], ["1 gennaio · Capodanno", "วันขึ้นปีใหม่"], ["6 gennaio · l'Epifania", "เบฟานานำขนมมาให้เด็กๆ ในถุงเท้า"]],
+    examples: [["A Natale mangiamo insieme.", "ตอนคริสต์มาสเรากินข้าวด้วยกัน"], ["Buone feste!", "สุขสันต์วันหยุดเทศกาล!"], ["Auguri!", "ขอให้มีความสุข!"]],
+    tips: ["“ตอนคริสต์มาส” ใช้ a Natale: Cosa fai a Natale?", "Auguri! ใช้อวยพรได้ทุกโอกาส ทั้งวันเกิด คริสต์มาส และปีใหม่", "ขนมประจำเทศกาลมี panettone (มีลูกเกดและผลไม้เชื่อม) กับ pandoro (เนื้อนุ่ม ไม่มีไส้)", "เด็กที่ซนอาจได้ “ถ่าน” ในถุงเท้าจากเบฟานา ซึ่งที่จริงเป็นลูกกวาดสีดำ"]
+  },
+  games: ["parole", "immagini", "memory", "duello", "il-o-la", "frasi"]
+},
+{
+  id: 22, name: "Amore mio", th: "คำหวานคู่รัก", em: "💕", color: "#ffc9d9",
+  intro: "คำเรียกคนรัก คำบอกรัก และประโยคที่ใช้ระหว่างคู่รัก",
+  vocab: [
+    {"art":"l'","w":"amore","th":"ความรัก","en":"love","em":"❤️"},
+    {"art":"","w":"amore mio","th":"ที่รักของฉัน","en":"my love","em":"💕"},
+    {"art":"","w":"tesoro","th":"ที่รัก (สุดที่รัก)","en":"darling","em":"💎"},
+    {"art":"il","w":"bacio","th":"จูบ","en":"kiss","em":"💋"},
+    {"art":"l'","w":"abbraccio","th":"กอด","en":"hug","em":"🤗"},
+    {"art":"il","w":"fidanzato","th":"แฟน (ผู้ชาย)","en":"boyfriend","em":"🙋‍♂️"},
+    {"art":"la","w":"fidanzata","th":"แฟน (ผู้หญิง)","en":"girlfriend","em":"🙋‍♀️"},
+    {"art":"il","w":"matrimonio","th":"งานแต่งงาน","en":"wedding","em":"💒"},
+    {"art":"l'","w":"anello di fidanzamento","th":"แหวนหมั้น","en":"engagement ring","em":"💍"},
+    {"art":"l'","w":"appuntamento","th":"นัดเดท","en":"date","em":"🌹"},
+    {"art":"","w":"ti amo","th":"ฉันรักเธอ","en":"I love you","em":"😍"},
+    {"art":"","w":"ti voglio bene","th":"ฉันรักเธอ (แบบห่วงใย)","en":"I love you (family & friends)","em":"🥰"},
+    {"art":"","w":"mi manchi","th":"ฉันคิดถึงเธอ","en":"I miss you","em":"🥺"},
+    {"art":"","w":"sei bellissima","th":"เธอสวยมาก","en":"you're beautiful","em":"✨"},
+    {"art":"","w":"baci","th":"จุ๊บๆ","en":"kisses","em":"😘"},
+    {"art":"","w":"sposarsi","th":"แต่งงาน","en":"to get married","em":"👫"},
+    {"art":"","w":"litigare","th":"ทะเลาะกัน","en":"to argue","em":"💢"},
+    {"art":"","w":"fare pace","th":"คืนดีกัน","en":"to make up","em":"🕊️"}
+  ],
+  phrases: [
+    {"it":"Ti amo tanto.","th":"ฉันรักเธอมาก","en":"I love you so much."},
+    {"it":"Mi manchi tanto, amore mio.","th":"ฉันคิดถึงเธอมากนะที่รัก","en":"I miss you so much, my love."},
+    {"it":"Ti voglio bene, mamma.","th":"แม่ หนูรักแม่นะ","en":"I love you, Mum."},
+    {"it":"Vuoi uscire con me stasera?","th":"คืนนี้ไปเดทกับฉันไหม","en":"Would you like to go out with me tonight?"},
+    {"it":"Sei la donna della mia vita.","th":"เธอคือผู้หญิงในชีวิตของฉัน","en":"You're the woman of my life."},
+    {"it":"Ci siamo conosciuti a Bangkok.","th":"เราเจอกันครั้งแรกที่กรุงเทพฯ","en":"We met in Bangkok."},
+    {"it":"Facciamo pace?","th":"คืนดีกันนะ","en":"Shall we make up?"},
+    {"it":"Un bacio, a domani!","th":"จุ๊บๆ เจอกันพรุ่งนี้!","en":"A kiss, see you tomorrow!"}
+  ],
+  grammar: {
+    title: "ti amo กับ ti voglio bene",
+    intro: "ภาษาอิตาลีมีคำว่ารัก 2 แบบ และคำว่าคิดถึงเรียงประโยคกลับกับภาษาไทย",
+    table: [["Ti amo.", "ฉันรักเธอ (ใช้กับคนรักเท่านั้น)"], ["Ti voglio bene.", "ฉันรักเธอ (ใช้กับครอบครัว เพื่อน และคนรัก)"], ["Mi manchi.", "ฉันคิดถึงเธอ (แปลตรงตัว: เธอขาดหายไปจากฉัน)"], ["Mi ami?", "เธอรักฉันไหม"], ["caro · cara", "ที่รัก (เรียกผู้ชาย · ผู้หญิง)"], ["amore · tesoro", "ที่รัก ใช้เรียกได้ทั้งชายและหญิง"]],
+    examples: [["Mi manca l'Italia.", "ฉันคิดถึงอิตาลี"], ["Ti voglio bene, papà.", "พ่อ หนูรักพ่อนะ"], ["Ciao amore!", "หวัดดีที่รัก!"]],
+    tips: ["Ti amo ฟังจริงจังมาก คนอิตาลีจึงใช้ Ti voglio bene บ่อยกว่าในชีวิตประจำวัน", "mi manchi สิ่งที่คิดถึงเป็นประธาน: Mi manca la Thailandia (ฉันคิดถึงเมืองไทย)", "ปิดท้ายข้อความด้วย Baci! หรือ Un bacio! เหมือนส่งจุ๊บ"]
+  },
+  games: ["parole", "immagini", "memory", "duello", "frasi"]
+}
 ];
 
 window.PM_GAMES = {
