@@ -131,11 +131,11 @@ footer{padding-top:28px;padding-bottom:40px;font-size:14px;opacity:.8;text-align
 <section class="band" id="course">
   <div class="wrap">
     <div class="head">
-      <h2>เรียนทีละ Unit</h2>
+      <h2>เรียนทีละ Unit · ระดับ A1</h2>
       <p>คำศัพท์ วลี ไวยากรณ์ และเกมของแต่ละบท ผ่านแบบทดสอบท้ายบทเพื่อปลดล็อกบทถัดไป</p>
     </div>
     <div class="units" id="units"></div>
-    <p style="margin:18px 0 0"><a class="btn ghost" href="course/index.html">ดูบทเรียนทั้งหมด →</a></p>
+    <p style="margin:18px 0 0"><a class="btn ghost" href="course/index.html">ดูบทเรียนทั้งหมด 30 Unit →</a></p>
   </div>
 </section>
 
@@ -182,8 +182,8 @@ footer{padding-top:28px;padding-bottom:40px;font-size:14px;opacity:.8;text-align
 const TIKTOK_URL="";
 
 const GAMES=[
- {href:"games/parole.html",name:"Parole",sub:"จับคู่คำศัพท์",desc:"แตะคำไทยแล้วแตะคำอิตาลีที่ตรงกัน มี 29 หมวด ตั้งแต่ทักทาย อาหาร ตัวเลข ประเทศ จนถึงคริสต์มาสและคำหวานคู่รัก",tags:["1 คน","จับเวลา","เสียง 🇹🇭🇮🇹"],bg:"#1f4fa8",art:'<text x="50" y="44" text-anchor="middle" font-size="22" fill="#fff" font-family="Mitr">ciao</text><text x="50" y="74" text-anchor="middle" font-size="18" fill="#f6d23a" font-family="Mitr">สวัสดี</text>'},
- {href:"games/immagini.html",name:"Immagini",sub:"จับคู่รูปภาพ",desc:"ดูรูปแล้วหาคำอิตาลี เหมาะกับมือใหม่และเด็กๆ",tags:["1 คน","27 หมวด","ง่าย"],bg:"#8fd3ff",art:'<text x="50" y="66" text-anchor="middle" font-size="46">🍋</text>'},
+ {href:"games/parole.html",name:"Parole",sub:"จับคู่คำศัพท์",desc:"แตะคำไทยแล้วแตะคำอิตาลีที่ตรงกัน มี 37 หมวด ครอบคลุมคำศัพท์ระดับ A1 ทั้งหมด",tags:["1 คน","จับเวลา","เสียง 🇹🇭🇮🇹"],bg:"#1f4fa8",art:'<text x="50" y="44" text-anchor="middle" font-size="22" fill="#fff" font-family="Mitr">ciao</text><text x="50" y="74" text-anchor="middle" font-size="18" fill="#f6d23a" font-family="Mitr">สวัสดี</text>'},
+ {href:"games/immagini.html",name:"Immagini",sub:"จับคู่รูปภาพ",desc:"ดูรูปแล้วหาคำอิตาลี เหมาะกับมือใหม่และเด็กๆ",tags:["1 คน","35 หมวด","ง่าย"],bg:"#8fd3ff",art:'<text x="50" y="66" text-anchor="middle" font-size="46">🍋</text>'},
  {href:"games/duello.html",name:"Patt vs Matt",sub:"แข่งกัน 2 คน",desc:"มือถือเครื่องเดียว นั่งคนละฝั่ง ใครแตะคำถูกก่อนได้แต้ม",tags:["2 คน","มันส์สุด","ถ่ายคลิปได้"],bg:"#ff8a7a",art:'<rect x="0" y="0" width="100" height="50" fill="#f6d23a"/><rect x="0" y="50" width="100" height="50" fill="#8fd3ff"/><text x="50" y="60" text-anchor="middle" font-size="22" fill="#12224a" font-family="Mitr">VS</text>',hot:true},
  {href:"games/memory.html",name:"Memory",sub:"เปิดไพ่จำคู่",desc:"เปิดไพ่ทีละ 2 ใบ หาคู่ไทยกับอิตาลี เล่นคนเดียวหรือผลัดกัน 2 คน",tags:["1–2 คน","12/16 ใบ","ฝึกความจำ"],bg:"#2a5fc4",art:'<rect x="14" y="18" width="32" height="44" rx="6" fill="#fff" transform="rotate(-8 30 40)"/><rect x="50" y="26" width="32" height="44" rx="6" fill="#f6d23a" transform="rotate(8 66 48)"/><text x="30" y="47" text-anchor="middle" font-size="18" transform="rotate(-8 30 40)">🐱</text>'},
  {href:"games/il-o-la.html",name:"il o la?",sub:"ทายเพศคำ",desc:"ปัดซ้ายถ้าเป็น il ปัดขวาถ้าเป็น la ท้าตัวเองใน 30 วินาที พร้อมเฉลยข้อยกเว้น",tags:["1 คน","30/60 วิ","ปัดการ์ด"],bg:"#f6d23a",art:'<text x="28" y="60" text-anchor="middle" font-size="24" fill="#1f4fa8" font-family="Mitr">il</text><text x="50" y="60" text-anchor="middle" font-size="18" fill="#12224a">?</text><text x="72" y="60" text-anchor="middle" font-size="24" fill="#12224a" font-family="Mitr">la</text>'},
@@ -195,7 +195,7 @@ document.getElementById("list").innerHTML=GAMES.map(g=>`<a class="game" href="${
   <span><h3>${esc(g.name)}</h3><p><b>${esc(g.sub)}</b> · ${esc(g.desc)}</p>
   <span class="tags">${g.hot?'<span class="new">แนะนำ</span>':""}${g.tags.map(t=>`<span>${esc(t)}</span>`).join("")}</span></span>
   <span class="play">เล่น →</span></a>`).join("");
-const drawUnits=()=>{const P=PM.progress();document.getElementById("units").innerHTML=PM_UNITS.map(u=>{const p=P[u.id]||{},open=PM.unlocked(u.id);
+const drawUnits=()=>{const P=PM.progress();const ci=Math.max(0,PM_UNITS.findIndex(u=>!(P[u.id]||{}).passed));const st=Math.max(0,Math.min(ci-1,PM_UNITS.length-6));document.getElementById("units").innerHTML=PM_UNITS.slice(st,st+6).map(u=>{const p=P[u.id]||{},open=PM.unlocked(u.id);
  const s=p.passed?`<span class="s ok">✓ ผ่านแล้ว ${p.best}/10</span>`:open?`<span class="s go">เริ่มเรียน →</span>`:`<span class="s">🔒 ผ่าน Unit ${u.id-1} ก่อน</span>`;
  const inner=`<span class="e" style="background:${esc(u.color)}">${esc(u.em)}</span><span><h3>Unit ${u.id} · ${esc(u.name)}</h3><p>${esc(u.th)} · ${u.vocab.length} คำ</p>${s}</span>`;
  return open?`<a class="u" href="course/unit.html#u${u.id}">${inner}</a>`:`<div class="u lk">${inner}</div>`}).join("")};
