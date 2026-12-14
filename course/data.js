@@ -466,6 +466,175 @@ window.PM_UNITS = [
   },
   games: ["parole","immagini","memory","duello","frasi"]
 }
+,{
+  id: 11, name: "In cucina", th: "ห้องครัว", em: "🍳", color: "#ffd1b3",
+  intro: "ของใช้ในครัว วัตถุดิบ และคำสั่งง่ายๆ ตอนทำอาหารด้วยกัน",
+  vocab: [
+    {"art":"il","w":"frigorifero","th":"ตู้เย็น","en":"fridge","em":"🧊"},
+    {"art":"il","w":"fornello","th":"เตา","en":"stove","em":"🔥"},
+    {"art":"il","w":"bollitore","th":"กาต้มน้ำ","en":"kettle","em":"🫖"},
+    {"art":"la","w":"pentola","th":"หม้อ","en":"pot","em":"🍲"},
+    {"art":"la","w":"padella","th":"กระทะ","en":"frying pan","em":"🍳"},
+    {"art":"il","w":"coltello","th":"มีด","en":"knife","em":"🔪"},
+    {"art":"il","w":"tagliere","th":"เขียง","en":"cutting board","em":"🪵"},
+    {"art":"il","w":"mestolo","th":"ทัพพี","en":"ladle","em":"🥄"},
+    {"art":"la","w":"bilancia","th":"ตาชั่ง","en":"scale","em":"⚖️"},
+    {"art":"il","w":"barattolo","th":"โหล","en":"jar","em":"🫙"},
+    {"art":"la","w":"ricetta","th":"สูตรอาหาร","en":"recipe","em":"📝"},
+    {"art":"il","w":"sale","th":"เกลือ","en":"salt","em":"🧂"},
+    {"art":"l'","w":"olio","th":"น้ำมัน","en":"oil","em":"🫗"},
+    {"art":"la","w":"farina","th":"แป้ง","en":"flour","em":"🌾"},
+    {"art":"","w":"tagliare","th":"หั่น","en":"to cut","em":"✂️"},
+    {"art":"","w":"friggere","th":"ทอด","en":"to fry","em":"🍟"},
+    {"art":"","w":"bollire","th":"ต้ม","en":"to boil","em":"♨️"},
+    {"art":"","w":"assaggiare","th":"ชิม","en":"to taste","em":"😋"}
+  ],
+  phrases: [
+    {it:"Che cosa cuciniamo stasera?",th:"คืนนี้เราทำอะไรกินดี",en:"What shall we cook tonight?"},
+    {it:"L'acqua bolle.",th:"น้ำเดือดแล้ว",en:"The water is boiling."},
+    {it:"Taglia le cipolle, per favore.",th:"ช่วยหั่นหัวหอมหน่อย",en:"Cut the onions, please.",alt:["per favore taglia le cipolle"]},
+    {it:"Il latte è nel frigorifero.",th:"นมอยู่ในตู้เย็น",en:"The milk is in the fridge."},
+    {it:"Assaggia la salsa!",th:"ชิมซอสดูสิ!",en:"Taste the sauce!"},
+    {it:"Manca il sale.",th:"ยังขาดเกลือ",en:"It needs salt."},
+    {it:"Accendi il fornello.",th:"เปิดเตาหน่อย",en:"Turn on the stove."},
+    {it:"Mi passi la padella?",th:"ส่งกระทะให้หน่อยได้ไหม",en:"Can you pass me the pan?"},
+    {it:"La cena è pronta!",th:"อาหารเย็นพร้อมแล้ว!",en:"Dinner is ready!"}
+  ],
+  grammar: {
+    title: "คำสั่งแบบเป็นกันเอง: Taglia! Assaggia!",
+    intro: "เวลาบอกให้คนสนิททำอะไร ใช้รูปคำสั่ง กริยา -are ลงท้าย -a ส่วน -ere / -ire ลงท้าย -i",
+    table: [["tagliare → taglia!", "หั่นสิ"], ["mescolare → mescola!", "คนสิ"], ["assaggiare → assaggia!", "ชิมสิ"], ["accendere → accendi!", "เปิด (เตา) สิ"], ["spegnere → spegni!", "ปิด (เตา) สิ"], ["aprire → apri!", "เปิด (ประตูตู้เย็น) สิ"]],
+    examples: [["Assaggia la pasta!", "ชิมพาสต้าดูสิ!"], ["Spegni il fornello.", "ปิดเตาด้วย"], ["Mi passi il sale?", "ส่งเกลือให้หน่อยได้ไหม"]],
+    tips: ["เติม per favore ท้ายประโยคให้สุภาพขึ้น: Taglia il pane, per favore.", "ถามว่า Mi passi…? (ส่ง…ให้หน่อยได้ไหม) นุ่มนวลกว่าการสั่งตรงๆ", "รูปคำสั่งนี้ใช้กับคนที่สนิท ถ้าเป็นคนแปลกหน้าหรือผู้ใหญ่ ใช้ Vorrei… หรือ Potrebbe…? แทน"]
+  },
+  games: ["parole", "immagini", "memory", "duello", "il-o-la", "frasi"]
+},
+{
+  id: 12, name: "Come ti senti?", th: "อารมณ์ความรู้สึก", em: "😊", color: "#ffe3f1",
+  intro: "บอกความรู้สึกของตัวเอง ถามคนอื่นว่ารู้สึกยังไง และพูดว่าหิว ง่วง กลัว",
+  vocab: [
+    {"art":"","w":"felice","th":"มีความสุข","en":"happy","em":"😊"},
+    {"art":"","w":"triste","th":"เศร้า","en":"sad","em":"😢"},
+    {"art":"","w":"arrabbiato","th":"โกรธ","en":"angry","em":"😠"},
+    {"art":"","w":"stanco","th":"เหนื่อย","en":"tired","em":"😩"},
+    {"art":"","w":"annoiato","th":"เบื่อ","en":"bored","em":"😑"},
+    {"art":"","w":"sorpreso","th":"ประหลาดใจ","en":"surprised","em":"😲"},
+    {"art":"","w":"spaventato","th":"กลัว","en":"scared","em":"😨"},
+    {"art":"","w":"nervoso","th":"ประหม่า","en":"nervous","em":"😬"},
+    {"art":"","w":"innamorato","th":"ตกหลุมรัก","en":"in love","em":"😍"},
+    {"art":"","w":"calmo","th":"สงบ","en":"calm","em":"😌"},
+    {"art":"","w":"geloso","th":"หึง","en":"jealous","em":"😒"},
+    {"art":"","w":"emozionato","th":"ตื่นเต้น","en":"excited","em":"🤩"},
+    {"art":"","w":"malato","th":"ไม่สบาย","en":"ill","em":"🤒"},
+    {"art":"","w":"avere fame","th":"หิว","en":"to be hungry","em":"🤤"},
+    {"art":"","w":"avere sete","th":"กระหายน้ำ","en":"to be thirsty","em":"💧"},
+    {"art":"","w":"avere sonno","th":"ง่วง","en":"to be sleepy","em":"😴"},
+    {"art":"","w":"ridere","th":"หัวเราะ","en":"to laugh","em":"😂"},
+    {"art":"","w":"piangere","th":"ร้องไห้","en":"to cry","em":"😭"}
+  ],
+  phrases: [
+    {it:"Come ti senti?",th:"เธอรู้สึกยังไงบ้าง",en:"How do you feel?"},
+    {it:"Sono molto felice.",th:"ฉันมีความสุขมาก",en:"I'm very happy."},
+    {it:"Oggi sono stanca.",th:"วันนี้ฉันเหนื่อย (ผู้หญิงพูด)",en:"I'm tired today.",alt:["sono stanca oggi"]},
+    {it:"Perché sei triste?",th:"ทำไมเธอเศร้า",en:"Why are you sad?"},
+    {it:"Ho fame!",th:"ฉันหิว!",en:"I'm hungry!"},
+    {it:"Ho sonno.",th:"ฉันง่วง",en:"I'm sleepy."},
+    {it:"Non essere arrabbiato.",th:"อย่าโกรธเลยนะ",en:"Don't be angry."},
+    {it:"Sono emozionata per il viaggio.",th:"ฉันตื่นเต้นกับการเดินทาง (ผู้หญิงพูด)",en:"I'm excited about the trip."},
+    {it:"Sono innamorato di te.",th:"ฉันตกหลุมรักเธอ (ผู้ชายพูด)",en:"I'm in love with you."}
+  ],
+  grammar: {
+    title: "คำบอกความรู้สึกเปลี่ยนตามเพศ",
+    intro: "คำที่ลงท้าย -o เปลี่ยนเป็น -a เมื่อผู้หญิงพูดถึงตัวเอง ส่วนคำที่ลงท้าย -e ใช้ได้ทั้งสองเพศ",
+    table: [["stanco → stanca", "เหนื่อย (ชาย → หญิง)"], ["arrabbiato → arrabbiata", "โกรธ"], ["innamorato → innamorata", "ตกหลุมรัก"], ["felice · triste", "ใช้ได้ทั้งชายและหญิง"], ["stanchi · stanche", "เหนื่อย (หลายคน ชาย · หญิง)"]],
+    examples: [["Patt è stanca.", "แพทเหนื่อย"], ["Matt è stanco.", "แมตเหนื่อย"], ["Siamo felici.", "เรามีความสุข"]],
+    tips: ["หิว กระหาย ง่วง กลัว ใช้ avere ไม่ใช่ essere: Ho fame, Ho sete, Ho sonno, Ho paura", "ถามความรู้สึกแบบสุภาพใช้ Come si sente? ส่วนกับเพื่อนใช้ Come ti senti?", "ใส่ molto ข้างหน้าเพื่อเพิ่มน้ำหนัก: molto felice = มีความสุขมาก"]
+  },
+  games: ["parole", "immagini", "memory", "duello", "frasi"]
+},
+{
+  id: 13, name: "Il corpo", th: "ร่างกายและสุขภาพ", em: "💪", color: "#cfe8ff",
+  intro: "ชื่อส่วนต่างๆ ของร่างกาย บอกว่าเจ็บตรงไหน และไปหาหมอ",
+  vocab: [
+    {"art":"la","w":"testa","th":"หัว","en":"head","em":"🗣️"},
+    {"art":"l'","w":"occhio","th":"ตา","en":"eye","em":"👁️"},
+    {"art":"l'","w":"orecchio","th":"หู","en":"ear","em":"👂"},
+    {"art":"il","w":"naso","th":"จมูก","en":"nose","em":"👃"},
+    {"art":"la","w":"bocca","th":"ปาก","en":"mouth","em":"👄"},
+    {"art":"il","w":"dente","th":"ฟัน","en":"tooth","em":"🦷"},
+    {"art":"la","w":"lingua","th":"ลิ้น","en":"tongue","em":"👅"},
+    {"art":"la","w":"mano","th":"มือ","en":"hand","em":"✋"},
+    {"art":"il","w":"dito","th":"นิ้ว","en":"finger","em":"☝️"},
+    {"art":"il","w":"braccio","th":"แขน","en":"arm","em":"💪"},
+    {"art":"la","w":"gamba","th":"ขา","en":"leg","em":"🦵"},
+    {"art":"il","w":"piede","th":"เท้า","en":"foot","em":"🦶"},
+    {"art":"il","w":"cuore","th":"หัวใจ","en":"heart","em":"🫀"},
+    {"art":"il","w":"cervello","th":"สมอง","en":"brain","em":"🧠"},
+    {"art":"l'","w":"osso","th":"กระดูก","en":"bone","em":"🦴"},
+    {"art":"i","w":"capelli","th":"ผม","en":"hair","em":"💇"},
+    {"art":"la","w":"faccia","th":"ใบหน้า","en":"face","em":"🙂"}
+  ],
+  phrases: [
+    {it:"Mi fa male la testa.",th:"ฉันปวดหัว",en:"I have a headache."},
+    {it:"Mi fa male la pancia.",th:"ฉันปวดท้อง",en:"I have a stomach ache."},
+    {it:"Mi fanno male i piedi.",th:"ฉันปวดเท้า",en:"My feet hurt."},
+    {it:"Ho la febbre.",th:"ฉันมีไข้",en:"I have a fever."},
+    {it:"Devo andare dal medico.",th:"ฉันต้องไปหาหมอ",en:"I need to go to the doctor."},
+    {it:"Dov'è la farmacia?",th:"ร้านขายยาอยู่ที่ไหน",en:"Where is the pharmacy?"},
+    {it:"Lavati le mani!",th:"ไปล้างมือ!",en:"Wash your hands!"},
+    {it:"Ho gli occhi castani.",th:"ฉันมีตาสีน้ำตาล",en:"I have brown eyes."}
+  ],
+  grammar: {
+    title: "Mi fa male… = ฉันเจ็บ / ปวด…",
+    intro: "ใช้ fa กับส่วนของร่างกายสิ่งเดียว และ fanno กับหลายสิ่ง ส่วนพหูพจน์ของร่างกายหลายคำเปลี่ยนแบบพิเศษ",
+    table: [["Mi fa male la testa.", "ปวดหัว (สิ่งเดียว ใช้ fa)"], ["Mi fanno male i piedi.", "ปวดเท้า (หลายสิ่ง ใช้ fanno)"], ["la mano → le mani", "มือ → มือทั้งสองข้าง"], ["il braccio → le braccia", "แขน → แขนสองข้าง"], ["il dito → le dita", "นิ้ว → นิ้วหลายนิ้ว"], ["l'occhio → gli occhi", "ตา → ตาสองข้าง"], ["l'orecchio → le orecchie", "หู → หูสองข้าง"]],
+    examples: [["Mi fa male il dente.", "ฉันปวดฟัน"], ["Mi fanno male le gambe.", "ฉันปวดขา"], ["Ho mal di testa.", "ฉันปวดหัว (อีกแบบหนึ่ง)"]],
+    tips: ["la mano ลงท้าย -o แต่เป็นเพศหญิง และพหูพจน์คือ le mani", "บอกว่าเจ็บอีกแบบหนึ่ง: Ho mal di testa, Ho mal di denti, Ho mal di pancia", "ส่วนของร่างกายไม่ต้องใช้ “ของฉัน”: Mi lavo le mani. ไม่ใช่ le mie mani"]
+  },
+  games: ["parole", "immagini", "memory", "duello", "il-o-la", "frasi"]
+},
+{
+  id: 14, name: "Che tempo fa?", th: "สภาพอากาศและฤดูกาล", em: "🌦️", color: "#d6f0ff",
+  intro: "ถามและบอกสภาพอากาศ ฤดูกาล และพูดว่าร้อน หนาว ฝนตก",
+  vocab: [
+    {"art":"il","w":"sole","th":"แดด","en":"sun","em":"☀️"},
+    {"art":"la","w":"pioggia","th":"ฝน","en":"rain","em":"🌧️"},
+    {"art":"la","w":"neve","th":"หิมะ","en":"snow","em":"❄️"},
+    {"art":"il","w":"vento","th":"ลม","en":"wind","em":"🌬️"},
+    {"art":"la","w":"nuvola","th":"เมฆ","en":"cloud","em":"☁️"},
+    {"art":"il","w":"temporale","th":"พายุฝนฟ้าคะนอง","en":"storm","em":"⛈️"},
+    {"art":"il","w":"fulmine","th":"ฟ้าผ่า","en":"lightning","em":"⚡"},
+    {"art":"la","w":"nebbia","th":"หมอก","en":"fog","em":"🌫️"},
+    {"art":"l'","w":"arcobaleno","th":"รุ้ง","en":"rainbow","em":"🌈"},
+    {"art":"l'","w":"ombrello","th":"ร่ม","en":"umbrella","em":"☂️"},
+    {"art":"il","w":"caldo","th":"ความร้อน","en":"heat","em":"🥵"},
+    {"art":"il","w":"freddo","th":"ความหนาว","en":"cold","em":"🥶"},
+    {"art":"la","w":"temperatura","th":"อุณหภูมิ","en":"temperature","em":"🌡️"},
+    {"art":"l'","w":"estate","th":"ฤดูร้อน","en":"summer","em":"🏖️"},
+    {"art":"l'","w":"inverno","th":"ฤดูหนาว","en":"winter","em":"⛄"},
+    {"art":"la","w":"primavera","th":"ฤดูใบไม้ผลิ","en":"spring","em":"🌸"},
+    {"art":"l'","w":"autunno","th":"ฤดูใบไม้ร่วง","en":"autumn","em":"🍂"}
+  ],
+  phrases: [
+    {it:"Che tempo fa?",th:"อากาศเป็นยังไงบ้าง",en:"What's the weather like?"},
+    {it:"Oggi fa caldo.",th:"วันนี้อากาศร้อน",en:"It's hot today.",alt:["fa caldo oggi"]},
+    {it:"Fa molto freddo.",th:"อากาศหนาวมาก",en:"It's very cold."},
+    {it:"Oggi piove molto.",th:"วันนี้ฝนตกหนัก",en:"It's raining a lot today.",alt:["piove molto oggi"]},
+    {it:"C'è il sole.",th:"แดดออก",en:"It's sunny."},
+    {it:"Nevica in montagna.",th:"หิมะตกบนภูเขา",en:"It's snowing in the mountains."},
+    {it:"C'è molto vento.",th:"ลมแรงมาก",en:"It's very windy."},
+    {it:"Prendi l'ombrello!",th:"เอาร่มไปด้วยนะ!",en:"Take the umbrella!"},
+    {it:"In Thailandia fa caldo tutto l'anno.",th:"ที่ประเทศไทยอากาศร้อนทั้งปี",en:"In Thailand it's hot all year round."}
+  ],
+  grammar: {
+    title: "บอกสภาพอากาศ: fa / c'è / piove",
+    intro: "ภาษาอิตาลีบอกอากาศได้ 3 แบบ คือ fa + คำบอกอุณหภูมิ, c'è + สิ่งที่มี และกริยาที่เป็นอากาศเอง",
+    table: [["fa caldo · fa freddo", "อากาศร้อน · อากาศหนาว"], ["fa bel tempo", "อากาศดี"], ["c'è il sole", "แดดออก"], ["c'è vento · c'è nebbia", "ลมแรง · มีหมอก"], ["piove", "ฝนตก"], ["nevica", "หิมะตก"]],
+    examples: [["Che tempo fa oggi?", "วันนี้อากาศเป็นยังไง"], ["Fa bel tempo.", "อากาศดี"], ["In inverno nevica.", "หน้าหนาวหิมะตก"]],
+    tips: ["ฤดูกาลใช้ in: in estate (หน้าร้อน), in inverno (หน้าหนาว)", "บอกตัวเองว่าร้อนหรือหนาว ใช้ avere: Ho caldo = ฉันร้อน ส่วน Fa caldo = อากาศร้อน", "คนอิตาลีบอกอุณหภูมิเป็นองศาเซลเซียส: Ci sono trenta gradi = 30 องศา"]
+  },
+  games: ["parole", "immagini", "memory", "duello", "il-o-la", "frasi"]
+}
 ];
 
 window.PM_GAMES = {
