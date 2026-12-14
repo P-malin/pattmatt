@@ -320,6 +320,57 @@ window.PM_UNITS = [
   },
   games: ["parole","immagini","memory","duello","il-o-la","frasi"]
 }
+
+,{
+  id: 8, name: "I vestiti", th: "เสื้อผ้าและการช้อปปิ้ง", em: "👗", color: "#f7b6d2",
+  intro: "เรียกเสื้อผ้าและเครื่องแต่งกาย ถามไซซ์ ขอลองใส่ และบอกว่าชอบอะไร",
+  vocab: [
+    {"art":"la","w":"maglietta","th":"เสื้อยืด","en":"T-shirt","em":"👕"},
+    {"art":"la","w":"camicia","th":"เสื้อเชิ้ต","en":"shirt","em":"👔"},
+    {"art":"i","w":"pantaloni","th":"กางเกงขายาว","en":"trousers","em":"👖"},
+    {"art":"i","w":"pantaloncini","th":"กางเกงขาสั้น","en":"shorts","em":"🩳"},
+    {"art":"il","w":"vestito","th":"ชุดเดรส","en":"dress","em":"👗"},
+    {"art":"la","w":"giacca","th":"แจ็กเก็ต","en":"jacket","em":"🧥"},
+    {"art":"la","w":"scarpa","th":"รองเท้า","en":"shoe","em":"👞"},
+    {"art":"la","w":"scarpa da ginnastica","th":"รองเท้าผ้าใบ","en":"sneaker","em":"👟"},
+    {"art":"lo","w":"stivale","th":"รองเท้าบูท","en":"boot","em":"👢"},
+    {"art":"il","w":"sandalo","th":"รองเท้าแตะรัดส้น","en":"sandal","em":"👡"},
+    {"art":"il","w":"cappello","th":"หมวก","en":"hat","em":"👒"},
+    {"art":"il","w":"berretto","th":"หมวกแก๊ป","en":"cap","em":"🧢"},
+    {"art":"la","w":"sciarpa","th":"ผ้าพันคอ","en":"scarf","em":"🧣"},
+    {"art":"il","w":"guanto","th":"ถุงมือ","en":"glove","em":"🧤"},
+    {"art":"il","w":"calzino","th":"ถุงเท้า","en":"sock","em":"🧦"},
+    {"art":"la","w":"borsa","th":"กระเป๋าถือ","en":"handbag","em":"👜"},
+    {"art":"lo","w":"zaino","th":"กระเป๋าเป้","en":"backpack","em":"🎒"},
+    {"art":"gli","w":"occhiali","th":"แว่นตา","en":"glasses","em":"👓"},
+    {"art":"gli","w":"occhiali da sole","th":"แว่นกันแดด","en":"sunglasses","em":"🕶️"},
+    {"art":"il","w":"costume da bagno","th":"ชุดว่ายน้ำ","en":"swimsuit","em":"🩱"},
+    {"art":"il","w":"bikini","th":"บิกินี","en":"bikini","em":"👙"},
+    {"art":"l'","w":"anello","th":"แหวน","en":"ring","em":"💍"}
+  ],
+  phrases: [
+    {it:"Posso provare questa giacca?",th:"ขอลองแจ็กเก็ตตัวนี้ได้ไหม",en:"Can I try on this jacket?"},
+    {it:"Che taglia porti?",th:"คุณใส่ไซซ์อะไร",en:"What size do you wear?"},
+    {it:"Porto la taglia M.",th:"ฉันใส่ไซซ์ M",en:"I wear size M."},
+    {it:"Quanto costa questa maglietta?",th:"เสื้อยืดตัวนี้ราคาเท่าไหร่",en:"How much is this T-shirt?"},
+    {it:"È troppo grande.",th:"ใหญ่เกินไป",en:"It's too big."},
+    {it:"Avete una taglia più piccola?",th:"มีไซซ์เล็กกว่านี้ไหม",en:"Do you have a smaller size?"},
+    {it:"Mi piace questo vestito.",th:"ฉันชอบชุดนี้",en:"I like this dress."},
+    {it:"Dov'è il camerino?",th:"ห้องลองเสื้ออยู่ที่ไหน",en:"Where is the fitting room?"},
+    {it:"Mi piacciono queste scarpe.",th:"ฉันชอบรองเท้าคู่นี้",en:"I like these shoes."}
+  ],
+  grammar: {
+    title: "lo / gli และ questo = อันนี้",
+    intro: "คำนำหน้าเพศชายบางคำใช้ lo และคำว่า “อันนี้” เปลี่ยนตามเพศกับจำนวน",
+    table: [["lo zaino → gli zaini","lo ใช้กับคำเพศชายที่ขึ้นต้นด้วย z หรือ s + พยัญชนะ พหูพจน์ใช้ gli"],["lo stivale → gli stivali","รองเท้าบูท → รองเท้าบูทหลายคู่"],["questo cappello","หมวกใบนี้ (เพศชาย)"],["questa borsa","กระเป๋าใบนี้ (เพศหญิง)"],["questi pantaloni","กางเกงตัวนี้ (พหูพจน์ เพศชาย)"],["queste scarpe","รองเท้าคู่นี้ (พหูพจน์ เพศหญิง)"]],
+    examples: [["Questa borsa è bella.","กระเป๋าใบนี้สวย"],["Mi piace la giacca.","ฉันชอบแจ็กเก็ต"],["Mi piacciono le scarpe.","ฉันชอบรองเท้า"]],
+    tips: ["บางคำเป็นพหูพจน์เสมอ แม้จะมีชิ้นเดียว: i pantaloni (กางเกง), gli occhiali (แว่นตา)",
+           "ชอบสิ่งเดียวใช้ Mi piace ส่วนชอบหลายสิ่งใช้ Mi piacciono",
+           "ไซซ์เสื้อผ้าใช้ taglia ส่วนเบอร์รองเท้าใช้ numero: Porto il numero 38.",
+           "portare แปลว่า “ใส่” ได้ด้วย: Porto gli occhiali = ฉันใส่แว่น"]
+  },
+  games: ["parole","immagini","memory","duello","il-o-la","frasi"]
+}
 ];
 
 window.PM_GAMES = {
