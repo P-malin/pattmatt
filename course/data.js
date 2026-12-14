@@ -371,6 +371,101 @@ window.PM_UNITS = [
   },
   games: ["parole","immagini","memory","duello","il-o-la","frasi"]
 }
+
+,{
+  id: 9, name: "Le pulizie", th: "ทำความสะอาดบ้าน", em: "🧹", color: "#b8f0e6",
+  intro: "ของใช้ทำความสะอาด งานบ้านที่ทำทุกวัน และการแบ่งงานบ้านกัน",
+  vocab: [
+    {"art":"la","w":"scopa","th":"ไม้กวาด","en":"broom","em":"🧹"},
+    {"art":"il","w":"secchio","th":"ถังน้ำ","en":"bucket","em":"🪣"},
+    {"art":"la","w":"spugna","th":"ฟองน้ำ","en":"sponge","em":"🧽"},
+    {"art":"il","w":"sapone","th":"สบู่","en":"soap","em":"🧼"},
+    {"art":"il","w":"detersivo","th":"น้ำยาทำความสะอาด","en":"detergent","em":"🧴"},
+    {"art":"la","w":"spazzatura","th":"ขยะ","en":"rubbish","em":"🗑️"},
+    {"art":"il","w":"guanto di gomma","th":"ถุงมือยาง","en":"rubber glove","em":"🧤"},
+    {"art":"il","w":"lavandino","th":"อ่างล้างจาน","en":"sink","em":"🚰"},
+    {"art":"il","w":"water","th":"ชักโครก","en":"toilet","em":"🚽"},
+    {"art":"la","w":"polvere","th":"ฝุ่น","en":"dust","em":"💨"},
+    {"art":"","w":"lavare i piatti","th":"ล้างจาน","en":"to wash the dishes","em":"🍽️"},
+    {"art":"","w":"fare il letto","th":"ปูที่นอน","en":"to make the bed","em":"🛏️"},
+    {"art":"","w":"buttare la spazzatura","th":"ทิ้งขยะ","en":"to take out the rubbish","em":"🚮"},
+    {"art":"","w":"fare il bucato","th":"ซักผ้า","en":"to do the laundry","em":"🧺"},
+    {"art":"","w":"stirare","th":"รีดผ้า","en":"to iron","em":"👔"},
+    {"art":"","w":"spolverare","th":"ปัดฝุ่น","en":"to dust","em":"🪶"},
+    {"art":"","w":"annaffiare le piante","th":"รดน้ำต้นไม้","en":"to water the plants","em":"🪴"},
+    {"art":"","w":"pulire","th":"ทำความสะอาด","en":"to clean","em":"✨"}
+  ],
+  phrases: [
+    {it:"Oggi faccio le pulizie.",th:"วันนี้ฉันทำความสะอาดบ้าน",en:"Today I'm cleaning the house.",alt:["faccio le pulizie oggi"]},
+    {it:"Chi lava i piatti?",th:"ใครล้างจาน",en:"Who washes the dishes?"},
+    {it:"Lavo i piatti dopo cena.",th:"ฉันล้างจานหลังมื้อเย็น",en:"I wash the dishes after dinner."},
+    {it:"Butti tu la spazzatura?",th:"เธอเอาขยะไปทิ้งได้ไหม",en:"Will you take out the rubbish?"},
+    {it:"Dov'è la scopa?",th:"ไม้กวาดอยู่ที่ไหน",en:"Where is the broom?"},
+    {it:"Il bagno è pulito.",th:"ห้องน้ำสะอาดแล้ว",en:"The bathroom is clean."},
+    {it:"La cucina è sporca.",th:"ห้องครัวสกปรก",en:"The kitchen is dirty."},
+    {it:"Faccio il bucato il sabato.",th:"ฉันซักผ้าทุกวันเสาร์",en:"I do the laundry on Saturdays.",alt:["il sabato faccio il bucato"]},
+    {it:"Mi aiuti a pulire?",th:"ช่วยฉันทำความสะอาดหน่อยได้ไหม",en:"Can you help me clean?"}
+  ],
+  grammar: {
+    title: "ผันกริยา lavare (ล้าง) และ fare (ทำ)",
+    intro: "lavare เป็นกริยาแบบปกติที่ลงท้าย -are ส่วน fare ผันไม่ตามกฎ แต่ใช้กับงานบ้านบ่อยมาก",
+    table: [["io lavo · faccio","ฉันล้าง · ฉันทำ"],["tu lavi · fai","เธอล้าง · เธอทำ"],["lui / lei lava · fa","เขาล้าง · เขาทำ"],["noi laviamo · facciamo","เราล้าง · เราทำ"],["voi lavate · fate","พวกเธอล้าง · พวกเธอทำ"],["loro lavano · fanno","พวกเขาล้าง · พวกเขาทำ"]],
+    examples: [["Lavo i piatti.","ฉันล้างจาน"],["Facciamo le pulizie insieme.","เราทำความสะอาดบ้านด้วยกัน"],["Il bagno è pulito.","ห้องน้ำสะอาดแล้ว"]],
+    tips: ["กริยาที่ลงท้าย -are ส่วนใหญ่ผันแบบเดียวกับ lavare เช่น stirare → io stiro, buttare → io butto",
+           "pulire ลงท้าย -ire และผันว่า io pulisco, tu pulisci, lui / lei pulisce",
+           "งานบ้านหลายอย่างใช้ fare: fare il letto, fare il bucato, fare le pulizie",
+           "pulito = สะอาด ส่วน sporco = สกปรก และเปลี่ยนตามเพศ: il bagno è sporco, la cucina è sporca"]
+  },
+  games: ["parole","immagini","memory","duello","il-o-la","frasi"]
+},
+{
+  id: 10, name: "La mia giornata", th: "กิจวัตรประจำวัน", em: "🌞", color: "#d9f2a6",
+  intro: "เล่าว่าแต่ละวันทำอะไรบ้าง ตั้งแต่ตื่นนอนจนเข้านอน",
+  vocab: [
+    {"art":"","w":"svegliarsi","th":"ตื่นนอน","en":"to wake up","em":"⏰"},
+    {"art":"","w":"alzarsi","th":"ลุกจากเตียง","en":"to get up","em":"🛏️"},
+    {"art":"","w":"fare la doccia","th":"อาบน้ำ","en":"to take a shower","em":"🚿"},
+    {"art":"","w":"lavarsi i denti","th":"แปรงฟัน","en":"to brush your teeth","em":"🪥"},
+    {"art":"","w":"vestirsi","th":"แต่งตัว","en":"to get dressed","em":"👕"},
+    {"art":"","w":"pettinarsi","th":"หวีผม","en":"to comb your hair","em":"💇"},
+    {"art":"","w":"truccarsi","th":"แต่งหน้า","en":"to put on make-up","em":"💄"},
+    {"art":"","w":"fare colazione","th":"กินข้าวเช้า","en":"to have breakfast","em":"🥐"},
+    {"art":"","w":"bere il caffè","th":"ดื่มกาแฟ","en":"to drink coffee","em":"☕"},
+    {"art":"","w":"andare al lavoro","th":"ไปทำงาน","en":"to go to work","em":"💼"},
+    {"art":"","w":"lavorare","th":"ทำงาน","en":"to work","em":"💻"},
+    {"art":"","w":"pranzare","th":"กินข้าวกลางวัน","en":"to have lunch","em":"🍝"},
+    {"art":"","w":"tornare a casa","th":"กลับบ้าน","en":"to go home","em":"🏠"},
+    {"art":"","w":"cucinare","th":"ทำอาหาร","en":"to cook","em":"🍳"},
+    {"art":"","w":"cenare","th":"กินข้าวเย็น","en":"to have dinner","em":"🍽️"},
+    {"art":"","w":"guardare la TV","th":"ดูทีวี","en":"to watch TV","em":"📺"},
+    {"art":"","w":"leggere un libro","th":"อ่านหนังสือ","en":"to read a book","em":"📖"},
+    {"art":"","w":"fare sport","th":"ออกกำลังกาย","en":"to exercise","em":"🏃"},
+    {"art":"","w":"andare a letto","th":"เข้านอน","en":"to go to bed","em":"🌙"},
+    {"art":"","w":"dormire","th":"นอนหลับ","en":"to sleep","em":"😴"}
+  ],
+  phrases: [
+    {it:"Mi sveglio alle sette.",th:"ฉันตื่นตอนเจ็ดโมง",en:"I wake up at seven."},
+    {it:"Faccio la doccia la mattina.",th:"ฉันอาบน้ำตอนเช้า",en:"I take a shower in the morning.",alt:["la mattina faccio la doccia"]},
+    {it:"Mi lavo i denti.",th:"ฉันแปรงฟัน",en:"I brush my teeth."},
+    {it:"Faccio colazione con un caffè.",th:"ฉันกินข้าวเช้ากับกาแฟหนึ่งแก้ว",en:"I have breakfast with a coffee."},
+    {it:"Vado al lavoro in autobus.",th:"ฉันไปทำงานด้วยรถบัส",en:"I go to work by bus.",alt:["vado in autobus al lavoro"]},
+    {it:"Torno a casa alle sei.",th:"ฉันกลับบ้านตอนหกโมงเย็น",en:"I get home at six."},
+    {it:"La sera guardo la TV.",th:"ตอนเย็นฉันดูทีวี",en:"In the evening I watch TV.",alt:["guardo la tv la sera"]},
+    {it:"Vado a letto alle undici.",th:"ฉันเข้านอนตอนห้าทุ่ม",en:"I go to bed at eleven."},
+    {it:"A che ora ti svegli?",th:"เธอตื่นกี่โมง",en:"What time do you wake up?"}
+  ],
+  grammar: {
+    title: "กริยาที่ทำกับตัวเอง: svegliarsi",
+    intro: "กริยาที่ลงท้าย -si คือทำกับตัวเอง เช่น ตื่น แต่งตัว แปรงฟัน ต้องมี mi / ti / si นำหน้า",
+    table: [["io mi sveglio","ฉันตื่น"],["tu ti svegli","เธอตื่น"],["lui / lei si sveglia","เขาตื่น"],["noi ci svegliamo","เราตื่น"],["voi vi svegliate","พวกเธอตื่น"],["loro si svegliano","พวกเขาตื่น"]],
+    examples: [["Mi vesto in cinque minuti.","ฉันแต่งตัวเสร็จในห้านาที"],["Ti lavi i denti?","เธอแปรงฟันหรือยัง"],["Ci alziamo presto.","เราตื่นเช้า"]],
+    tips: ["lavare = ล้างของ ส่วน lavarsi = ล้างตัวเอง: Lavo i piatti. / Mi lavo le mani.",
+           "บอกเวลาที่ทำใช้ alle: alle sette = ตอนเจ็ดโมง (ทบทวน Unit 7)",
+           "ส่วนของร่างกายใช้ il / i แทนคำว่า “ของฉัน”: Mi lavo i denti. ไม่ใช่ i miei denti",
+           "la mattina, il pomeriggio, la sera ใช้บอกว่าทำตอนไหนของวัน"]
+  },
+  games: ["parole","immagini","memory","duello","frasi"]
+}
 ];
 
 window.PM_GAMES = {
