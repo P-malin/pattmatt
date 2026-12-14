@@ -974,6 +974,347 @@ window.PM_UNITS = [
   },
   games: ["parole", "immagini", "memory", "duello", "frasi"]
 }
+,{
+  id: 23, name: "I mesi", th: "เดือนและวันที่", em: "📆", color: "#dff3ff",
+  intro: "ชื่อเดือน การบอกวันที่ วันเกิด และช่วงเวลาที่ผ่านมาหรือกำลังจะมาถึง",
+  vocab: [
+    {"art":"","w":"gennaio","th":"มกราคม","en":"January","em":"⛷️"},
+    {"art":"","w":"febbraio","th":"กุมภาพันธ์","en":"February","em":"💘"},
+    {"art":"","w":"marzo","th":"มีนาคม","en":"March","em":"🌱"},
+    {"art":"","w":"aprile","th":"เมษายน","en":"April","em":"🌷"},
+    {"art":"","w":"maggio","th":"พฤษภาคม","en":"May","em":"🌼"},
+    {"art":"","w":"giugno","th":"มิถุนายน","en":"June","em":"☀️"},
+    {"art":"","w":"luglio","th":"กรกฎาคม","en":"July","em":"🏖️"},
+    {"art":"","w":"agosto","th":"สิงหาคม","en":"August","em":"🍉"},
+    {"art":"","w":"settembre","th":"กันยายน","en":"September","em":"🍇"},
+    {"art":"","w":"ottobre","th":"ตุลาคม","en":"October","em":"🎃"},
+    {"art":"","w":"novembre","th":"พฤศจิกายน","en":"November","em":"🍂"},
+    {"art":"","w":"dicembre","th":"ธันวาคม","en":"December","em":"🎄"},
+    {"art":"il","w":"compleanno","th":"วันเกิด","en":"birthday","em":"🎂"},
+    {"art":"la","w":"data","th":"วันที่","en":"date","em":"📆"},
+    {"art":"il","w":"calendario","th":"ปฏิทิน","en":"calendar","em":"🗓️"},
+    {"art":"","w":"primo","th":"ที่หนึ่ง (วันที่ 1)","en":"first","em":"🥇"},
+    {"art":"","w":"la settimana prossima","th":"สัปดาห์หน้า","en":"next week","em":"⏩"},
+    {"art":"","w":"l'anno scorso","th":"ปีที่แล้ว","en":"last year","em":"⏪"}
+  ],
+  phrases: [
+    {"it":"Quando è il tuo compleanno?","th":"วันเกิดของเธอวันไหน","en":"When is your birthday?"},
+    {"it":"Il mio compleanno è il cinque maggio.","th":"วันเกิดของฉันคือวันที่ห้าพฤษภาคม","en":"My birthday is on the fifth of May."},
+    {"it":"Quanti ne abbiamo oggi?","th":"วันนี้วันที่เท่าไหร่","en":"What's the date today?"},
+    {"it":"Oggi è il primo dicembre.","th":"วันนี้วันที่หนึ่งธันวาคม","en":"Today is the first of December."},
+    {"it":"Ad agosto vado al mare.","th":"เดือนสิงหาคมฉันไปทะเล","en":"In August I go to the seaside.","alt":["vado al mare ad agosto"]},
+    {"it":"Tanti auguri di buon compleanno!","th":"สุขสันต์วันเกิด!","en":"Happy birthday!"},
+    {"it":"Sono nata a ottobre.","th":"ฉันเกิดเดือนตุลาคม (ผู้หญิงพูด)","en":"I was born in October."},
+    {"it":"La settimana prossima parto per Roma.","th":"สัปดาห์หน้าฉันจะไปโรม","en":"Next week I'm leaving for Rome.","alt":["parto per roma la settimana prossima"]}
+  ],
+  grammar: {
+    title: "บอกวันที่: il + ตัวเลข + เดือน",
+    intro: "วันที่ใช้ il นำหน้าตัวเลข ยกเว้นวันที่ 1 ใช้ primo และชื่อเดือนเขียนด้วยตัวพิมพ์เล็ก",
+    table: [["il primo maggio", "วันที่ 1 พฤษภาคม (ใช้ primo)"], ["il due maggio", "วันที่ 2 พฤษภาคม"], ["l'otto marzo · l'undici aprile", "เลขที่ขึ้นต้นด้วยสระใช้ l'"], ["a maggio · in maggio", "ในเดือนพฤษภาคม (ใช้ได้ทั้งสองแบบ)"], ["nel 2026", "ในปี 2026 (nel duemilaventisei)"], ["Quanti ne abbiamo?", "วันนี้วันที่เท่าไหร่"]],
+    examples: [["Oggi è il quattordici dicembre.", "วันนี้วันที่สิบสี่ธันวาคม"], ["Sono nato nel 1990.", "ฉันเกิดปี 1990 (ผู้ชายพูด)"], ["A gennaio fa freddo.", "เดือนมกราคมอากาศหนาว"]],
+    tips: ["ชื่อเดือนและวันในสัปดาห์เขียนด้วยตัวพิมพ์เล็กเสมอ", "อวยพรวันเกิดพูดสั้นๆ ว่า Auguri! หรือ Buon compleanno!", "ปีอ่านเป็นตัวเลขทั้งก้อน: 2026 = duemilaventisei"]
+  },
+  games: ["parole", "immagini", "memory", "duello", "frasi"]
+},
+{
+  id: 24, name: "Mi presento", th: "ข้อมูลส่วนตัว", em: "🪪", color: "#e9e2ff",
+  intro: "แนะนำตัวให้ละเอียดขึ้น บอกชื่อ นามสกุล อาชีพ ที่อยู่ และกรอกแบบฟอร์ม",
+  vocab: [
+    {"art":"il","w":"nome","th":"ชื่อ","en":"first name","em":"🏷️"},
+    {"art":"il","w":"cognome","th":"นามสกุล","en":"surname","em":"👪"},
+    {"art":"l'","w":"età","th":"อายุ","en":"age","em":"🔞"},
+    {"art":"l'","w":"indirizzo","th":"ที่อยู่","en":"address","em":"🏠"},
+    {"art":"il","w":"numero di telefono","th":"เบอร์โทรศัพท์","en":"phone number","em":"📞"},
+    {"art":"l'","w":"email","th":"อีเมล","en":"email","em":"📧"},
+    {"art":"la","w":"nazionalità","th":"สัญชาติ","en":"nationality","em":"🛂"},
+    {"art":"il","w":"lavoro","th":"งาน / อาชีพ","en":"job","em":"💼"},
+    {"art":"lo","w":"studente","th":"นักเรียน (ชาย)","en":"student","em":"🎓"},
+    {"art":"","w":"sposato","th":"แต่งงานแล้ว","en":"married","em":"💍"},
+    {"art":"","w":"single","th":"โสด","en":"single","em":"🙋"},
+    {"art":"la","w":"firma","th":"ลายเซ็น","en":"signature","em":"✍️"},
+    {"art":"il","w":"documento","th":"บัตรประจำตัว","en":"ID document","em":"🪪"},
+    {"art":"il","w":"modulo","th":"แบบฟอร์ม","en":"form","em":"📋"},
+    {"art":"il","w":"codice postale","th":"รหัสไปรษณีย์","en":"postcode","em":"📮"}
+  ],
+  phrases: [
+    {"it":"Come ti chiami?","th":"เธอชื่ออะไร","en":"What's your name?"},
+    {"it":"Mi chiamo Patt, e tu?","th":"ฉันชื่อแพท แล้วเธอล่ะ","en":"My name is Patt, and you?"},
+    {"it":"Qual è il tuo cognome?","th":"นามสกุลของเธอคืออะไร","en":"What's your surname?"},
+    {"it":"Qual è il tuo indirizzo?","th":"ที่อยู่ของเธอคืออะไร","en":"What's your address?"},
+    {"it":"Che lavoro fai?","th":"เธอทำงานอะไร","en":"What do you do for work?"},
+    {"it":"Sono insegnante.","th":"ฉันเป็นครู","en":"I'm a teacher."},
+    {"it":"Sono sposata.","th":"ฉันแต่งงานแล้ว (ผู้หญิงพูด)","en":"I'm married."},
+    {"it":"Può scrivere il suo nome qui?","th":"ช่วยเขียนชื่อตรงนี้ได้ไหมคะ","en":"Could you write your name here?"},
+    {"it":"Ecco il mio documento.","th":"นี่คือบัตรประจำตัวของฉัน","en":"Here is my ID."}
+  ],
+  grammar: {
+    title: "chiamarsi = ชื่อว่า และแบบสุภาพ (Lei)",
+    intro: "กับคนแปลกหน้าหรือเจ้าหน้าที่ ใช้รูปสุภาพ Lei ซึ่งผันเหมือน lui / lei",
+    table: [["io mi chiamo", "ฉันชื่อ"], ["tu ti chiami", "เธอชื่อ (เป็นกันเอง)"], ["Lei si chiama", "คุณชื่อ (สุภาพ)"], ["il mio · il tuo", "…ของฉัน · …ของเธอ"], ["il Suo", "…ของคุณ (สุภาพ)"], ["Che lavoro fa?", "คุณทำงานอะไร (สุภาพ)"]],
+    examples: [["Come si chiama?", "คุณชื่ออะไรคะ (สุภาพ)"], ["Sono medico.", "ฉันเป็นหมอ"], ["Come si scrive?", "สะกดยังไง"]],
+    tips: ["บอกอาชีพไม่ต้องใส่ un / una: Sono insegnante. ไม่ใช่ Sono un insegnante.", "ในแบบฟอร์มมักเขียน nome (ชื่อ), cognome (นามสกุล), data di nascita (วันเกิด), firma (ลายเซ็น)", "sposato เปลี่ยนตามเพศ: lui è sposato, lei è sposata"]
+  },
+  games: ["parole", "immagini", "memory", "duello", "il-o-la", "frasi"]
+},
+{
+  id: 25, name: "Le persone", th: "ลักษณะคน", em: "🧔", color: "#ffe9cc",
+  intro: "บรรยายรูปร่างหน้าตาและนิสัยของคนรอบตัว",
+  vocab: [
+    {"art":"","w":"alto","th":"สูง","en":"tall","em":"🦒"},
+    {"art":"","w":"magro","th":"ผอม","en":"slim","em":"🧍"},
+    {"art":"","w":"biondo","th":"ผมบลอนด์","en":"blond","em":"👱"},
+    {"art":"i","w":"capelli ricci","th":"ผมหยิก","en":"curly hair","em":"👩‍🦱"},
+    {"art":"i","w":"capelli lisci","th":"ผมตรง","en":"straight hair","em":"💇‍♀️"},
+    {"art":"la","w":"barba","th":"เครา","en":"beard","em":"🧔"},
+    {"art":"i","w":"baffi","th":"หนวด","en":"moustache","em":"🥸"},
+    {"art":"","w":"muscoloso","th":"มีกล้าม","en":"muscular","em":"💪"},
+    {"art":"","w":"simpatico","th":"นิสัยดี","en":"nice","em":"😊"},
+    {"art":"","w":"antipatico","th":"ไม่น่าคบ","en":"unpleasant","em":"😒"},
+    {"art":"","w":"gentile","th":"ใจดี","en":"kind","em":"🤗"},
+    {"art":"","w":"divertente","th":"ตลก","en":"funny","em":"😂"},
+    {"art":"","w":"timido","th":"ขี้อาย","en":"shy","em":"🙈"},
+    {"art":"","w":"intelligente","th":"ฉลาด","en":"smart","em":"🧠"},
+    {"art":"","w":"pigro","th":"ขี้เกียจ","en":"lazy","em":"🦥"},
+    {"art":"","w":"generoso","th":"ใจกว้าง","en":"generous","em":"🎁"},
+    {"art":"","w":"sportivo","th":"ชอบเล่นกีฬา","en":"sporty","em":"🏃"},
+    {"art":"","w":"bravo","th":"เก่ง","en":"good / skilled","em":"🏆"},
+    {"art":"","w":"carino","th":"น่ารัก","en":"cute","em":"🥰"},
+    {"art":"","w":"serio","th":"จริงจัง","en":"serious","em":"😐"}
+  ],
+  phrases: [
+    {"it":"Com'è tuo fratello?","th":"พี่ชายของเธอเป็นคนยังไง","en":"What's your brother like?"},
+    {"it":"È alto e magro.","th":"เขาสูงและผอม","en":"He's tall and slim."},
+    {"it":"Ha i capelli ricci.","th":"เขาผมหยิก","en":"He has curly hair."},
+    {"it":"Ha gli occhi verdi.","th":"เธอมีตาสีเขียว","en":"She has green eyes."},
+    {"it":"Matt è molto simpatico.","th":"แมตนิสัยดีมาก","en":"Matt is very nice."},
+    {"it":"Patt è gentile e divertente.","th":"แพทใจดีและตลก","en":"Patt is kind and funny."},
+    {"it":"Non sono timida.","th":"ฉันไม่ขี้อาย (ผู้หญิงพูด)","en":"I'm not shy."},
+    {"it":"Mio padre porta la barba.","th":"พ่อของฉันไว้เครา","en":"My father has a beard."}
+  ],
+  grammar: {
+    title: "essere กับ avere เวลาบรรยายคน",
+    intro: "รูปร่างและนิสัยใช้ essere ส่วนสิ่งที่ “มี” บนตัว เช่น ผม ตา เครา ใช้ avere",
+    table: [["È alto · È simpatico", "เขาสูง · เขานิสัยดี (essere)"], ["Ha i capelli lunghi", "เขาผมยาว (avere)"], ["Ha gli occhi azzurri", "เขาตาสีฟ้า (avere)"], ["Ha la barba", "เขามีเครา (avere)"], ["alto → alta", "ชาย → หญิง"], ["gentile · intelligente", "ลงท้าย -e ใช้ได้ทั้งชายและหญิง"]],
+    examples: [["Com'è?", "เขาเป็นคนยังไง"], ["Lei è bionda e sportiva.", "เธอผมบลอนด์และชอบเล่นกีฬา"], ["Ha i capelli corti.", "เขาผมสั้น"]],
+    tips: ["ถามลักษณะคนใช้ Com'è? (= Come è?)", "คำบอกนิสัยใส่ molto เพิ่มน้ำหนัก หรือ un po' ให้เบาลง: un po' timido = ขี้อายนิดหน่อย", "simpatico ไม่ได้แปลว่า “เห็นใจ” แต่หมายถึงนิสัยดี น่าคบ"]
+  },
+  games: ["parole", "immagini", "memory", "duello", "frasi"]
+},
+{
+  id: 26, name: "I verbi", th: "กริยาที่ใช้บ่อย", em: "🔁", color: "#d7f5e9",
+  intro: "กริยาพื้นฐาน 20 คำ และวิธีผันกริยาปัจจุบันทั้ง 3 กลุ่ม",
+  vocab: [
+    {"art":"","w":"parlare","th":"พูด","en":"to speak","em":"🗣️"},
+    {"art":"","w":"mangiare","th":"กิน","en":"to eat","em":"🍴"},
+    {"art":"","w":"bere","th":"ดื่ม","en":"to drink","em":"🥤"},
+    {"art":"","w":"leggere","th":"อ่าน","en":"to read","em":"📖"},
+    {"art":"","w":"scrivere","th":"เขียน","en":"to write","em":"✍️"},
+    {"art":"","w":"dormire","th":"นอน","en":"to sleep","em":"😴"},
+    {"art":"","w":"aprire","th":"เปิด","en":"to open","em":"🔓"},
+    {"art":"","w":"chiudere","th":"ปิด","en":"to close","em":"🔒"},
+    {"art":"","w":"capire","th":"เข้าใจ","en":"to understand","em":"💡"},
+    {"art":"","w":"vedere","th":"เห็น / ดู","en":"to see","em":"👀"},
+    {"art":"","w":"sentire","th":"ได้ยิน / รู้สึก","en":"to hear / feel","em":"👂"},
+    {"art":"","w":"prendere","th":"หยิบ / รับ / ขึ้น (รถ)","en":"to take","em":"🤲"},
+    {"art":"","w":"aspettare","th":"รอ","en":"to wait","em":"⏳"},
+    {"art":"","w":"comprare","th":"ซื้อ","en":"to buy","em":"🛍️"},
+    {"art":"","w":"pagare","th":"จ่าย","en":"to pay","em":"💳"},
+    {"art":"","w":"chiamare","th":"โทรหา / เรียก","en":"to call","em":"📞"},
+    {"art":"","w":"studiare","th":"เรียน","en":"to study","em":"📚"},
+    {"art":"","w":"abitare","th":"อาศัยอยู่","en":"to live","em":"🏠"},
+    {"art":"","w":"arrivare","th":"มาถึง","en":"to arrive","em":"🛬"},
+    {"art":"","w":"partire","th":"ออกเดินทาง","en":"to leave","em":"🛫"}
+  ],
+  phrases: [
+    {"it":"Leggo un libro ogni sera.","th":"ฉันอ่านหนังสือทุกเย็น","en":"I read a book every evening."},
+    {"it":"Non capisco questa parola.","th":"ฉันไม่เข้าใจคำนี้","en":"I don't understand this word."},
+    {"it":"Aspetto l'autobus.","th":"ฉันรอรถบัสอยู่","en":"I'm waiting for the bus."},
+    {"it":"Scrivi un messaggio a Matt?","th":"เธอจะส่งข้อความหาแมตไหม","en":"Are you writing a message to Matt?"},
+    {"it":"Prendo un caffè, grazie.","th":"ฉันขอกาแฟหนึ่งแก้ว ขอบคุณ","en":"I'll have a coffee, thanks."},
+    {"it":"Apri la finestra, per favore.","th":"ช่วยเปิดหน้าต่างหน่อย","en":"Open the window, please."},
+    {"it":"Il treno parte alle otto.","th":"รถไฟออกตอนแปดโมง","en":"The train leaves at eight."},
+    {"it":"Studio l'italiano ogni giorno.","th":"ฉันเรียนภาษาอิตาลีทุกวัน","en":"I study Italian every day.","alt":["ogni giorno studio l'italiano"]}
+  ],
+  grammar: {
+    title: "ผันกริยาปัจจุบัน -are · -ere · -ire",
+    intro: "ตัดท้าย -are / -ere / -ire ออก แล้วเติมท้ายตามประธาน",
+    table: [["io parlo · leggo · dormo", "ฉัน…"], ["tu parli · leggi · dormi", "เธอ…"], ["lui / lei parla · legge · dorme", "เขา…"], ["noi parliamo · leggiamo · dormiamo", "เรา…"], ["voi parlate · leggete · dormite", "พวกเธอ…"], ["loro parlano · leggono · dormono", "พวกเขา…"]],
+    examples: [["Parliamo italiano.", "เราพูดภาษาอิตาลี"], ["Non dormo bene.", "ฉันนอนไม่ค่อยหลับ"], ["Capisci?", "เข้าใจไหม"]],
+    tips: ["ปฏิเสธแค่ใส่ non หน้ากริยา: Non parlo inglese.", "กริยา -ire บางคำเติม -isc-: capire → capisco, capisci, capisce, capiamo, capite, capiscono", "ภาษาอิตาลีไม่ต้องพูดประธาน เพราะท้ายกริยาบอกอยู่แล้วว่าใครทำ", "bere ผันไม่ตามกฎ: bevo, bevi, beve, beviamo, bevete, bevono"]
+  },
+  games: ["parole", "immagini", "memory", "duello", "frasi"]
+},
+{
+  id: 27, name: "Scuola e lavoro", th: "โรงเรียนและที่ทำงาน", em: "🏢", color: "#e5ecf5",
+  intro: "ของใช้ในห้องเรียนและสำนักงาน คนในที่ทำงาน และการพูดถึงงานกับการเรียน",
+  vocab: [
+    {"art":"la","w":"scuola","th":"โรงเรียน","en":"school","em":"🏫"},
+    {"art":"l'","w":"ufficio","th":"สำนักงาน","en":"office","em":"🏢"},
+    {"art":"il","w":"computer","th":"คอมพิวเตอร์","en":"computer","em":"💻"},
+    {"art":"il","w":"telefono","th":"โทรศัพท์","en":"phone","em":"📱"},
+    {"art":"la","w":"penna","th":"ปากกา","en":"pen","em":"🖊️"},
+    {"art":"la","w":"matita","th":"ดินสอ","en":"pencil","em":"✏️"},
+    {"art":"il","w":"quaderno","th":"สมุด","en":"notebook","em":"📒"},
+    {"art":"il","w":"libro","th":"หนังสือ","en":"book","em":"📕"},
+    {"art":"l'","w":"insegnante","th":"ครู","en":"teacher","em":"🧑‍🏫"},
+    {"art":"lo","w":"studente","th":"นักเรียน","en":"student","em":"🎓"},
+    {"art":"la","w":"lezione","th":"คาบเรียน","en":"lesson","em":"📝"},
+    {"art":"l'","w":"esame","th":"การสอบ","en":"exam","em":"💯"},
+    {"art":"la","w":"riunione","th":"การประชุม","en":"meeting","em":"👥"},
+    {"art":"","w":"il / la collega","th":"เพื่อนร่วมงาน","en":"colleague","em":"🤝"},
+    {"art":"il","w":"capo","th":"หัวหน้า","en":"boss","em":"👔"},
+    {"art":"lo","w":"stipendio","th":"เงินเดือน","en":"salary","em":"💰"},
+    {"art":"la","w":"stampante","th":"เครื่องพิมพ์","en":"printer","em":"🖨️"},
+    {"art":"le","w":"forbici","th":"กรรไกร","en":"scissors","em":"✂️"},
+    {"art":"la","w":"carta","th":"กระดาษ","en":"paper","em":"📄"},
+    {"art":"il","w":"messaggio","th":"ข้อความ","en":"message","em":"💬"}
+  ],
+  phrases: [
+    {"it":"Lavoro in un ufficio.","th":"ฉันทำงานในสำนักงาน","en":"I work in an office."},
+    {"it":"Oggi ho una riunione alle dieci.","th":"วันนี้ฉันมีประชุมตอนสิบโมง","en":"Today I have a meeting at ten.","alt":["ho una riunione alle dieci oggi"]},
+    {"it":"Hai una penna?","th":"เธอมีปากกาไหม","en":"Do you have a pen?"},
+    {"it":"La lezione comincia alle nove.","th":"คาบเรียนเริ่มเก้าโมง","en":"The lesson starts at nine."},
+    {"it":"Domani ho un esame.","th":"พรุ่งนี้ฉันมีสอบ","en":"Tomorrow I have an exam.","alt":["ho un esame domani"]},
+    {"it":"Il mio capo è simpatico.","th":"หัวหน้าของฉันนิสัยดี","en":"My boss is nice."},
+    {"it":"Mando un messaggio a un collega.","th":"ฉันส่งข้อความถึงเพื่อนร่วมงาน","en":"I'm sending a message to a colleague."},
+    {"it":"Il computer non funziona.","th":"คอมพิวเตอร์ใช้งานไม่ได้","en":"The computer isn't working."}
+  ],
+  grammar: {
+    title: "คำนำหน้าแบบ “หนึ่ง”: un · uno · una · un'",
+    intro: "ใช้เวลาพูดถึงสิ่งที่ยังไม่เจาะจง เลือกตามเพศและเสียงขึ้นต้นของคำ เหมือน il / lo / la / l'",
+    table: [["un libro · un ufficio", "เพศชายทั่วไป (รวมคำขึ้นต้นสระ)"], ["uno studente · uno zaino", "เพศชาย ขึ้นต้นด้วย s + พยัญชนะ หรือ z"], ["una penna", "เพศหญิง"], ["un'amica · un'email", "เพศหญิง ขึ้นต้นด้วยสระ"]],
+    examples: [["Ho un computer nuovo.", "ฉันมีคอมพิวเตอร์ใหม่หนึ่งเครื่อง"], ["C'è uno studente nuovo.", "มีนักเรียนใหม่หนึ่งคน"], ["Scrivo un'email al capo.", "ฉันเขียนอีเมลถึงหัวหน้า"]],
+    tips: ["un' มีเครื่องหมาย ' เฉพาะเพศหญิง: un amico (ชาย) แต่ un'amica (หญิง)", "ถามคำศัพท์ใช้ Come si dice … in italiano? = …ภาษาอิตาลีพูดว่าอะไร", "il collega (ชาย) / la collega (หญิง) ใช้รูปเดียวกัน เปลี่ยนแค่คำนำหน้า"]
+  },
+  games: ["parole", "immagini", "memory", "duello", "il-o-la", "frasi"]
+},
+{
+  id: 28, name: "In albergo", th: "ที่โรงแรม", em: "🏨", color: "#ffeec2",
+  intro: "เช็กอิน ถามเรื่องห้องพัก อาหารเช้า ไวไฟ และแจ้งปัญหาในห้อง",
+  vocab: [
+    {"art":"l'","w":"albergo","th":"โรงแรม","en":"hotel","em":"🏨"},
+    {"art":"la","w":"camera","th":"ห้องพัก","en":"room","em":"🛏️"},
+    {"art":"la","w":"reception","th":"แผนกต้อนรับ","en":"reception","em":"🛎️"},
+    {"art":"la","w":"prenotazione","th":"การจอง","en":"booking","em":"📝"},
+    {"art":"la","w":"chiave","th":"กุญแจ","en":"key","em":"🔑"},
+    {"art":"l'","w":"ascensore","th":"ลิฟต์","en":"lift","em":"🛗"},
+    {"art":"la","w":"colazione","th":"อาหารเช้า","en":"breakfast","em":"🥐"},
+    {"art":"il","w":"bagno","th":"ห้องน้ำ","en":"bathroom","em":"🚿"},
+    {"art":"il","w":"cuscino","th":"หมอน","en":"pillow","em":"🛌"},
+    {"art":"il","w":"wifi","th":"ไวไฟ","en":"wifi","em":"📶"},
+    {"art":"la","w":"piscina","th":"สระว่ายน้ำ","en":"swimming pool","em":"🏊"},
+    {"art":"il","w":"balcone","th":"ระเบียง","en":"balcony","em":"🌅"},
+    {"art":"la","w":"valigia","th":"กระเป๋าเดินทาง","en":"suitcase","em":"🧳"},
+    {"art":"il","w":"passaporto","th":"หนังสือเดินทาง","en":"passport","em":"🛂"},
+    {"art":"la","w":"notte","th":"คืน","en":"night","em":"🌙"},
+    {"art":"la","w":"vista","th":"วิว","en":"view","em":"🏞️"},
+    {"art":"il","w":"piano","th":"ชั้น","en":"floor","em":"⬆️"},
+    {"art":"l'","w":"aria condizionata","th":"แอร์","en":"air conditioning","em":"❄️"}
+  ],
+  phrases: [
+    {"it":"Ho una prenotazione a nome Rossi.","th":"ฉันจองไว้ในชื่อรอสซี","en":"I have a booking under the name Rossi."},
+    {"it":"Vorrei una camera doppia.","th":"ฉันอยากได้ห้องเตียงคู่","en":"I'd like a double room."},
+    {"it":"Quanto costa a notte?","th":"คืนละเท่าไหร่","en":"How much is it per night?"},
+    {"it":"La colazione è inclusa?","th":"รวมอาหารเช้าไหม","en":"Is breakfast included?"},
+    {"it":"A che ora è la colazione?","th":"อาหารเช้ากี่โมง","en":"What time is breakfast?"},
+    {"it":"Qual è la password del wifi?","th":"รหัสไวไฟคืออะไร","en":"What's the wifi password?"},
+    {"it":"L'aria condizionata non funziona.","th":"แอร์ใช้งานไม่ได้","en":"The air conditioning isn't working."},
+    {"it":"Posso lasciare la valigia qui?","th":"ฝากกระเป๋าไว้ตรงนี้ได้ไหม","en":"Can I leave my suitcase here?"}
+  ],
+  grammar: {
+    title: "volere · potere · dovere",
+    intro: "อยาก · ได้ / สามารถ · ต้อง ใช้ตามด้วยกริยารูปเดิม เช่น Posso pagare? Devo partire.",
+    table: [["io voglio · posso · devo", "ฉันอยาก · ฉัน…ได้ · ฉันต้อง"], ["tu vuoi · puoi · devi", "เธอ…"], ["lui / lei vuole · può · deve", "เขา… (และ Lei = คุณ)"], ["noi vogliamo · possiamo · dobbiamo", "เรา…"], ["voi volete · potete · dovete", "พวกเธอ…"], ["loro vogliono · possono · devono", "พวกเขา…"]],
+    examples: [["Posso pagare con la carta?", "จ่ายด้วยบัตรได้ไหม"], ["Devo partire alle sei.", "ฉันต้องออกเดินทางตอนหกโมง"], ["Vorrei un'altra coperta.", "ขอผ้าห่มเพิ่มอีกผืน"]],
+    tips: ["Voglio (ฉันต้องการ) ฟังห้วน เวลาขอของใช้ Vorrei (ฉันอยากได้) จะสุภาพกว่า", "ขออนุญาตใช้ Posso…? : Posso entrare? = เข้าไปได้ไหม", "camera singola = ห้องเดี่ยว · camera doppia = ห้องเตียงคู่ · camera matrimoniale = ห้องเตียงใหญ่"]
+  },
+  games: ["parole", "immagini", "memory", "duello", "il-o-la", "frasi"]
+},
+{
+  id: 29, name: "Inviti", th: "ชวนและนัดหมาย", em: "💌", color: "#ffd9e6",
+  intro: "ชวนเพื่อนไปเที่ยว ตอบรับ ปฏิเสธอย่างสุภาพ และนัดเวลาสถานที่",
+  vocab: [
+    {"art":"l'","w":"invito","th":"คำเชิญ","en":"invitation","em":"💌"},
+    {"art":"la","w":"festa","th":"งานปาร์ตี้","en":"party","em":"🎉"},
+    {"art":"la","w":"cena","th":"มื้อเย็น","en":"dinner","em":"🍽️"},
+    {"art":"l'","w":"aperitivo","th":"อาเปริติโว (ดื่มก่อนอาหาร)","en":"aperitif","em":"🍹"},
+    {"art":"il","w":"concerto","th":"คอนเสิร์ต","en":"concert","em":"🎶"},
+    {"art":"la","w":"mostra","th":"นิทรรศการ","en":"exhibition","em":"🖼️"},
+    {"art":"la","w":"partita","th":"การแข่งขัน","en":"match","em":"⚽"},
+    {"art":"il","w":"film","th":"ภาพยนตร์","en":"film","em":"🎬"},
+    {"art":"la","w":"discoteca","th":"ดิสโก้","en":"nightclub","em":"🪩"},
+    {"art":"la","w":"gita","th":"ทริปไปเที่ยว","en":"day trip","em":"🚗"},
+    {"art":"il","w":"compleanno","th":"วันเกิด","en":"birthday","em":"🎂"},
+    {"art":"il","w":"matrimonio","th":"งานแต่งงาน","en":"wedding","em":"💒"},
+    {"art":"","w":"volentieri!","th":"ยินดี!","en":"gladly!","em":"😃"},
+    {"art":"","w":"mi dispiace","th":"เสียใจ / ขอโทษ","en":"I'm sorry","em":"😔"},
+    {"art":"","w":"non posso","th":"ไปไม่ได้ / ทำไม่ได้","en":"I can't","em":"🙅"},
+    {"art":"","w":"d'accordo","th":"ตกลง","en":"agreed","em":"🤝"},
+    {"art":"","w":"magari","th":"ถ้าได้ก็ดี","en":"I wish / maybe","em":"🤞"},
+    {"art":"","w":"ci vediamo","th":"แล้วเจอกัน","en":"see you","em":"👋"}
+  ],
+  phrases: [
+    {"it":"Ti va di andare al cinema?","th":"อยากไปดูหนังไหม","en":"Do you fancy going to the cinema?"},
+    {"it":"Volentieri! A che ora?","th":"ยินดี! กี่โมง","en":"Gladly! What time?"},
+    {"it":"Mi dispiace, non posso.","th":"ขอโทษนะ ไปไม่ได้","en":"I'm sorry, I can't."},
+    {"it":"Ho un impegno.","th":"ฉันติดธุระ","en":"I have a commitment."},
+    {"it":"Perché non andiamo al mare?","th":"ทำไมเราไม่ไปทะเลกันล่ะ","en":"Why don't we go to the beach?"},
+    {"it":"Facciamo sabato sera?","th":"วันเสาร์ตอนเย็นดีไหม","en":"Shall we say Saturday evening?"},
+    {"it":"Vieni alla mia festa?","th":"มางานปาร์ตี้ของฉันไหม","en":"Are you coming to my party?"},
+    {"it":"Ci vediamo davanti al bar.","th":"เจอกันหน้าร้านกาแฟ","en":"See you in front of the café."},
+    {"it":"D'accordo, a domani!","th":"ตกลง เจอกันพรุ่งนี้!","en":"OK, see you tomorrow!"}
+  ],
+  grammar: {
+    title: "ชวน ตอบรับ ปฏิเสธ และกริยา venire",
+    intro: "ภาษาอิตาลีใช้รูปปัจจุบันพูดถึงแผนในอนาคตได้เลย เช่น Sabato vado al mare. = วันเสาร์ฉันจะไปทะเล",
+    table: [["Ti va di…?", "อยาก…ไหม (ชวนแบบเป็นกันเอง)"], ["Perché non…?", "ทำไมไม่…ล่ะ (เสนอ)"], ["Volentieri! · Certo!", "ยินดี! · แน่นอน!"], ["Mi dispiace, non posso.", "ขอโทษนะ ไปไม่ได้"], ["io vengo · tu vieni · lui viene", "ฉันมา · เธอมา · เขามา"], ["noi veniamo · voi venite · loro vengono", "เรามา · พวกเธอมา · พวกเขามา"]],
+    examples: [["Ti va un caffè?", "ไปกินกาแฟกันไหม"], ["Vengo anch'io!", "ฉันไปด้วย!"], ["Sabato vado al mare.", "วันเสาร์ฉันจะไปทะเล"]],
+    tips: ["ปฏิเสธแบบสุภาพควรให้เหตุผลสั้นๆ: Mi dispiace, ho un impegno.", "Magari! แปลว่า “ถ้าได้ก็ดีเลย” ใช้ตอบเมื่ออยากไปแต่ไม่แน่ใจ", "นัดสถานที่ใช้ davanti a (หน้า…) หรือ da + คน: da Matt = ที่บ้านแมต"]
+  },
+  games: ["parole", "immagini", "memory", "duello", "frasi"]
+},
+{
+  id: 30, name: "Che cosa hai fatto?", th: "เล่าเรื่องที่ผ่านมา", em: "⏪", color: "#e6f0d0",
+  intro: "เล่าว่าเมื่อวานหรือสุดสัปดาห์ที่แล้วทำอะไร ด้วยรูปอดีต passato prossimo",
+  vocab: [
+    {"art":"","w":"ho mangiato","th":"ฉันกินแล้ว","en":"I ate","em":"🍝"},
+    {"art":"","w":"ho bevuto","th":"ฉันดื่มแล้ว","en":"I drank","em":"🍷"},
+    {"art":"","w":"ho dormito","th":"ฉันนอนแล้ว","en":"I slept","em":"😴"},
+    {"art":"","w":"ho lavorato","th":"ฉันทำงานแล้ว","en":"I worked","em":"💼"},
+    {"art":"","w":"ho visto","th":"ฉันดูแล้ว / เห็นแล้ว","en":"I saw","em":"👀"},
+    {"art":"","w":"ho fatto","th":"ฉันทำแล้ว","en":"I did","em":"🛠️"},
+    {"art":"","w":"ho letto","th":"ฉันอ่านแล้ว","en":"I read","em":"📖"},
+    {"art":"","w":"ho comprato","th":"ฉันซื้อแล้ว","en":"I bought","em":"🛍️"},
+    {"art":"","w":"ho studiato","th":"ฉันเรียนแล้ว","en":"I studied","em":"📚"},
+    {"art":"","w":"sono andato","th":"ฉันไปแล้ว (ชาย)","en":"I went (male)","em":"🚶"},
+    {"art":"","w":"sono andata","th":"ฉันไปแล้ว (หญิง)","en":"I went (female)","em":"🚶‍♀️"},
+    {"art":"","w":"sono stato","th":"ฉันเคยไป / เคยอยู่ (ชาย)","en":"I have been (male)","em":"📍"},
+    {"art":"","w":"sono arrivato","th":"ฉันมาถึงแล้ว (ชาย)","en":"I arrived (male)","em":"🛬"},
+    {"art":"","w":"sono uscito","th":"ฉันออกไปข้างนอก (ชาย)","en":"I went out (male)","em":"🚪"},
+    {"art":"","w":"ieri sera","th":"เมื่อวานตอนเย็น","en":"last night","em":"🌙"},
+    {"art":"","w":"il weekend scorso","th":"สุดสัปดาห์ที่แล้ว","en":"last weekend","em":"📅"},
+    {"art":"","w":"la settimana scorsa","th":"สัปดาห์ที่แล้ว","en":"last week","em":"⏪"},
+    {"art":"","w":"due giorni fa","th":"สองวันก่อน","en":"two days ago","em":"⌛"}
+  ],
+  phrases: [
+    {"it":"Che cosa hai fatto ieri?","th":"เมื่อวานเธอทำอะไร","en":"What did you do yesterday?"},
+    {"it":"Ieri ho lavorato tutto il giorno.","th":"เมื่อวานฉันทำงานทั้งวัน","en":"Yesterday I worked all day.","alt":["ho lavorato tutto il giorno ieri"]},
+    {"it":"Sabato sono andata al mare.","th":"วันเสาร์ฉันไปทะเลมา (ผู้หญิงพูด)","en":"On Saturday I went to the seaside.","alt":["sono andata al mare sabato"]},
+    {"it":"Abbiamo mangiato una pizza buonissima.","th":"เรากินพิซซ่าที่อร่อยมาก","en":"We ate a delicious pizza."},
+    {"it":"Hai visto il film?","th":"เธอดูหนังเรื่องนั้นหรือยัง","en":"Have you seen the film?"},
+    {"it":"Non ho dormito bene.","th":"ฉันนอนไม่ค่อยหลับ","en":"I didn't sleep well."},
+    {"it":"Sono stato in Italia due anni fa.","th":"ฉันเคยไปอิตาลีเมื่อสองปีก่อน (ผู้ชายพูด)","en":"I was in Italy two years ago.","alt":["due anni fa sono stato in Italia"]},
+    {"it":"Ieri sera siamo usciti con gli amici.","th":"เมื่อวานตอนเย็นเราออกไปข้างนอกกับเพื่อน","en":"Last night we went out with friends.","alt":["siamo usciti con gli amici ieri sera"]}
+  ],
+  grammar: {
+    title: "รูปอดีต: avere / essere + กริยาช่อง 3",
+    intro: "รูปอดีตที่ใช้บ่อยที่สุดคือ passato prossimo ใช้ avere หรือ essere แล้วตามด้วยกริยาที่เปลี่ยนท้าย",
+    table: [["-are → -ato", "mangiare → ho mangiato"], ["-ere → -uto", "bere → ho bevuto"], ["-ire → -ito", "dormire → ho dormito"], ["ไม่ตามกฎ", "fare → fatto · vedere → visto · leggere → letto"], ["essere + กริยาเคลื่อนที่", "andare, venire, arrivare, partire, uscire, stare"], ["sono andato · sono andata", "ใช้ essere ท้ายคำเปลี่ยนตามเพศ (ชาย · หญิง)"]],
+    examples: [["Ho mangiato la pasta.", "ฉันกินพาสต้าแล้ว"], ["Siamo arrivati ieri.", "เรามาถึงเมื่อวาน"], ["Patt è andata a Roma.", "แพทไปโรมมา"]],
+    tips: ["กริยาส่วนใหญ่ใช้ avere ส่วนกริยาที่เกี่ยวกับการไป มา ออก อยู่ ใช้ essere", "ใช้ essere ต้องเปลี่ยนท้ายตามเพศและจำนวน: siamo andati (ชาย / กลุ่มผสม) · siamo andate (หญิงทั้งหมด)", "คำบอกเวลาอดีต: ieri, ieri sera, la settimana scorsa, due giorni fa", "จบ Unit 30 แล้ว = พื้นฐานระดับ A1 ครบ! ขั้นต่อไปคือระดับ A2"]
+  },
+  games: ["parole", "immagini", "memory", "duello", "frasi"]
+}
 ];
 
 window.PM_GAMES = {
